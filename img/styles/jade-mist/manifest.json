@@ -1,0 +1,48 @@
+{
+  "id": "jade-mist",
+  "name": "青岚隐雾",
+  "description": "青绿山水 · 竹雾石桥 · 茶山云海，清雅数字插画风",
+  "version": 1,
+  "preserveAvatar": true,
+  "palette": {
+    "primary": "#3db89a",
+    "accent": "#5b8c7a",
+    "inverse": "#e8c47c",
+    "mood": "jade-mist"
+  },
+  "slots": {
+    "index": "index.webp",
+    "top": "top.webp",
+    "archive": "archive.webp",
+    "category": "category.webp",
+    "tag": "tag.webp",
+    "footer": "footer.webp",
+    "bg": "bg.webp",
+    "error404": "error404.webp",
+    "errorPost": "errorPost.webp",
+    "errorFlink": "errorFlink.webp",
+    "covers": [
+      "covers/01.webp",
+      "covers/02.webp",
+      "covers/03.webp",
+      "covers/04.webp",
+      "covers/05.webp",
+      "covers/06.webp",
+      "covers/07.webp",
+      "covers/08.webp",
+      "covers/09.webp",
+      "covers/10.webp"
+    ]
+  },
+  "source": {
+    "from": "image_gen",
+    "importedAt": "2026-07-13T15:36:28.591Z",
+    "fileCount": 29
+  },
+  "optimized": {
+    "at": "2026-07-13T15:36:49.146Z",
+    "format": "webp",
+    "quality": 72,
+    "maxWidth": 1920
+  }
+}

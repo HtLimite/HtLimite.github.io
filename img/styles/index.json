@@ -1,0 +1,82 @@
+{
+  "styles": [
+    {
+      "id": "classic",
+      "name": "经典原版",
+      "description": "博客上线前的原始装饰图集合（头像/favicon 不在包内）",
+      "preview": "/img/styles/classic/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#3A7BD5",
+        "accent": "#F0A04B",
+        "inverse": "#FFCA6B",
+        "mood": "classic-blue-gold"
+      }
+    },
+    {
+      "id": "frost-aurora",
+      "name": "霜极极光",
+      "description": "极夜冰原 · 青紫极光 · 雪松星河，冷冽梦幻插画风",
+      "preview": "/img/styles/frost-aurora/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#5ec8ff",
+        "accent": "#9b7cff",
+        "inverse": "#7dffc8",
+        "mood": "frost-aurora"
+      }
+    },
+    {
+      "id": "ink-scroll",
+      "name": "水墨长卷",
+      "description": "宣纸笔墨 · 松舟远山 · 留白写意，古典水墨山水风",
+      "preview": "/img/styles/ink-scroll/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#3a3a3a",
+        "accent": "#8a6a4a",
+        "inverse": "#c45c3a",
+        "mood": "ink-scroll"
+      }
+    },
+    {
+      "id": "jade-mist",
+      "name": "青岚隐雾",
+      "description": "青绿山水 · 竹雾石桥 · 茶山云海，清雅数字插画风",
+      "preview": "/img/styles/jade-mist/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#3db89a",
+        "accent": "#5b8c7a",
+        "inverse": "#e8c47c",
+        "mood": "jade-mist"
+      }
+    },
+    {
+      "id": "sakura-dawn",
+      "name": "樱霞破晓",
+      "description": "暖橙粉紫霞光 · 湖山秋色 · 星座连线与奇想科技，柔和插画风",
+      "preview": "/img/styles/sakura-dawn/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#f0a06a",
+        "accent": "#e07ab5",
+        "inverse": "#4CB9B2",
+        "mood": "warm-dawn"
+      }
+    },
+    {
+      "id": "starlit-lab",
+      "name": "星夜工坊",
+      "description": "深蓝星空 · 月光山谷 · 霓虹终端与数字图书馆，科技感摄影风",
+      "preview": "/img/styles/starlit-lab/index.webp",
+      "preserveAvatar": true,
+      "palette": {
+        "primary": "#49B1F5",
+        "accent": "#7c5cff",
+        "inverse": "#FFB36B",
+        "mood": "night-tech"
+      }
+    }
+  ]
+}

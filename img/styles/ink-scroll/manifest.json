@@ -1,0 +1,48 @@
+{
+  "id": "ink-scroll",
+  "name": "水墨长卷",
+  "description": "宣纸笔墨 · 松舟远山 · 留白写意，古典水墨山水风",
+  "version": 1,
+  "preserveAvatar": true,
+  "palette": {
+    "primary": "#3a3a3a",
+    "accent": "#8a6a4a",
+    "inverse": "#c45c3a",
+    "mood": "ink-scroll"
+  },
+  "slots": {
+    "index": "/img/ui/ink-mountain-hero.webp",
+    "top": "/img/ui/mist-paper-banner.webp",
+    "archive": "/img/ui/mist-paper-banner.webp",
+    "category": "/img/ui/mist-paper-banner.webp",
+    "tag": "/img/ui/mist-paper-banner.webp",
+    "footer": "footer.webp",
+    "bg": "bg.webp",
+    "error404": "error404.webp",
+    "errorPost": "errorPost.webp",
+    "errorFlink": "errorFlink.webp",
+    "covers": [
+      "covers/01.webp",
+      "covers/02.webp",
+      "covers/03.webp",
+      "covers/04.webp",
+      "covers/05.webp",
+      "covers/06.webp",
+      "covers/07.webp",
+      "covers/08.webp",
+      "covers/09.webp",
+      "covers/10.webp"
+    ]
+  },
+  "source": {
+    "from": "image_gen",
+    "importedAt": "2026-07-13T15:36:28.622Z",
+    "fileCount": 29
+  },
+  "optimized": {
+    "at": "2026-07-13T15:36:49.145Z",
+    "format": "webp",
+    "quality": 72,
+    "maxWidth": 1920
+  }
+}

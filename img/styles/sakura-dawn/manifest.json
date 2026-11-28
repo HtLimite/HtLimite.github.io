@@ -1,0 +1,48 @@
+{
+  "id": "sakura-dawn",
+  "name": "樱霞破晓",
+  "description": "暖橙粉紫霞光 · 湖山秋色 · 星座连线与奇想科技，柔和插画风",
+  "version": 1,
+  "preserveAvatar": true,
+  "palette": {
+    "primary": "#f0a06a",
+    "accent": "#e07ab5",
+    "inverse": "#4CB9B2",
+    "mood": "warm-dawn"
+  },
+  "slots": {
+    "index": "index.webp",
+    "top": "top.webp",
+    "archive": "archive.webp",
+    "category": "category.webp",
+    "tag": "tag.webp",
+    "footer": "footer.webp",
+    "bg": "bg.webp",
+    "error404": "error404.webp",
+    "errorPost": "errorPost.webp",
+    "errorFlink": "errorFlink.webp",
+    "covers": [
+      "covers/01.webp",
+      "covers/02.webp",
+      "covers/03.webp",
+      "covers/04.webp",
+      "covers/05.webp",
+      "covers/06.webp",
+      "covers/07.webp",
+      "covers/08.webp",
+      "covers/09.webp",
+      "covers/10.webp"
+    ]
+  },
+  "source": {
+    "from": "temp/",
+    "importedAt": "2026-07-13T10:05:45.382Z",
+    "fileCount": 20
+  },
+  "optimized": {
+    "at": "2026-07-13T15:36:49.147Z",
+    "format": "webp",
+    "quality": 72,
+    "maxWidth": 1920
+  }
+}
