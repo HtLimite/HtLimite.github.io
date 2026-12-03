@@ -28,14 +28,14 @@
     },
     {
       "id": "ink-scroll",
-      "name": "水墨长卷",
-      "description": "宣纸笔墨 · 松舟远山 · 留白写意，古典水墨山水风",
+      "name": "黑白水墨",
+      "description": "素宣浓墨 · 烟岚留白 · 极简黑白水墨山水风",
       "preview": "/img/styles/ink-scroll/index.webp",
       "preserveAvatar": true,
       "palette": {
-        "primary": "#3a3a3a",
-        "accent": "#8a6a4a",
-        "inverse": "#c45c3a",
+        "primary": "#1f1f1f",
+        "accent": "#595959",
+        "inverse": "#2c2c2c",
         "mood": "ink-scroll"
       }
     },

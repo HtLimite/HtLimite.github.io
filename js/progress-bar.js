@@ -1,39 +1,88 @@
-/* 阅读滚动进度：全宽淡轨 + 主色填充（与加载条视觉分离） */
+/* 阅读滚动进度：全宽淡轨 + 主色填充（与 #loading-bar 严格互斥，兼容 PJAX 重置） */
 ;(function () {
   'use strict'
 
-  function initProgressBar () {
-    if (document.getElementById('rt-progress-bar')) return
+  if (window.__rtProgressBarInit) return
+  window.__rtProgressBarInit = true
 
-    var root = document.createElement('div')
-    root.id = 'rt-progress-bar'
-    root.setAttribute('aria-hidden', 'true')
+  var rootEl = document.documentElement
+  var barEl = null
+  var fillEl = null
+  var rafId = 0
 
-    var fill = document.createElement('div')
-    fill.className = 'rt-progress-fill'
-    root.appendChild(fill)
-    document.body.appendChild(root)
-
-    function update () {
-      var scrollTop = window.pageYOffset || document.documentElement.scrollTop
-      var scrollHeight = document.documentElement.scrollHeight - window.innerHeight
-      var percent = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0
-      fill.style.width = percent + '%'
-      root.classList.toggle('is-visible', percent > 0.2)
-      root.classList.toggle('is-done', percent >= 99.5)
+  function ensureBar () {
+    if (!barEl || !document.body.contains(barEl)) {
+      barEl = document.getElementById('rt-progress-bar')
+      if (!barEl) {
+        barEl = document.createElement('div')
+        barEl.id = 'rt-progress-bar'
+        barEl.setAttribute('aria-hidden', 'true')
+        fillEl = document.createElement('div')
+        fillEl.className = 'rt-progress-fill'
+        barEl.appendChild(fillEl)
+        document.body.appendChild(barEl)
+      } else {
+        fillEl = barEl.querySelector('.rt-progress-fill')
+      }
     }
-
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    update()
+    return barEl
   }
 
-  document.addEventListener('pjax:complete', initProgressBar)
-  document.addEventListener('pjax:success', initProgressBar)
+  function isLoadingActive () {
+    return rootEl.classList.contains('rt-show-loader') ||
+      rootEl.classList.contains('rt-topbar-loading')
+  }
+
+  function reset () {
+    ensureBar()
+    if (fillEl) fillEl.style.width = '0%'
+    if (barEl) {
+      barEl.classList.remove('is-visible', 'is-done')
+    }
+  }
+
+  function update () {
+    rafId = 0
+    ensureBar()
+    if (!barEl || !fillEl) return
+    if (isLoadingActive()) {
+      barEl.classList.remove('is-visible', 'is-done')
+      return
+    }
+    var scrollTop = window.pageYOffset || rootEl.scrollTop || 0
+    var scrollHeight = rootEl.scrollHeight - window.innerHeight
+    var percent = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0
+    fillEl.style.width = percent + '%'
+    barEl.classList.toggle('is-visible', percent > 0.2)
+    barEl.classList.toggle('is-done', percent >= 99.5)
+  }
+
+  function scheduleUpdate () {
+    if (!rafId) rafId = requestAnimationFrame(update)
+  }
+
+  function init () {
+    ensureBar()
+    scheduleUpdate()
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true })
+  window.addEventListener('resize', scheduleUpdate, { passive: true })
+
+  document.addEventListener('pjax:send', function () {
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    reset()
+  })
+  document.addEventListener('pjax:complete', init)
+  document.addEventListener('pjax:success', init)
+  document.addEventListener('pjax:error', init)
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProgressBar)
+    document.addEventListener('DOMContentLoaded', init, { once: true })
   } else {
-    initProgressBar()
+    init()
   }
 })()

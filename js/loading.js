@@ -50,7 +50,7 @@
   var softNav = false
   var softHardTimeout = 0
   var minDuration = Math.max(0, Number(config.minDuration) || 0)
-  if (early.show) minDuration = Math.max(minDuration, 480)
+  if (early.show) minDuration = Math.min(minDuration, 480)
 
   if (!loader || config.enable === false) {
     root.classList.remove('rt-show-loader')
@@ -347,7 +347,9 @@
   }
 
   function watchImages () {
-    var images = Array.prototype.slice.call(document.images || [])
+    var images = Array.prototype.slice.call(document.images || []).filter(function (img) {
+      return img.loading !== 'lazy'
+    })
     imageTotal = images.length
     if (!imageTotal) {
       setReal(0.68)

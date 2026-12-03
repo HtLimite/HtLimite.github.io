@@ -74,12 +74,14 @@
     }
   }
 
-  function readableAccent (rgb, lightness) {
+  function readableAccent (rgb, lightness, isDark) {
     var hsl = rgbToHsl(rgb)
-    // 近中性色（水墨灰等）保持低饱和，避免被强行染成蓝/红
+    // 近中性色（黑白水墨灰阶）保持纯中性灰，亮色保留深墨色、暗色提亮保证可读性
     if (hsl.s < 0.14) {
-      hsl.s = clamp(hsl.s, 0, 0.18)
-      hsl.l = clamp(hsl.l, Math.min(lightness || 0.44, 0.38), 0.62)
+      hsl.s = 0
+      hsl.l = isDark
+        ? clamp(Math.max(hsl.l, 0.72), 0.72, 0.88)
+        : clamp(hsl.l, 0.12, lightness || 0.44)
     } else {
       hsl.s = clamp(Math.max(hsl.s, 0.42), 0.42, 0.88)
       hsl.l = clamp(hsl.l, lightness || 0.44, 0.68)
@@ -117,9 +119,9 @@
     var style = config.stylePalette || {}
     var useStyle = config.paletteMode === 'style' && style.primary && style.accent
     // 风格包色优先作回退，避免默认落到 Butterfly 蓝 #49B1F5
-    var fallbackPrimary = style.primary || config.primary || '#3a3a3a'
-    var fallbackAccent = style.accent || config.accent || '#8a6a4a'
-    var fallbackInverse = style.inverse || config.inverse || '#c45c3a'
+    var fallbackPrimary = style.primary || config.primary || '#1f1f1f'
+    var fallbackAccent = style.accent || config.accent || '#595959'
+    var fallbackInverse = style.inverse || config.inverse || '#2c2c2c'
     return {
       primary: parseHex(useStyle ? style.primary : config.primary, fallbackPrimary),
       accent: parseHex(useStyle ? style.accent : config.accent, fallbackAccent),
@@ -134,9 +136,9 @@
 
   function applyPalette (palette, source) {
     var dark = root.getAttribute('data-theme') === 'dark'
-    var primary = readableAccent(palette.primary, dark ? 0.55 : 0.43)
-    var accent = readableAccent(palette.accent, dark ? 0.58 : 0.45)
-    var inverse = readableAccent(palette.inverse || complement(primary), dark ? 0.58 : 0.47)
+    var primary = readableAccent(palette.primary, dark ? 0.82 : 0.43, dark)
+    var accent = readableAccent(palette.accent, dark ? 0.78 : 0.45, dark)
+    var inverse = readableAccent(palette.inverse || complement(primary), dark ? 0.85 : 0.47, dark)
     currentPalette = { primary: primary, accent: accent, inverse: inverse, source: source }
 
     setColorToken('--rt-primary', primary)
@@ -172,7 +174,7 @@
     root.dataset.rtPalette = source
 
     var themeMeta = document.querySelector('meta[name="theme-color"]')
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0A0E17' : toHex(primary))
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#111111' : toHex(primary))
     try {
       window.dispatchEvent(new CustomEvent('rt:palette', { detail: currentPalette }))
     } catch (e) {}
