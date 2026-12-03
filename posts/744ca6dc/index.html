@@ -1,0 +1,600 @@
+<!DOCTYPE html><html class="rt-hide-scrollbar" lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><style id="rt-loader-critical">html.rt-show-loader,html.rt-show-loader body{overflow:hidden}
+#rt-loader{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;background:#060a14;color:#eef6ff}
+html.rt-show-loader #rt-loader{display:flex}
+html.rt-skip-loader #rt-loader{display:none!important}
+#rt-loader .rt-loader-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#070b14 0%,#0d1424 50%,#0a101c 100%)}
+#rt-loader .rt-loader-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+#rt-loader .rt-loader-stage{position:relative;width:160px;height:160px;flex-shrink:0}
+#rt-loader .rt-progress-ring{position:absolute;top:50%;left:50%;width:118px;height:118px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);animation:none}
+#rt-loader .rt-ring-bg,#rt-loader .rt-ring-fg{fill:none;stroke-width:3;cx:60;cy:60}
+#rt-loader .rt-ring-bg{stroke:rgba(255,255,255,.14)}
+#rt-loader .rt-ring-fg{stroke:url(#rt-grad);stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:325}
+#rt-loader .rt-grad-primary{stop-color:var(--rt-loader-primary,#3a3a3a)}
+#rt-loader .rt-grad-accent{stop-color:var(--rt-loader-accent,#8a6a4a)}
+#rt-loader .rt-loader-core{position:absolute;top:50%;left:50%;z-index:3;width:52px;height:52px;margin:0;padding:2px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--rt-loader-primary,#3a3a3a),var(--rt-loader-accent,#8a6a4a));border:1px solid rgba(255,255,255,.14);box-shadow:none}
+#rt-loader .rt-loader-core img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#rt-loader .rt-orbit{position:absolute;top:50%;left:50%;box-sizing:border-box;border:1.5px solid transparent;border-radius:50%;transform:translate(-50%,-50%);animation:rt-critical-spin 2.4s linear infinite;box-shadow:none}
+#rt-loader .rt-orbit-a{width:160px;height:160px;margin:0;border-top-color:var(--rt-loader-primary,#3a3a3a);border-right-color:rgba(var(--rt-loader-primary-rgb,58, 58, 58),.2)}
+#rt-loader .rt-orbit-b{width:138px;height:138px;border-bottom-color:var(--rt-loader-accent,#8a6a4a);border-left-color:rgba(var(--rt-loader-accent-rgb,138, 106, 74),.18);animation-duration:3.1s;animation-name:rt-critical-spin-rev}
+#rt-loader .rt-orbit-c{width:118px;height:118px;border-top-color:rgba(255,255,255,.35);border-right-color:rgba(255,255,255,.08);animation-duration:4.2s}
+/* 数字：主题色实色，无白字/无光晕；下方白色进度条 */
+#rt-loader .rt-loader-percent-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;width:180px}
+#rt-loader .rt-loader-percent-wrap.is-hidden{display:none}
+#rt-loader .rt-loader-percent{margin:0;font-size:40px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-fill-color:#fff;background:none;filter:none;text-shadow:none;animation:none}
+#rt-loader .rt-loader-meter{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+#rt-loader .rt-loader-meter-fill{height:100%;width:0;border-radius:inherit;background:#fff;transition:width .12s linear}
+#rt-loader .rt-loader-brand{margin:4px 0 0;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.72);text-shadow:none}
+#rt-loader .rt-loader-text{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.62);letter-spacing:.03em}
+/* 页面入场关键：与 skeleton 一致；终点 transform:none（避免 fixed 背景偏移） */
+html.rt-show-loader #body-wrap,html.rt-show-loader #web_bg,html.rt-show-loader #sidebar{opacity:0;transform:translateY(-36px);pointer-events:none}
+html.rt-page-enter #body-wrap,html.rt-page-enter #web_bg,html.rt-page-enter #sidebar{animation:rt-page-slide-in 1.25s cubic-bezier(.22,1,.36,1) forwards}
+html.rt-page-enter #page-header.full_page{background-attachment:scroll!important}
+html.rt-page-enter #content-inner,html.rt-page-enter #footer,html.rt-page-enter #site-title,html.rt-page-enter #site-subtitle{animation:none!important;opacity:1;transform:none}
+html.rt-page-settled #body-wrap,html.rt-page-settled #web_bg,html.rt-page-settled #sidebar{animation:none!important;opacity:1!important;transform:none!important}
+html.rt-page-settled #page-header.full_page{background-attachment:fixed}
+@keyframes rt-critical-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes rt-critical-spin-rev{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes rt-page-slide-in{0%{opacity:0;transform:translateY(-36px)}100%{opacity:1;transform:none}}
+
+/* 顶部加载条：关键 CSS，不依赖 /css/index.css，点击/进页立刻可见 */
+#loading-bar{position:fixed;inset:0 0 auto;z-index:2147483000;width:100%;height:3px;pointer-events:none;opacity:0;overflow:hidden;background:rgba(var(--rt-loader-primary-rgb,58, 58, 58),.1);transition:opacity .12s ease}
+#loading-bar.is-active,html.rt-topbar-loading #loading-bar{opacity:1}
+html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
+#loading-bar .loading-bar-progress{position:absolute;top:0;left:0;width:100%;height:100%;transform:translateX(-100%);background:linear-gradient(90deg,transparent 0%,rgba(var(--rt-loader-primary-rgb,58, 58, 58),.35) 28%,var(--rt-loader-primary,#3a3a3a) 62%,var(--rt-loader-accent,#8a6a4a) 88%,#fff 100%);box-shadow:0 0 14px rgba(var(--rt-loader-primary-rgb,58, 58, 58),.5);will-change:transform}
+#loading-bar .loading-bar-progress:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.5) 72%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;animation:rt-bar-shine 1.05s linear infinite;pointer-events:none}
+@keyframes rt-bar-shine{0%{background-position:-40% 0}100%{background-position:140% 0}}</style><script id="rt-loader-bootstrap">;(function(){
+  var cfg={"theme":{"paletteMode":"style","primary":"#3a3a3a","accent":"#8a6a4a","inverse":"#c45c3a","syncButtons":true,"syncScrollbar":true,"syncSelection":true,"syncLinks":true,"cardPalette":false,"headerOverlay":0.34,"cachePalette":true,"stylePalette":{"primary":"#3a3a3a","accent":"#8a6a4a","inverse":"#c45c3a","mood":"ink-scroll"}},"loading":{"enable":true,"firstVisit":true,"reload":true,"navigation":false,"showPercent":true,"minDuration":260,"maxDuration":8000,"barDelay":0,"colorMode":"theme","primary":"#5cbcff","accent":"#9b86ff","brand":"Reiki","messages":["正在连接云端…","整理文章记忆…","唤醒页面精灵…","即将就绪…","欢迎回来 ✨"]}};
+  var root=document.documentElement;
+  window.__RT_CONFIG__=cfg;
+  function hexRgb(value,fallback){
+    var match=/^#([0-9a-f]{6})$/i.exec(value||fallback);
+    var number=parseInt((match||/^#([0-9a-f]{6})$/i.exec(fallback))[1],16);
+    return {hex:'#'+number.toString(16).padStart(6,'0').toUpperCase(),rgb:(number>>16)+', '+((number>>8)&255)+', '+(number&255)};
+  }
+  var palette=cfg.theme||{};
+  var stylePal=palette.stylePalette||{};
+  var loading=cfg.loading||{};
+  // 主题色同步写入：仅读构建期 JSON，无图片采样，不拖慢首屏
+  var primary=hexRgb(palette.primary||stylePal.primary,'#3a3a3a');
+  var accent=hexRgb(palette.accent||stylePal.accent,'#8a6a4a');
+  var inverse=hexRgb(palette.inverse||stylePal.inverse,'#c45c3a');
+  // 加载器配色：theme=跟随主题；custom=固定浅蓝+浅紫（或后台自定义），同样零采样开销
+  var colorMode=loading.colorMode==='custom'?'custom':'theme';
+  var loaderPrimary=colorMode==='custom'?hexRgb(loading.primary,'#5CBCFF'):primary;
+  var loaderAccent=colorMode==='custom'?hexRgb(loading.accent,'#9B86FF'):accent;
+  // 主题色 + 加载专用色（custom 时仅影响加载器/顶栏，不改全站 UI）
+  [['--rt-primary',primary],['--rt-accent',accent],['--rt-inverse',inverse],['--rt-loader-primary',loaderPrimary],['--rt-loader-accent',loaderAccent]].forEach(function(item){
+    root.style.setProperty(item[0],item[1].hex);
+    root.style.setProperty(item[0]+'-rgb',item[1].rgb);
+  });
+  root.style.setProperty('--rt-header-overlay-opacity',String(palette.headerOverlay == null ? .34 : palette.headerOverlay));
+  var type='navigate';
+  try{
+    var entry=performance.getEntriesByType('navigation')[0];
+    if(entry&&entry.type)type=entry.type;
+    else if(performance.navigation)type=['navigate','reload','back_forward'][performance.navigation.type]||'navigate';
+  }catch(e){}
+  var visited=false;
+  var pendingNav=false;
+  try{
+    visited=sessionStorage.getItem('rt_loaded')==='1';
+    pendingNav=sessionStorage.getItem('rt_nav_bar')==='1';
+    if(pendingNav) sessionStorage.removeItem('rt_nav_bar');
+  }catch(e){}
+  var show=loading.enable!==false&&((!visited&&loading.firstVisit!==false)||(type==='reload'&&loading.reload!==false)||(visited&&type==='navigate'&&loading.navigation===true));
+  root.classList.add(show?'rt-show-loader':'rt-skip-loader');
+  // 非全屏：进页立刻顶栏（含站内点击带来的 pending），不等 body 尾脚本
+  var topbar=!show&&loading.enable!==false&&(pendingNav||type==='navigate'||type==='reload'||!visited);
+  if(topbar) root.classList.add('rt-topbar-loading');
+  var start=performance.now();
+  window.__RT_LOAD__={start:start,show:show,type:type,progress:show?0.04:(pendingNav?0.12:0),topbar:!!topbar,colorMode:colorMode};
+  // 顶栏早期进度
+  if(topbar){
+    var lastP=0;
+    var tick=function(){
+      var bar=document.getElementById('loading-bar');
+      var fill=bar&&bar.querySelector('.loading-bar-progress');
+      if(!fill||window.__RT_LOAD__.owned) return;
+      var t=Math.min(1,(performance.now()-start)/2200);
+      var p=0.08+0.62*(t*t*(3-2*t));
+      if(p<lastP) p=lastP;
+      lastP=p;
+      window.__RT_LOAD__.progress=p;
+      fill.style.transform='translateX('+(-100+p*100)+'%)';
+      if(bar) bar.classList.add('is-active');
+      if(!window.__RT_LOAD__.owned) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // 全屏早期进度：body 出现后立刻涨数字，避免卡在 0% 等尾部脚本
+  if(show){
+    var lastFP=0.04;
+    var ftick=function(){
+      if(window.__RT_LOAD__.owned) return;
+      var elapsed=performance.now()-start;
+      var p=0.04+0.72*(1-Math.exp(-elapsed/1100));
+      if(p>0.8) p=0.8;
+      if(p<lastFP) p=lastFP;
+      lastFP=p;
+      window.__RT_LOAD__.progress=p;
+      var wrap=document.querySelector('#rt-loader .rt-loader-percent-wrap');
+      var percent=document.querySelector('#rt-loader .rt-loader-percent');
+      var meter=document.querySelector('#rt-loader .rt-loader-meter-fill');
+      var ring=document.querySelector('#rt-loader .rt-ring-fg');
+      if(percent&&!(wrap&&wrap.classList.contains('is-hidden'))) percent.textContent=Math.floor(p*100)+'%';
+      if(meter) meter.style.width=(Math.floor(p*1000)/10)+'%';
+      if(ring) ring.style.strokeDashoffset=String(339.292*(1-p));
+      if(!window.__RT_LOAD__.owned) requestAnimationFrame(ftick);
+    };
+    requestAnimationFrame(ftick);
+  }
+  // 点击站内链接：当前页立刻顶栏 + 下页 head 继续顶栏
+  function isInternalNav(a){
+    if(!a||!a.getAttribute) return false;
+    var href=a.getAttribute('href');
+    if(!href||href.charAt(0)==='#'||href.indexOf('javascript:')===0||href.indexOf('mailto:')===0||href.indexOf('tel:')===0) return false;
+    if(a.target&&a.target!==''&&a.target!=='_self') return false;
+    if(a.hasAttribute('download')) return false;
+    try{
+      var url=new URL(a.href,location.href);
+      if(url.origin!==location.origin) return false;
+      if(/\.(?:pdf|zip|xmind|xml|rss|atom|json|txt)$/i.test(url.pathname)) return false;
+      if(url.pathname===location.pathname&&url.search===location.search&&url.hash) return false;
+      return true;
+    }catch(e){return false;}
+  }
+  function readBarP(fill){
+    if(!fill) return 0;
+    var m=/translateX\(\s*(-?[\d.]+)\s*%\s*\)/.exec(fill.style.transform||'');
+    if(!m) return 0;
+    return Math.max(0,Math.min(1,(100+parseFloat(m[1],10))/100));
+  }
+  function armTopbar(opts){
+    if(loading.enable===false) return;
+    opts=opts||{};
+    // PJAX 开启时站内跳转不落 sessionStorage，避免“假整页刷新”顶栏状态
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    var href=opts.href||'';
+    var forceFull=!pjaxOn||(href&&href.indexOf('/tools/')!==-1);
+    if(forceFull){
+      try{sessionStorage.setItem('rt_nav_bar','1');}catch(e){}
+    }
+    root.classList.add('rt-topbar-loading');
+    var bar=document.getElementById('loading-bar');
+    var fill=bar&&bar.querySelector('.loading-bar-progress');
+    if(bar) bar.classList.add('is-active');
+    // 点击瞬时反馈：只抬高、不写死回退（空条→8%；已有进度→+4%）
+    if(fill){
+      var cur=readBarP(fill);
+      var next=cur>0.02?Math.min(0.9,cur+0.04):0.08;
+      fill.style.transform='translateX('+(-100+next*100)+'%)';
+    }
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(isInternalNav(a)) armTopbar({href:a.getAttribute('href')||a.href||''});
+  },true);
+  window.addEventListener('beforeunload',function(){
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    if(!show&&!pjaxOn) armTopbar({href:location.pathname});
+  });
+  window.addEventListener('pagehide',function(e){
+    if(e&&e.persisted) return;
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    if(!show&&!pjaxOn) armTopbar({href:location.pathname});
+  });
+})();</script><title>迁移 Vue 选择组件，先固定父页面能观察到的行为 | Reiki</title><meta name="author" content="Reiki"><meta name="copyright" content="Reiki"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="一次 Vue 选择弹窗迁移涉及 Vue 2、Vue 3 和新的移动端组件库。旧弹窗负责搜索、选择、回填和确认，外部表单还依赖它怎样初始化。即使新窗口看起来接近，只要关闭后回填了不同类型的值，原来的表单仍会出问题。我先把父页面依赖的行为写出来，再做组件迁移。 从「把组件放进新项目」追到实际调用方历史里的迁移要求不止换 Vue 版本。原组件还会向后端查列表、接收传入条件、显示已有选择，有的调用方还要接">
+<meta property="og:type" content="article">
+<meta property="og:title" content="迁移 Vue 选择组件，先固定父页面能观察到的行为">
+<meta property="og:url" content="https://htlimite.github.io/posts/744ca6dc/index.html">
+<meta property="og:site_name" content="Reiki">
+<meta property="og:description" content="一次 Vue 选择弹窗迁移涉及 Vue 2、Vue 3 和新的移动端组件库。旧弹窗负责搜索、选择、回填和确认，外部表单还依赖它怎样初始化。即使新窗口看起来接近，只要关闭后回填了不同类型的值，原来的表单仍会出问题。我先把父页面依赖的行为写出来，再做组件迁移。 从「把组件放进新项目」追到实际调用方历史里的迁移要求不止换 Vue 版本。原组件还会向后端查列表、接收传入条件、显示已有选择，有的调用方还要接">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://htlimite.github.io/img/styles/ink-scroll/covers/07.webp">
+<meta property="article:published_time" content="2026-12-02T12:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T01:58:11.938Z">
+<meta property="article:author" content="Reiki">
+<meta property="article:tag" content="Vue">
+<meta property="article:tag" content="前端">
+<meta property="article:tag" content="组件迁移">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://htlimite.github.io/img/styles/ink-scroll/covers/07.webp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://htlimite.github.io/posts/744ca6dc/index.html"><link rel="preconnect" href="https://cdn.bootcdn.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="preload" as="image" href="/img/ui/ink-mountain-hero.webp" fetchpriority="low"><link rel="preload" as="image" href="/img/styles/ink-scroll/covers/07.webp" fetchpriority="high"><link rel="manifest" href="/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/img/pwa/icon-192.png"/><link rel="icon" type="image/png" sizes="32x32" href="/img/pwa/icon-192.png"/><link rel="icon" type="image/png" sizes="16x16" href="/img/pwa/icon-192.png"/><link rel="mask-icon" href="/img/pwa/icon-512.png" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.33/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Reiki","link":"链接: ","source":"来源: Reiki","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.bootcdn.net/ajax/libs/egjs-infinitegrid/4.11.1/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: true,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  scrollbar: 'always_hide',
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '迁移 Vue 选择组件，先固定父页面能观察到的行为',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: undefined,
+  isToc: true,
+  postUpdate: '2026-12-03 01:58:11'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0e17')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><style>#archive .article-sort-item-title:hover{color:var(--rt-primary)!important}#archive .article-sort::before{background:var(--rt-primary)!important}#archive .article-sort-item-year{color:var(--rt-primary)!important}#archive .article-sort-item{transition:box-shadow 0.3s,transform 0.3s!important}#archive .article-sort-item:hover{box-shadow:0 4px 12px rgba(var(--rt-primary-rgb),.18)!important;transform:translateX(4px)}#archive .article-sort-item-year::before{content:"●";color:var(--rt-primary);margin-right:6px}</style><!-- hexo injector head_end start --><meta name="robots" content="noindex,follow">
+<!-- photo-style-bg -->
+<style id="rt-photo-style-bg">#web_bg{background:url(/img/styles/ink-scroll/bg.webp) !important;background-attachment:local !important;background-position:center !important;background-size:cover !important;background-repeat:no-repeat !important}</style>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Reiki" type="application/atom+xml">
+</head><body><div id="loading-bar" aria-hidden="true"><div class="loading-bar-progress"></div></div><div id="rt-loader" aria-hidden="true" role="status" aria-live="polite"><div class="rt-loader-mask"></div><div class="rt-loader-fx" aria-hidden="true"><div class="rt-nebula rt-nebula-a"></div><div class="rt-nebula rt-nebula-b"></div><div class="rt-nebula rt-nebula-c"></div><div class="rt-blob rt-blob-1"></div><div class="rt-blob rt-blob-2"></div><div class="rt-blob rt-blob-3"></div><div class="rt-stars rt-stars-a"></div><div class="rt-stars rt-stars-b"></div><div class="rt-stars rt-stars-c"></div><div class="rt-grid"></div><div class="rt-meteor rt-meteor-1"></div><div class="rt-meteor rt-meteor-2"></div><div class="rt-meteor rt-meteor-3"></div><div class="rt-spark rt-spark-1"></div><div class="rt-spark rt-spark-2"></div><div class="rt-spark rt-spark-3"></div><div class="rt-spark rt-spark-4"></div><div class="rt-spark rt-spark-5"></div><div class="rt-spark rt-spark-6"></div><div class="rt-spark rt-spark-7"></div><div class="rt-spark rt-spark-8"></div></div><div class="rt-loader-center"><div class="rt-loader-stage"><div class="rt-orbit rt-orbit-a"></div><div class="rt-orbit rt-orbit-b"></div><div class="rt-orbit rt-orbit-c"></div><svg class="rt-progress-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rt-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="rt-grad-primary" offset="0%"></stop><stop class="rt-grad-accent" offset="55%"></stop><stop class="rt-grad-inverse" offset="100%"></stop></linearGradient></defs><circle class="rt-ring-bg" cx="60" cy="60" r="54"></circle><circle class="rt-ring-fg" cx="60" cy="60" r="54"></circle></svg><div class="rt-loader-core"><img src="/img/favicon.png" alt=""></div></div><div class="rt-loader-percent-wrap"><div class="rt-loader-percent">0%</div><div class="rt-loader-meter" aria-hidden="true"><div class="rt-loader-meter-fill"></div></div></div><div class="rt-loader-brand">Reiki</div><div class="rt-loader-text">正在连接云端…</div></div></div><script>;(function () {
+  var load = window.__RT_LOAD__ || {}
+  var p = Math.max(0, Math.min(1, Number(load.progress) || 0))
+  var wrap = document.querySelector('#rt-loader .rt-loader-percent-wrap')
+  var percent = document.querySelector('#rt-loader .rt-loader-percent')
+  var meter = document.querySelector('#rt-loader .rt-loader-meter-fill')
+  var ring = document.querySelector('#rt-loader .rt-ring-fg')
+  var text = document.querySelector('#rt-loader .rt-loader-text')
+  var msgs = (window.__RT_CONFIG__ && window.__RT_CONFIG__.loading && window.__RT_CONFIG__.loading.messages) || []
+  if (percent && !(wrap && wrap.classList.contains('is-hidden'))) percent.textContent = Math.floor(p * 100) + '%'
+  if (meter) meter.style.width = (Math.floor(p * 1000) / 10) + '%'
+  if (ring) ring.style.strokeDashoffset = String(339.292 * (1 - p))
+  if (text && msgs.length) {
+    var n = msgs.length
+    var idx = p >= 1 ? n - 1 : Math.min(n - 1, Math.floor(p * n))
+    if (msgs[idx]) text.textContent = msgs[idx]
+  }
+})()
+</script><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.jpg" onerror="onerror=null;src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">46</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/img/styles/ink-scroll/covers/07.webp')"><nav id="nav"><span id="blog-info"><a href="/" title="Reiki"><span class="site-name">Reiki</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">迁移 Vue 选择组件，先固定父页面能观察到的行为</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-02T12:07:00.000Z" title="发表于 2026-12-02 12:07:00">2026-12-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-03T01:58:11.938Z" title="更新于 2026-12-03 01:58:11">2026-12-03</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">1.8k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>5分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="迁移 Vue 选择组件，先固定父页面能观察到的行为"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner" data-motion><div id="post"><article class="post-content" id="article-container"><p>一次 Vue 选择弹窗迁移涉及 Vue 2、Vue 3 和新的移动端组件库。旧弹窗负责搜索、选择、回填和确认，外部表单还依赖它怎样初始化。即使新窗口看起来接近，只要关闭后回填了不同类型的值，原来的表单仍会出问题。我先把父页面依赖的行为写出来，再做组件迁移。</p>
+<h2 id="从「把组件放进新项目」追到实际调用方"><a href="#从「把组件放进新项目」追到实际调用方" class="headerlink" title="从「把组件放进新项目」追到实际调用方"></a>从「把组件放进新项目」追到实际调用方</h2><p>历史里的迁移要求不止换 Vue 版本。原组件还会向后端查列表、接收传入条件、显示已有选择，有的调用方还要接桥接能力。直接把旧模板和方法搬过去，即使新项目可以编译，也可能把这些依赖留在旧的全局对象里。继续核对时，我把界面、请求和宿主能力拆开。</p>
+<p>先找到一个真实使用它的父页面，记录它打开弹窗时传了什么，确认和取消之后分别收到什么，再把列表查询换成新工程一致的请求方式。若宿主有扫码等能力，先检查新宿主是否提供相同入口。页面上出现了一个扫码按钮，只能证明界面渲染成功。</p>
+<p>同一轮迁移的记录里，还处理了输入框占位符和浮动标签重叠。这条记录适合单独验收输入框的空值和聚焦表现。选择结果有没有正确回到表单，仍要通过调用方的事件和请求去确认。两项结果放在一起，交接者能知道视觉修整与业务交互分别验证到了哪里。</p>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>最容易漏掉的旧行为</th>
+<th>一项直接的复查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换移动端组件库</td>
+<td>点击遮罩或系统返回的取消含义</td>
+<td>关闭后表单值保持进入前的状态</td>
+</tr>
+<tr>
+<td>换请求封装</td>
+<td>打开时默认筛选、异常提示</td>
+<td>对照一次请求体及失败显示</td>
+</tr>
+<tr>
+<td>换选择和回填事件</td>
+<td>确认提交的是稳定 ID，展示用另外的数据</td>
+<td>核对父页面事件与后续接口入参</td>
+</tr>
+<tr>
+<td>换宿主桥接</td>
+<td>旧回调正常返回空值或失败</td>
+<td>在支持桥接的实际宿主重跑一次</td>
+</tr>
+</tbody></table>
+<h2 id="把交互契约列在实现之前"><a href="#把交互契约列在实现之前" class="headerlink" title="把交互契约列在实现之前"></a>把交互契约列在实现之前</h2><table>
+<thead>
+<tr>
+<th>父页面动作</th>
+<th>组件需要保留的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带着既有值打开</td>
+<td>显示已有选择，仍使用原来的 ID 类型</td>
+</tr>
+<tr>
+<td>选中一项</td>
+<td>弹窗里有临时选中项，父表单等待确认</td>
+</tr>
+<tr>
+<td>确认</td>
+<td>向父页面发出一次值变更，并按原约定关闭</td>
+</tr>
+<tr>
+<td>取消或点击遮罩</td>
+<td>丢弃临时选择，保留进入弹窗前的值</td>
+</tr>
+<tr>
+<td>列表重载</td>
+<td>用稳定 ID 匹配选中项，再使用新列表中的展示文字</td>
+</tr>
+<tr>
+<td>查询返回失败</td>
+<td>保留清晰的错误和重试入口</td>
+</tr>
+</tbody></table>
+<p>迁移时可先把旧组件依赖的父页面调用列一遍，包括 props、事件、公开方法和插槽。判断某个行为是否重要，可以检查是否有调用方用到它。例如旧页面可能以数字 ID 发请求，而新弹窗返回含 label 的对象。即使选项文本一致，也要记录并验证最终传给后端的类型。</p>
+<h2 id="把弹窗草稿和表单值分开"><a href="#把弹窗草稿和表单值分开" class="headerlink" title="把弹窗草稿和表单值分开"></a>把弹窗草稿和表单值分开</h2><img src="/img/agent-history/picker-value-contract.png" class="" title="弹窗草稿和父页面值" alt="取消时丢弃草稿，父页面保持原值。确认时回传稳定 ID 和显示信息，父页面写回。">
+
+<p>在 Vue 3 中，常见的组件 <code>v-model</code> 契约是接收 <code>modelValue</code> 并发出 <code>update:modelValue</code>。弹窗内部仍可以维护一个候选项，确认时再把稳定标识交给外部。取消时只关闭弹窗。 <a target="_blank" rel="noopener" href="https://vuejs.org/guide/components/v-model.html">Vue 组件 v-model</a></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">&lt;script setup&gt;</span><br><span class="line">import &#123; ref &#125; from &#x27;vue&#x27;</span><br><span class="line"></span><br><span class="line">const props = defineProps(&#123; modelValue: [String, Number] &#125;)</span><br><span class="line">const emit = defineEmits([&#x27;update:modelValue&#x27;, &#x27;close&#x27;])</span><br><span class="line">const selected = ref(null)</span><br><span class="line"></span><br><span class="line">function open() &#123;</span><br><span class="line">  selected.value = props.modelValue ?? null</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">function confirm() &#123;</span><br><span class="line">  emit(&#x27;update:modelValue&#x27;, selected.value)</span><br><span class="line">  emit(&#x27;close&#x27;)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">function cancel() &#123;</span><br><span class="line">  emit(&#x27;close&#x27;)</span><br><span class="line">&#125;</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+
+<p>示例只展示值的流向。实际组件要在弹窗打开时调用 <code>open</code>，并把列表交互绑定到 <code>selected</code>。若旧组件存在「清空即提交」的特殊行为，应把它单独写进矩阵。空值也要区分 <code>null</code>、空字符串和数字 <code>0</code>。用空值合并运算符 <code>??</code> 初始化，可以保留合法的 <code>0</code>。</p>
+<p>回填还要考虑一个时序。第一次打开时给了既有 ID，列表稍后才返回。可以先保存 ID，等响应到达再映射显示项。如果选项列表更新了显示文字，保持稳定的身份，然后使用新的文字。用户已经在窗口中做了临时选择时，也要避免较晚返回的默认值把它覆盖。</p>
+<h2 id="给异步查询做一次反序验证"><a href="#给异步查询做一次反序验证" class="headerlink" title="给异步查询做一次反序验证"></a>给异步查询做一次反序验证</h2><p>选择弹窗常和搜索请求绑定。先输入 A、再输入 B，A 的响应可能最后才回来。组件内可以给加载请求编号，只接收最新请求的列表结果。一次简单的验证是延迟 A、让 B 先返回，再确认列表仍显示 B 的结果。若高亮项来自 A 的旧列表，也要核对它不会覆盖 B 的候选。</p>
+<h3 id="用一个父页面保存迁移前后的结果"><a href="#用一个父页面保存迁移前后的结果" class="headerlink" title="用一个父页面保存迁移前后的结果"></a>用一个父页面保存迁移前后的结果</h3><p>准备一个最小父页面，表单里先放一个有效的数字 ID，包括容易被真假判断误伤的 <code>0</code>。打开选择器后，模拟一次列表还在查询的状态，再返回带有这个 ID 的选项，检查显示值是否正确。选了新值后先取消，观测父页面记录仍为旧值。再次打开并确认，核对实际发出的更新事件和随后的接口参数。</p>
+<p>复查时，我会在同一份表里记下事件名、事件参数、是否关闭弹窗和下一步请求体。旧版与新版的显示组件可以不同。父页面依赖的交互如果确实变化，应列出具体受影响的调用方。有其他页面依赖同一组件时，也能在上线前检查这些表单是否需要一起改。</p>
+<p>如果迁移里替换了网络请求封装，还要保留请求失败的分支。比如查询失败时保留用户输入、给出下一次重试入口。有些封装会用异常表示失败，有些返回包含错误字段的响应。确认新版如何识别这两个结果，再触发一次故障回归。</p>
+<p>这类迁移的测试重点是父页面行为。分别跑一轮初始回填、确认回传、取消、空值、重开和搜索乱序，再检查一个真实表单发出的请求体。视觉变化可以在这之后单独评审。看见弹窗能打开只是最早的一项检查。</p>
+<p>验收记录应注明检查层级。代码和构建可以验证依赖与语法。模拟响应可以验证空值和顺序。真实父页面可以验证调用方用法。宿主专属能力还要在对应环境查看。如果过去的记录只覆盖某一层，复盘就保留这一层的结果和后一层待测情形。这样能判断改动是否达到「核心交互一致」，也能给接手人留下明确的下一项验证。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://htlimite.github.io">Reiki</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://htlimite.github.io/posts/744ca6dc/">https://htlimite.github.io/posts/744ca6dc/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://htlimite.github.io" target="_blank">Reiki</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Vue/">Vue</a><a class="post-meta__tags" href="/tags/%E5%89%8D%E7%AB%AF/">前端</a><a class="post-meta__tags" href="/tags/%E7%BB%84%E4%BB%B6%E8%BF%81%E7%A7%BB/">组件迁移</a></div><div class="post_share"><div class="social-share" data-image="/img/styles/ink-scroll/covers/07.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/butterfly-extsrc/1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.bootcdn.net/ajax/libs/butterfly-extsrc/1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/posts/d3a7d2fd/" title="导出选中行时，空 ID 列表应该发生什么"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" onerror="onerror=null;src='/img/styles/ink-scroll/errorPost.webp'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">导出选中行时，空 ID 列表应该发生什么</div></div></a></div><div class="next-post pull-right"><a href="/posts/9927cfd3/" title="附件上传成功之后，确认弹窗应该等到哪一步"><img class="cover" src="/img/styles/ink-scroll/covers/01.webp" onerror="onerror=null;src='/img/styles/ink-scroll/errorPost.webp'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">附件上传成功之后，确认弹窗应该等到哪一步</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/posts/f8e09374/" title="Vue"><img class="cover" src="/img/styles/ink-scroll/covers/08.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-14</div><div class="title">Vue</div></div></a></div><div><a href="/posts/2910840a/" title="记忆之词-多端重构"><img class="cover" src="/img/styles/ink-scroll/covers/10.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-28</div><div class="title">记忆之词-多端重构</div></div></a></div><div><a href="/posts/d3a7d2fd/" title="导出选中行时，空 ID 列表应该发生什么"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-02</div><div class="title">导出选中行时，空 ID 列表应该发生什么</div></div></a></div><div><a href="/posts/efca0970/" title="小程序启动页换了样式，加载进度怎样继续可信"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-02</div><div class="title">小程序启动页换了样式，加载进度怎样继续可信</div></div></a></div><div><a href="/posts/9927cfd3/" title="附件上传成功之后，确认弹窗应该等到哪一步"><img class="cover" src="/img/styles/ink-scroll/covers/01.webp" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-02</div><div class="title">附件上传成功之后，确认弹窗应该等到哪一步</div></div></a></div></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.jpg" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"/></div><div class="author-info__name">Reiki</div><div class="author-info__description">cloud</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">46</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" href="https://htlimite.github.io/atom.xml" target="_blank" rel="noopener noreferrer"><i class="fa fa-rss"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/HtLimite" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:quanqiuyouxiang@126.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E3%80%8C%E6%8A%8A%E7%BB%84%E4%BB%B6%E6%94%BE%E8%BF%9B%E6%96%B0%E9%A1%B9%E7%9B%AE%E3%80%8D%E8%BF%BD%E5%88%B0%E5%AE%9E%E9%99%85%E8%B0%83%E7%94%A8%E6%96%B9"><span class="toc-number">1.</span> <span class="toc-text">从「把组件放进新项目」追到实际调用方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E4%BA%A4%E4%BA%92%E5%A5%91%E7%BA%A6%E5%88%97%E5%9C%A8%E5%AE%9E%E7%8E%B0%E4%B9%8B%E5%89%8D"><span class="toc-number">2.</span> <span class="toc-text">把交互契约列在实现之前</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E5%BC%B9%E7%AA%97%E8%8D%89%E7%A8%BF%E5%92%8C%E8%A1%A8%E5%8D%95%E5%80%BC%E5%88%86%E5%BC%80"><span class="toc-number">3.</span> <span class="toc-text">把弹窗草稿和表单值分开</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%99%E5%BC%82%E6%AD%A5%E6%9F%A5%E8%AF%A2%E5%81%9A%E4%B8%80%E6%AC%A1%E5%8F%8D%E5%BA%8F%E9%AA%8C%E8%AF%81"><span class="toc-number">4.</span> <span class="toc-text">给异步查询做一次反序验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E4%B8%80%E4%B8%AA%E7%88%B6%E9%A1%B5%E9%9D%A2%E4%BF%9D%E5%AD%98%E8%BF%81%E7%A7%BB%E5%89%8D%E5%90%8E%E7%9A%84%E7%BB%93%E6%9E%9C"><span class="toc-number">4.1.</span> <span class="toc-text">用一个父页面保存迁移前后的结果</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/d0d07880/" title="Hexo 重建成功后，浏览器为什么还显示旧样式"><img src="/img/styles/ink-scroll/covers/01.webp" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="Hexo 重建成功后，浏览器为什么还显示旧样式"/></a><div class="content"><a class="title" href="/posts/d0d07880/" title="Hexo 重建成功后，浏览器为什么还显示旧样式">Hexo 重建成功后，浏览器为什么还显示旧样式</a><time datetime="2026-12-02T12:13:00.000Z" title="发表于 2026-12-02 12:13:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/efca0970/" title="小程序启动页换了样式，加载进度怎样继续可信"><img src="/img/styles/ink-scroll/covers/02.webp" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="小程序启动页换了样式，加载进度怎样继续可信"/></a><div class="content"><a class="title" href="/posts/efca0970/" title="小程序启动页换了样式，加载进度怎样继续可信">小程序启动页换了样式，加载进度怎样继续可信</a><time datetime="2026-12-02T12:12:00.000Z" title="发表于 2026-12-02 12:12:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/87ead8b8/" title="给可搬运的 Agent 插件做一次相对路径验收"><img src="/img/styles/ink-scroll/covers/08.webp" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="给可搬运的 Agent 插件做一次相对路径验收"/></a><div class="content"><a class="title" href="/posts/87ead8b8/" title="给可搬运的 Agent 插件做一次相对路径验收">给可搬运的 Agent 插件做一次相对路径验收</a><time datetime="2026-12-02T12:11:00.000Z" title="发表于 2026-12-02 12:11:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/9e82317e/" title="排查 Windows 句柄持续增长，从三组同状态对照开始"><img src="/img/styles/ink-scroll/covers/10.webp" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="排查 Windows 句柄持续增长，从三组同状态对照开始"/></a><div class="content"><a class="title" href="/posts/9e82317e/" title="排查 Windows 句柄持续增长，从三组同状态对照开始">排查 Windows 句柄持续增长，从三组同状态对照开始</a><time datetime="2026-12-02T12:10:00.000Z" title="发表于 2026-12-02 12:10:00">2026-12-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/402e954a/" title="构建目标和重装依赖，应该各有一只开关"><img src="/img/styles/ink-scroll/covers/02.webp" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="构建目标和重装依赖，应该各有一只开关"/></a><div class="content"><a class="title" href="/posts/402e954a/" title="构建目标和重装依赖，应该各有一只开关">构建目标和重装依赖，应该各有一只开关</a><time datetime="2026-12-02T12:09:00.000Z" title="发表于 2026-12-02 12:09:00">2026-12-02</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url('/img/styles/ink-scroll/footer.webp')"><div id="footer-wrap"><div class="copyright">&copy;2022 - 2026 By Reiki</div><div class="footer_custom_text"><div class="rt-beian"><div class="rt-beian-row"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2024030857号</a><img class="icp-icon" src="https://qcloudimg.tencent-cloud.cn/raw/eed02831a0e201b8d794c8282c40cf2e.png" alt="公安备案" width="17" height="17" loading="lazy" referrerpolicy="no-referrer"/><a href="https://beian.mps.gov.cn/#/query/webSearch?code=61102402611054" target="_blank" rel="noreferrer noopener">陕公网安备61102402611054</a></div><div class="rt-beian-time">在天堂：<span id="span_dt_dt"></span></div></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-water" aria-hidden="true"></span><span class="scroll-percent">0</span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.33/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'HtLimite/blog-hexo',
+      'data-repo-id': 'R_kgDOP_z0ig',
+      'data-category-id': 'DIC_kwDOP_z0is4DBC8X',
+      'data-mapping': 'pathname',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },null)
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment= loadGiscus
+  }
+})()</script></div><script src="/js/time.js"></script><script src="/js/vendor/xmind-embed-viewer.js"></script><script src="/js/theme-palette.js"></script><script src="/js/loading.js"></script><script src="/js/progress-bar.js"></script><script src="/js/darkmode-transition.js"></script><script src="/js/motion-runtime.js"></script><script src="https://cdn.bootcdn.net/ajax/libs/pjax/0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["link[rel=\"canonical\"]","meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+var pjax = typeof Pjax === 'function' ? new Pjax({
+  elements: 'a:not([target="_blank"]):not([download]):not([href*="/tools/"]):not([href$=".pdf"]):not([href$=".zip"]):not([href$=".xmind"]):not([href$=".xml"]):not([href*=".xml?"]):not([href$=".rss"]):not([href$=".atom"]):not([href$=".json"]):not([href$=".txt"]):not([href*="mailto:"]):not([href*="javascript:"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+}) : null
+if (pjax) {
+  window.pjax = pjax
+  document.documentElement.setAttribute('data-rt-pjax', '1')
+}
+
+document.addEventListener('pjax:send', function () {
+  // 全局顶栏进度：#loading-bar 不在 #body-wrap 内，不会被替换、不会整页白闪
+  try { sessionStorage.removeItem('rt_nav_bar') } catch (e) {}
+  document.documentElement.classList.add('rt-topbar-loading')
+  document.documentElement.classList.remove('rt-show-loader')
+  var bar = document.getElementById('loading-bar')
+  if (bar) bar.classList.add('is-active')
+  // 进度只由 __RT_TOPBAR__ / loading.js 单调推进，这里不写死 translateX
+  if (window.__RT_TOPBAR__ && typeof window.__RT_TOPBAR__.start === 'function') {
+    window.__RT_TOPBAR__.start()
+  }
+
+  // removeEventListener
+  window.__rtPjaxEventsCleared = true
+  btf.removeGlobalFnEvent('pjax')
+  btf.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+
+  typeof disqusjs === 'object' && disqusjs.destroy()
+})
+
+document.addEventListener('pjax:complete', function () {
+  if (window.__RT_TOPBAR__ && typeof window.__RT_TOPBAR__.end === 'function') {
+    window.__RT_TOPBAR__.end()
+  } else {
+    var bar = document.getElementById('loading-bar')
+    var fill = bar && bar.querySelector('.loading-bar-progress')
+    if (fill) fill.style.transform = 'translateX(0%)'
+    setTimeout(function () {
+      document.documentElement.classList.remove('rt-topbar-loading')
+      if (bar) bar.classList.remove('is-active')
+      if (fill) {
+        fill.style.transition = 'none'
+        fill.style.transform = 'translateX(-100%)'
+        void fill.offsetWidth
+        fill.style.transition = ''
+      }
+    }, 220)
+  }
+
+  window.__rtPjaxEventsCleared = false
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (window.__RT_TOPBAR__ && typeof window.__RT_TOPBAR__.end === 'function') {
+    window.__RT_TOPBAR__.end()
+  }
+  if (e.request && e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+    return
+  }
+  if (window.__rtPjaxEventsCleared && typeof window.restoreInteractiveFn === 'function') {
+    window.restoreInteractiveFn()
+  }
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=4.13.0"></script></div></div></body></html>

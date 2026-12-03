@@ -1399,8 +1399,8 @@
     <title>Vue</title>
     <url>/posts/f8e09374/</url>
     <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><h1 id="思维导图"><a href="#思维导图" class="headerlink" title="思维导图"></a>思维导图</h1>
-    <div id="xmind-pn5mej2" style="height: 600px; width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; position: relative;">
-      <div id="xmind-pn5mej2-msg" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666;">
+    <div id="xmind-hrqvin1" style="height: 600px; width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; position: relative;">
+      <div id="xmind-hrqvin1-msg" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666;">
         正在加载思维导图...
       </div>
     </div>
@@ -1408,8 +1408,8 @@
     <script>
     (function() {
       const init = () => {
-        const container = document.getElementById('xmind-pn5mej2');
-        const msgBox = document.getElementById('xmind-pn5mej2-msg');
+        const container = document.getElementById('xmind-hrqvin1');
+        const msgBox = document.getElementById('xmind-hrqvin1-msg');
         
         // 检查库是否加载
         if (typeof XMindEmbedViewer === 'undefined') {
@@ -1426,7 +1426,7 @@
         function runViewer() {
           // 2. 初始化 Viewer
           const viewer = new XMindEmbedViewer({
-            el: '#xmind-pn5mej2',
+            el: '#xmind-hrqvin1',
             region: 'cn', // <--- 关键！国内必须加这个！
             styles: { height: '100%', width: '100%' } // 确保撑满容器
           });
@@ -1461,6 +1461,234 @@
       </categories>
       <tags>
         <tag>Vue</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>把 Agent 的长对话交接成一份能继续做事的记录</title>
+    <url>/posts/e32198ae/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一段排查对话到了几百轮，下一位接手的人往往先看到最后一条汇报。里面如果只有「基本正常」或「检查完成」，就很难判断哪些东西能直接复用，哪些需要重做。我整理本机 Agent 历史时，反复遇到这种断点。</p>
+<h2 id="交接时先找出已经变化的目标"><a href="#交接时先找出已经变化的目标" class="headerlink" title="交接时先找出已经变化的目标"></a>交接时先找出已经变化的目标</h2><p>本次经历起初是盘点本机有哪些会话，要求列出 ID、时间、来源和归档状态。目录和 CSV 做完之后，用户澄清最终目标是从历史里提炼能发布的经验。这一步改变了交付物。交接如果只有「会话已扫描」，接手的人很可能以为正文也处理完了。</p>
+<p>我会把沿用的结果、变化的目标和缺少的输入写在相邻位置。原目录已验证的是会话覆盖和来源。新任务需要确认正文可用、选题能回到实际问题，还要把公开版本放到本地预览。在这些条件下，旧清单能回答起点是什么，也能解释为什么还要补读数据库和归档。</p>
+<p>依赖的批准状态也应保留。本地稿件构建通过是一项技术结果。选定稿件、同意上线是另一项用户决策。把两条并排写下，接手人知道当前可以继续修稿和验证，也知道什么时候会触发部署。</p>
+<h2 id="交接里最有用的四项"><a href="#交接里最有用的四项" class="headerlink" title="交接里最有用的四项"></a>交接里最有用的四项</h2><table>
+<thead>
+<tr>
+<th>要保留的内容</th>
+<th>实际写法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标和边界</td>
+<td>要解决什么，在哪个环境下判断完成</td>
+</tr>
+<tr>
+<td>已作出的选择</td>
+<td>哪个方案被采用，选择是由什么证据推动的</td>
+</tr>
+<tr>
+<td>已执行的验证</td>
+<td>命令或操作、作用范围、观察到的结果</td>
+</tr>
+<tr>
+<td>余下的工作</td>
+<td>具体缺什么，以及哪个动作能缩小不确定性</td>
+</tr>
+</tbody></table>
+<p>我用过一个很直接的例子。最初的任务是清点会话目录，交付 JSON 和 CSV。后续目标变成读正文并提炼成博客。前一阶段的目录统计仍能用作对账基线，但需要增加一项单独的正文检查。交接里写清「已找到会话文件」和「已解析出消息」各自的证据，接手后就能从真正尚未完成的步骤开始。</p>
+<h2 id="把验收写成能被复查的句子"><a href="#把验收写成能被复查的句子" class="headerlink" title="把验收写成能被复查的句子"></a>把验收写成能被复查的句子</h2><p>「已核对 SQLite」信息很少。更容易接手的写法是「对没有正文文件的会话逐个按 ID 查询历史投影，22 条得到用户或助手消息」。类似地，「博客检查完了」可以写成「本地构建成功，每篇新文章的预览地址都打开过，生产发布等待稿件确认」。</p>
+<p>遇到有争议的结论，我会留一条证据和一条证据能支持的最窄结论。例如，目录访问被拒绝只能说明当前身份无法统计该目录。曾经读到过几个目录项，是另一次检查的证据。把两条分开留下，下一位能判断该补哪一次验证。</p>
+<h3 id="一份可以直接续做的交接"><a href="#一份可以直接续做的交接" class="headerlink" title="一份可以直接续做的交接"></a>一份可以直接续做的交接</h3><img src="/img/agent-history/handoff-evidence.png" class="" title="会话整理的交接变化" alt="从会话目录盘点转为整理对话正文，补查 SQLite 证据后进入本地审阅。">
+
+<p>把上一段任务里的状态写成下面这样的简报，接手的人可以先核对结论，再往下推进。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本地会话整理的示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本阶段交付</td>
+<td>每个可核验来源列出会话数、正文覆盖和读取失败</td>
+</tr>
+<tr>
+<td>已完成</td>
+<td>当前目录与归档按会话 ID 对账，重复副本已经归并</td>
+</tr>
+<tr>
+<td>已观察</td>
+<td>SQLite 投影能补充部分缺正文文件的记录</td>
+</tr>
+<tr>
+<td>待确认</td>
+<td>某个历史备份目录无法枚举，记录数量未知</td>
+</tr>
+<tr>
+<td>下一动作</td>
+<td>在其余可读取来源中，先核对消息角色和顺序，再处理全量</td>
+</tr>
+<tr>
+<td>发布状态</td>
+<td>稿件构建并进入审阅，由用户选定上线文章</td>
+</tr>
+</tbody></table>
+<p>交接要进仓库或给多个 Agent 复用时，可以直接取这份 YAML 改字段。<code>evidence</code> 对应已经观察到的结果，<code>next_action</code> 带上完成标准，<code>approval</code> 单独记录发布状态。</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">goal:</span> <span class="string">把本机可读的</span> <span class="string">Agent</span> <span class="string">历史整理成待审文章</span></span><br><span class="line"><span class="attr">evidence:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">check:</span> <span class="string">当前目录、归档和数据库按会话</span> <span class="string">ID</span> <span class="string">对账</span></span><br><span class="line">    <span class="attr">observed:</span> <span class="string">已合并同一会话在不同位置的副本</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">check:</span> <span class="string">按缺失会话文件的</span> <span class="string">ID</span> <span class="string">查询历史投影</span></span><br><span class="line">    <span class="attr">observed:</span> <span class="string">补回</span> <span class="number">22</span> <span class="string">个会话的对话文本</span></span><br><span class="line"><span class="attr">open_questions:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">question:</span> <span class="string">旧备份目录里还有多少会话</span></span><br><span class="line">    <span class="attr">status:</span> <span class="string">unknown</span></span><br><span class="line">    <span class="attr">reason:</span> <span class="string">当前身份无法枚举</span></span><br><span class="line"><span class="attr">next_action:</span></span><br><span class="line">  <span class="attr">task:</span> <span class="string">在浏览器查看待审文章</span></span><br><span class="line">  <span class="attr">done_when:</span> <span class="string">每个预览地址均能打开，代码块和图片正常显示</span></span><br><span class="line"><span class="attr">approval:</span></span><br><span class="line">  <span class="attr">publication:</span> <span class="string">pending_review</span></span><br></pre></td></tr></table></figure>
+
+<p>我通常把原来的长会话当作引文索引，在简报里仅放需要复查的定位信息。接手人要理解结论，可以直接打开对应文件或查看短复现。要追究一个决策，才需要回看那一段会话。这比在交接里复制几屏执行日志更容易维护。</p>
+<h3 id="交接要能跟上结论变化"><a href="#交接要能跟上结论变化" class="headerlink" title="交接要能跟上结论变化"></a>交接要能跟上结论变化</h3><p>如果新一轮检查推翻了旧判断，我会更新简报主结论，并保留改变判断的证据。比如一次主题回归测试在加稿前已有失败，后来独立验证稿件页面都能生成，就把这两种结果按各自范围记录。简报写清测试命令和检查对象，比反复强调「构建没问题」更有帮助。</p>
+<p>另一类变化发生在故障排查里。一次句柄增长的对照在三组客户端页面状态一致后，才获得了可比较的结果。较早的短采样只说明当时波动较小，没确认登录和页面加载已经完成。如果交接只写「停用后稳定」，后来的人容易重复引用不匹配的结果。补上何时开始采、记录了哪些对象、恢复原条件是否复现，才能把结果的可信度带过去。</p>
+<h3 id="从命令到结论之间留一条可走的路"><a href="#从命令到结论之间留一条可走的路" class="headerlink" title="从命令到结论之间留一条可走的路"></a>从命令到结论之间留一条可走的路</h3><p>我会在本地留下输出位置和必要的定位信息，再把可公开的结论改写成几句话。对于一个被标成「已验证」的结果，接手人应该能找到动作、观察结果和修正前后的区别。如果只有一句助手自报，还应说明缺的是原始输出、运行环境，还是用户确认的实际行为。</p>
+<table>
+<thead>
+<tr>
+<th>看到的记录</th>
+<th>可以在交接里怎么写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>用户提出希望增加一批回归用例</td>
+<td>记录为验收要求</td>
+</tr>
+<tr>
+<td>助手给出待运行命令</td>
+<td>记录为下一步</td>
+</tr>
+<tr>
+<td>命令返回退出码和测试结果</td>
+<td>记下环境、命令、通过和失败数量</td>
+</tr>
+<tr>
+<td>同一问题有后续纠正</td>
+<td>更新结论，保留推翻旧结论的证据</td>
+</tr>
+<tr>
+<td>只通过了本地构建</td>
+<td>确认生成产物，继续检查实际使用的环境</td>
+</tr>
+</tbody></table>
+<p>做完交接后，可以让复查的人只读简报，试着回答「现在该做什么」和「做完如何知道它正确」。如果只能回到长历史重新找，说明简报缺了关键步骤、验证范围或依赖。补上其中最少的一条，往往比重新写长篇过程更有效。</p>
+<p>另一个例子是后端迁移。早期记录提出了框架和数据迁移方案，后面才遇到构建依赖下载超时。此时如果先跳过一部分检查得到打包产物，交接应逐项写下「已生成可打包产物」「完整测试还没跑通」以及需要重试的依赖条件。对接手者来说，下一步先验证依赖与测试环境，节省了再去重做整套架构方案的时间。</p>
+<p>长时间续作也可以保留一条变更日志。把「此前的判断」「后来什么证据推翻它」「现在采用的口径」写在同一行。文章复盘时，这些变化往往最值得保留。它们解释了后来为什么改变策略，读者也能借用这套判断方法。</p>
+<h2 id="给交接一个明确的起点"><a href="#给交接一个明确的起点" class="headerlink" title="给交接一个明确的起点"></a>给交接一个明确的起点</h2><p>交接末尾写下一个足够小的下一步，避免把长对话中的每项待办重新展开。对历史整理，可以先核验一个新工具能否同时读出用户消息和助手回复。对博客，可以先检查待审分支基线，确定哪几项失败在文章加入前就存在。</p>
+<p>选题时，我会用同样的办法把多段历史归到同一问题下。读者真正能用到的，是如何从证据出发作决定，以及什么结果说明这个做法有效。原始对话留作本地索引，文章围绕这些可复核的判断来写。</p>
+]]></content>
+      <tags>
+        <tag>Agent</tag>
+        <tag>工作方法</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>构建目标和重装依赖，应该各有一只开关</title>
+    <url>/posts/402e954a/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一次发版排查中，有个名字看起来像“全部构建”的开关，判断条件实际围绕 <code>node_modules</code> 和安装步骤。有人通过变量名猜编译范围，有人通过硬盘上有没有依赖猜到底会编译哪些内容。这些判断如果不对应到脚本的实际分支，发版前很容易各说各的。</p>
+<h2 id="当时为什么有两个不同的版本解释"><a href="#当时为什么有两个不同的版本解释" class="headerlink" title="当时为什么有两个不同的版本解释"></a>当时为什么有两个不同的版本解释</h2><p>最早看到的是开发与 CI 的依赖状态并不完全一致。后面又观察到工作目录中部分产物的文件时间早于整轮发布结束的时间。两个信号容易被拼成一个结论，认为某个开关让构建用了旧版本。继续对照后，文件写入时间和镜像推送完成时间对应不同阶段。要判断实际部署了什么，还得追构建输入和最终被部署的产物。</p>
+<p>我先保留一个固定提交，再沿流水线的三个点逐项确认。安装使用哪份锁文件，构建调用哪个命令，发布实际选择哪个产物或镜像。这样每个疑点有能推翻它的证据。依赖安装看安装命令与锁文件，目标范围看构建入口，线上版本看最终发布引用。</p>
+<h2 id="从脚本里的消费者反推真实含义"><a href="#从脚本里的消费者反推真实含义" class="headerlink" title="从脚本里的消费者反推真实含义"></a>从脚本里的消费者反推真实含义</h2><p>我会先搜同名变量的全部引用，区分在哪些地方设定、哪些地方读取。然后沿着条件分支看它最终控制了哪些命令。只用于 <code>npm ci</code> 或依赖存在性判断的变量，应记录成安装策略。实际构建范围由工作区、构建命令和项目依赖图决定。</p>
+<p>可以用两列描述一次 CI 流程。第一列说明依赖从哪里来，第二列说明执行哪些目标。查看 CI 日志时，分别看见安装策略、锁文件输入和构建命令，之后就能核对一项参数到底影响了哪一列。</p>
+<table>
+<thead>
+<tr>
+<th>依赖策略</th>
+<th>构建策略</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按锁文件重新安装</td>
+<td>构建站点</td>
+<td>发布构建，环境要可复查</td>
+</tr>
+<tr>
+<td>使用已校验的缓存</td>
+<td>构建站点</td>
+<td>同锁文件下多次预览</td>
+</tr>
+<tr>
+<td>按锁文件重新安装</td>
+<td>运行指定项目的检查</td>
+<td>调试安装环境与目标测试</td>
+</tr>
+</tbody></table>
+<img src="/img/agent-history/install-and-build-switches.png" class="" title="验证安装策略与构建目标" alt="先固定构建目标对照依赖策略，再固定依赖策略对照目标，最后检查实际发布产物。">
+
+<p>下面是可放在构建入口的 JavaScript 示例。<code>site</code> 和 <code>docs</code> 是样例中预先允许的两个目标，分别对应 <code>package.json</code> 中已有的 <code>build</code> 和 <code>build:docs</code>。调用层应先确认缓存指纹匹配再传入 <code>cacheFingerprintMatches</code>。代码只输出计划，适合先用日志核对参数实际会触发的命令。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">planBuild</span>(<span class="params">&#123; target, reinstall = <span class="literal">false</span>, cacheFingerprintMatches = <span class="literal">false</span> &#125;</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> targets = <span class="keyword">new</span> <span class="title class_">Map</span>([</span><br><span class="line">    [<span class="string">&#x27;site&#x27;</span>, [<span class="string">&#x27;npm&#x27;</span>, <span class="string">&#x27;run&#x27;</span>, <span class="string">&#x27;build&#x27;</span>]],</span><br><span class="line">    [<span class="string">&#x27;docs&#x27;</span>, [<span class="string">&#x27;npm&#x27;</span>, <span class="string">&#x27;run&#x27;</span>, <span class="string">&#x27;build:docs&#x27;</span>]],</span><br><span class="line">  ]);</span><br><span class="line">  <span class="keyword">const</span> build = targets.<span class="title function_">get</span>(target);</span><br><span class="line">  <span class="keyword">if</span> (!build) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">`未知构建目标：<span class="subst">$&#123;target&#125;</span>`</span>);</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> &#123;</span><br><span class="line">    <span class="attr">install</span>: reinstall || !cacheFingerprintMatches ? [<span class="string">&#x27;npm&#x27;</span>, <span class="string">&#x27;ci&#x27;</span>] : <span class="literal">null</span>,</span><br><span class="line">    build,</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">planBuild</span>(&#123; <span class="attr">target</span>: <span class="string">&#x27;site&#x27;</span>, <span class="attr">cacheFingerprintMatches</span>: <span class="literal">true</span> &#125;));</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">planBuild</span>(&#123; <span class="attr">target</span>: <span class="string">&#x27;site&#x27;</span>, <span class="attr">reinstall</span>: <span class="literal">true</span> &#125;));</span><br></pre></td></tr></table></figure>
+
+<p>两次输出的构建命令都为 <code>npm run build</code>，第二次多了 <code>npm ci</code>。再把目标换成 <code>docs</code>，保持依赖参数不变，就能单独核对目标选择是否生效。</p>
+<h2 id="显式处理锁文件变化"><a href="#显式处理锁文件变化" class="headerlink" title="显式处理锁文件变化"></a>显式处理锁文件变化</h2><p>以 npm 为例，<code>npm ci</code> 适合按现有锁文件进行干净安装。项目依赖声明与锁文件不一致时，应先解决这处差异。生成产物、依赖下载缓存和工作目录里的 <code>node_modules</code> 分别有各自的生命周期。缓存有效与否可以用锁文件摘要、运行时版本和操作系统区分。 <a href="https://docs.npmjs.com/cli/v10/commands/npm-ci/">npm ci 文档</a></p>
+<p>一个简单的排查办法是把这次运行拆成下面的记录。每一步只记用来判断结果的信息。</p>
+<ol>
+<li>记录 Git 提交和运行时版本。</li>
+<li>记录锁文件校验值、依赖是否复用，以及实际执行的安装命令。</li>
+<li>记录构建选择的项目和构建命令。</li>
+<li>检查产物目录里应出现的文件，以及安装前后的锁文件 diff。</li>
+</ol>
+<p>当看到依赖目录已存在，仍需要知道它是否对应当前输入。缓存命中只说明找到了缓存，需要再看键的组成和实际依赖是否能加载。构建是否覆盖所有目标则要从构建日志或产物判断。</p>
+<h3 id="时间戳拿来定位阶段"><a href="#时间戳拿来定位阶段" class="headerlink" title="时间戳拿来定位阶段"></a>时间戳拿来定位阶段</h3><p>一次发布中，生成文件、收集产物、打包和推送可以先后发生。生成目录里的时间告诉我们文件何时写入，部署结束的时间反映后续步骤完成。要验证是否用了前一次残留的产物，可以给本次产物留提交标识或文件摘要，在发布环节读回核对，再看线上实际使用的引用。这样比只比较两个时间的早晚更直接。</p>
+<table>
+<thead>
+<tr>
+<th>需要验证的判断</th>
+<th>可以记录的输入和结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>是否真的固定了依赖版本</td>
+<td>锁文件路径与摘要，实际安装命令、退出状态</td>
+</tr>
+<tr>
+<td>是否只构建了某个项目</td>
+<td>构建参数、日志列出的目标、产物路径</td>
+</tr>
+<tr>
+<td>发布的是这轮生成的内容</td>
+<td>产物摘要、镜像标识、发布输入</td>
+</tr>
+<tr>
+<td>用户现在看到本次更新</td>
+<td>线上可访问的版本标记或本次特有资源</td>
+</tr>
+</tbody></table>
+<h2 id="用两轮对照确认自己的改动"><a href="#用两轮对照确认自己的改动" class="headerlink" title="用两轮对照确认自己的改动"></a>用两轮对照确认自己的改动</h2><p>保留相同的代码提交和目标，分别用复用依赖和重新安装跑一轮。结果应该能解释哪段耗时发生变化、最终用了哪些构建目标。如果重装之后产物内容不同，再检查安装参数和环境是否一致。</p>
+<h3 id="把重试记录放在同一张表里"><a href="#把重试记录放在同一张表里" class="headerlink" title="把重试记录放在同一张表里"></a>把重试记录放在同一张表里</h3><p>给每次运行固定一组可以复查的输入，记录提交、锁文件摘要、执行节点和运行时版本。第一轮只改安装策略。若第二轮重新安装较慢，检查是下载、依赖解包还是生命周期脚本带来的耗时。然后对照实际调用的构建命令，确认它有没有因某个环境分支变化。</p>
+<p>给发布环节保存一个产物标记也很实用。生成服务可以写一份包含提交标识和构建时间的文本。部署环节读出要投放的产物标记，发布后再从有权限的入口核对实际结果。三处标记不同，就能从第一个不一致的环节继续排查。若标记一样但浏览器还看到旧版本，再单独查缓存和请求路径。</p>
+<table>
+<thead>
+<tr>
+<th>对照轮次</th>
+<th>固定的输入</th>
+<th>本轮改变</th>
+<th>主要观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>同提交、同节点、同构建目标</td>
+<td>复用依赖</td>
+<td>依赖指纹和产物列表</td>
+</tr>
+<tr>
+<td>B</td>
+<td>同提交、同节点、同构建目标</td>
+<td>清装依赖</td>
+<td>安装动作是否改变，目标列表是否相同</td>
+</tr>
+<tr>
+<td>C</td>
+<td>同提交、同依赖策略</td>
+<td>换构建目标</td>
+<td>只有相应目标的产物发生变化</td>
+</tr>
+</tbody></table>
+<p>反过来，保留相同的依赖策略，分别执行单项目和多项目构建，检查产物列表随目标变化。这样测试可以证明两个开关真正独立。即使暂时留着历史参数名，也可以在界面描述和日志里写出它的实际作用，给之后改名留下依据。</p>
+<p>更改发版脚本前，可以先录这两组对照的数据，不急于更换旧参数。如果调用方还有默认值或定时运行，改名可能影响旧任务。把旧值和新语义用明确的方式兼容一段时间，再由最小目标构建做回归。验证通过时应说明只是本地检查、CI 产物核对，还是已核对线上版本。</p>
+<p>遇到依赖兼容错误时，把它记录在真正失败的阶段。脚本启动不了、安装命令不支持当前 Node 版本和编译某个目标失败，各自需要不同修复。如果只保留最终「发布失败」，下次容易去改编译范围。保留入口命令和运行时版本，通常就能把问题缩到安装前或构建前。</p>
+]]></content>
+      <tags>
+        <tag>构建</tag>
+        <tag>CI</tag>
+        <tag>工程实践</tag>
       </tags>
   </entry>
   <entry>
@@ -1595,6 +1823,62 @@
       <categories>
         <category>基础与工具</category>
       </categories>
+  </entry>
+  <entry>
+    <title>导出选中行时，空 ID 列表应该发生什么</title>
+    <url>/posts/d3a7d2fd/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一次导出排查让我注意到，列表里的「已勾选」和接口实际收到的 ID 是两件事。前端有分页、表格还有显示转换，导出按钮最后可能拿到空列表。若后端把「ID 列表为空」解释为取消 ID 条件，一次导出选中行就可能变成导出全部匹配数据。</p>
+<h2 id="先分清导出入口失败在哪一层"><a href="#先分清导出入口失败在哪一层" class="headerlink" title="先分清导出入口失败在哪一层"></a>先分清导出入口失败在哪一层</h2><p>那次排查先考虑复用现有导出组件，联调里却碰到了两个不同的现象。一个请求返回了 HTTP 404。另一个路径尝试从选中记录读取字段时，报了 <code>r.get is not a function</code>。前者指向访问的接口，后者发生在数据还没构造成正确请求之前。两个错误都表现为「导出失败」，但需要检查的证据不同。</p>
+<p>核对组件实际接收到的选择项后发现，宿主传进来的是普通对象。原来的读取方式依赖表格记录实例上的 <code>get()</code>。继续套用原调用方式，即使界面能看见选中行，也可能从实际数据里取不到有效主键。先确认对象形状，再从宿主真正提供的选择值提取 ID，才能形成有约束的导出请求。</p>
+<p>这一步让我把复用通用组件拆成两件事。弹窗和下载行为可以沿用。查询范围改由明确的输入承载，并为无法提取 ID 的情况设置拒绝条件。不管最终选哪种界面，导出范围都需要在实际请求和返回文件上验证。</p>
+<h2 id="给两种导出各自的请求含义"><a href="#给两种导出各自的请求含义" class="headerlink" title="给两种导出各自的请求含义"></a>给两种导出各自的请求含义</h2><img src="/img/agent-history/selection-export-scope.png" class="" title="三条记录验证选中导出" alt="勾选 A、B 后按稳定 ID 核对导出文件，未勾选的 C 不应出现。选中缺 ID 时停止导出。">
+
+<p>我会把「导出选中」和「导出筛选结果」放在接口上明确区分。导出选中需要非空、去重的主键列表。导出筛选结果需要明确的筛选模式，以及当时看到的筛选条件。是否允许空筛选执行全量导出，由产品的权限和业务规则决定。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">selectionExport</span>(<span class="params">ids</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (!<span class="title class_">Array</span>.<span class="title function_">isArray</span>(ids) || ids.<span class="property">length</span> === <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&#x27;请先选择要导出的记录&#x27;</span>);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">const</span> <span class="title function_">validId</span> = id =&gt; <span class="keyword">typeof</span> id === <span class="string">&#x27;string&#x27;</span></span><br><span class="line">    ? id.<span class="title function_">trim</span>().<span class="property">length</span> &gt; <span class="number">0</span></span><br><span class="line">    : <span class="title class_">Number</span>.<span class="title function_">isSafeInteger</span>(id);</span><br><span class="line">  <span class="keyword">const</span> keys = [...ids];</span><br><span class="line">  <span class="keyword">if</span> (!keys.<span class="title function_">every</span>(validId)) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&#x27;选中项缺少有效的记录标识&#x27;</span>);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> &#123; <span class="attr">mode</span>: <span class="string">&#x27;selection&#x27;</span>, <span class="attr">ids</span>: [...<span class="keyword">new</span> <span class="title class_">Set</span>(keys)] &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这个示例允许非空字符串和安全整数，包含合法的数字 <code>0</code>。只要有一项缺少可用标识，就停止这次导出并保留选择。实际项目还要按接口约定统一 ID 类型并校验条数上限。后端独立校验全部选择，其他客户端调用时也能得到同样的保护。</p>
+<h3 id="在读取主键之前确认两个约定"><a href="#在读取主键之前确认两个约定" class="headerlink" title="在读取主键之前确认两个约定"></a>在读取主键之前确认两个约定</h3><p>先确认宿主传入的值是普通对象、表格模型实例，还是单独的主键集合。再确认后端接受字符串还是数字。一个值在界面里显示成相同文本，传到接口可能是两种不同类型。必要时在适配层统一类型，然后按接口约定去重。</p>
+<p>取不到主键时，可以在本地日志记录失败的选择条数和数据形状。无需输出单据正文。测试时分别构造普通对象和记录实例，确认走到预期读取路径。遇到未知输入形状，让当前导出报出可以理解的错误，保留选择状态便于用户核对。</p>
+<h2 id="把显示值和稳定标识分开"><a href="#把显示值和稳定标识分开" class="headerlink" title="把显示值和稳定标识分开"></a>把显示值和稳定标识分开</h2><p>从列表显示字符串、当前行下标或分页索引反推 ID，在排序、过滤或翻页后都可能取错。我会在表格的选择模型里保存稳定主键，导出时直接从选择模型取一份快照。翻页后是否保留选择，需要有清楚的界面提示，并能在提交前看到选中条数。</p>
+<p>筛选导出也需要快照。用户打开确认窗口时看到的是一组条件，异步请求发出前可能已修改筛选栏。用确认时的值构造完整请求，能让确认文案和实际导出条件一致。后端继续按调用者的权限和数据范围做最终限制。</p>
+<h2 id="用小样本对账文件结果"><a href="#用小样本对账文件结果" class="headerlink" title="用小样本对账文件结果"></a>用小样本对账文件结果</h2><p>我会选两个容易区分的记录，准备第三条未选中的对照记录。先查请求体中是否只有这两个 ID，再打开文件核对行数和主键。只看浏览器出现下载框，很难发现请求已经扩大到全量。</p>
+<h3 id="切换场景，逐项检查导出结果"><a href="#切换场景，逐项检查导出结果" class="headerlink" title="切换场景，逐项检查导出结果"></a>切换场景，逐项检查导出结果</h3><p>同一筛选下准备 A、B、C 三条样本。切换下方场景，核对提交时的输入、是否应发请求和文件里该出现哪些行。</p>
+<details id="export-checks-1" name="export-checks" open>
+<summary>跨页选择</summary>
+
+<p>第一页勾选 A，第二页勾选 B，C 保持未选。如果页面缓存里出现两次 A，提交前去重。</p>
+<p><strong>预期</strong>　请求为 <code>&#123; mode: &#39;selection&#39;, ids: [&#39;A&#39;, &#39;B&#39;] &#125;</code>，文件只含 A 和 B，各一行。请求里缺少 B 时先查前端跨页状态。请求正确却导出了 C 时，再查查询层的作用域。</p>
+</details>
+
+<details id="export-checks-2" name="export-checks">
+<summary>未选或缺 ID</summary>
+
+<p>分别测试空选择，以及勾选两行但其中一行取不到标识。</p>
+<p><strong>预期</strong>　两种情况都在提交前给出明确提示，抓包看不到导出请求，后台也不会生成导出任务。第二种情况保留勾选，让用户能识别有问题的那一行。</p>
+</details>
+
+<details id="export-checks-3" name="export-checks">
+<summary>导出筛选结果</summary>
+
+<p>点击单独的筛选导出入口。确认后立即修改页面筛选，再等文件生成。</p>
+<p><strong>预期</strong>　请求携带确认时的筛选条件，下载按该次任务 ID 对账。若确认时 A、B、C 都匹配且有权限，三条都应出现。后来修改的筛选只影响下一次操作。</p>
+</details>
+
+<details id="export-permission-check">
+<summary>展开进阶用例：勾选后有一行权限变化</summary>
+
+<p>先勾选 A、B，提交前让测试环境撤回对 B 的访问权限。请求里的选择快照仍含 A 和 B，服务端执行时需重新检查权限。按接口约定核对它是否明确拒绝，或仅导出 A 并报告一条被排除。下载文件中不应出现 B。</p>
+</details>
+
+<p>用这组检查可以把前端选中状态、接口约束和最终 CSV 对上。若导出改为异步任务，同样保留确认时的范围和结果记录，方便下载时核对生成任务对应哪一次选择。</p>
+<p>在实际项目中，我会把单元检查和导出结果分别留档。前者验证空选择被拒绝、重复主键被合并，后者用真实接口和可公开的小样本确认文件范围。历史里的修改记录已经体现了主键提取方式的调整，是否通过线上导出仍要用实际文件对应的请求来确认。这样遇到取数异常时，可以直接追到这一层继续查。</p>
+<p>对跨页或权限变化的场景，还应记下发生在哪个时点。导出时重新应用权限，有可能发现原先可见的某条记录已经不在允许范围。这时可以按契约返回明确失败，或给出成功条数和被排除的条数。只从页面选中数量推断文件行数，会把这种合法的变化当成了导出缺失。服务端记录中的范围与理由才能帮助用户解释差异。</p>
+]]></content>
+      <tags>
+        <tag>接口设计</tag>
+        <tag>数据导出</tag>
+        <tag>前端</tag>
+      </tags>
   </entry>
   <entry>
     <title>grub命令</title>
@@ -2027,6 +2311,799 @@
         <tag>Hexo</tag>
         <tag>Node.js</tag>
         <tag>PWA</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hexo 重建成功后，浏览器为什么还显示旧样式</title>
+    <url>/posts/d0d07880/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一次 Hexo 预览中，源文件已经修改，页面上的样式却没有按预期更新。先做干净构建后，我在生成的 CSS 中看到了新规则。这样先确认了生成阶段的结果，后面的检查可以集中在服务器和浏览器实际用的是哪一份文件。</p>
+<h2 id="从生成结果和实际渲染之间找断点"><a href="#从生成结果和实际渲染之间找断点" class="headerlink" title="从生成结果和实际渲染之间找断点"></a>从生成结果和实际渲染之间找断点</h2><p>历史里的线索先集中在样式入口和旧产物。修改后可能遇到新旧规则顺序混用，也可能是预览指向另一个输出目录。同样是页面没变，两个问题的检查起点不同。我先把这次修改里一条容易区分的新规则作为测试信号，再确认它是否进入最终 CSS。干净构建后，生成文件可以找到这条规则。</p>
+<p>看到生成结果后就能排除一部分构建问题。此时应记下该证据来自哪个文件，再检查页面引用和 HTTP 响应。只看构建日志里的成功提示，很难说明目标规则确实排在最后或包含在用户那一页引用的资源里。</p>
+<h2 id="给新样式找一个可检索的标记"><a href="#给新样式找一个可检索的标记" class="headerlink" title="给新样式找一个可检索的标记"></a>给新样式找一个可检索的标记</h2><img src="/img/agent-history/stale-css-checks.png" class="" title="追踪 Hexo 的样式变化" alt="用同一个样式标记依次核对源文件、构建产物、浏览器的网络响应和元素计算样式。">
+
+<p>选一条此次确实修改过的选择器或属性值，先在生成目录里搜索它。若生成文件里还没有，检查主题的样式入口、构建日志、导入顺序和编译结果。若已经出现，再查看浏览器发出的请求是否指向同名的 CSS，以及服务器响应中是否也出现这个标记。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">rg <span class="literal">-n</span> <span class="literal">--fixed-strings</span> <span class="string">&#x27;example-marker&#x27;</span> .\public\css</span><br><span class="line">(<span class="built_in">Invoke-WebRequest</span> <span class="literal">-Uri</span> <span class="string">&#x27;http://127.0.0.1:4418/css/index.css&#x27;</span>).Content |</span><br><span class="line">    <span class="built_in">Select-String</span> <span class="literal">-SimpleMatch</span> <span class="string">&#x27;example-marker&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>命令里的标记与路径需替换成真实站点的输出。若站点使用哈希文件名，可以先从 HTML 或 DevTools 的 Network 面板找到页面引用的 CSS，再对照生成目录。这样能区分「新文件生成了但旧 HTML 仍引用旧链接」和「服务返回的 CSS 内容仍旧」。</p>
+<p>直接请求时用当前预览页面的协议、地址和端口。若同机同时有两个预览，打开的端口不同，就可能读到另一个版本。服务器输出的目录是另一条可以核对的证据。确认命令查的是同一页面引用的资源，再看响应正文里有没有预期标记。</p>
+<h3 id="规则存在时，继续核对声明来源"><a href="#规则存在时，继续核对声明来源" class="headerlink" title="规则存在时，继续核对声明来源"></a>规则存在时，继续核对声明来源</h3><p>当 CSS 已收到，仍可能有多个样式表在给同一个元素设置属性。先选中元素，再查看 Styles 面板中命中的选择器和被覆盖的声明，最后核对 Computed 里的实际值。比如新样式只在某个媒体查询区间内启用，这条规则确实出现在文件中，却在当前宽度下不生效。转到命中的宽度验证，比反复清缓存更容易排除视口条件。</p>
+<h2 id="看浏览器这次用了哪一层"><a href="#看浏览器这次用了哪一层" class="headerlink" title="看浏览器这次用了哪一层"></a>看浏览器这次用了哪一层</h2><p>在 Network 面板确认请求 URL、响应和来源后，再检查是否有 Service Worker 控制当前页面。一个已激活的旧 Worker 可以继续控制已经打开的页面。新的 Worker 可能在等待激活，具体行为也受站点启用的更新策略影响。 <a href="https://developer.chrome.com/docs/workbox/service-worker-lifecycle/">Chrome Workbox 生命周期说明</a></p>
+<table>
+<thead>
+<tr>
+<th>观察结果</th>
+<th>继续检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生成目录里缺少新规则</td>
+<td>样式入口、导入顺序与构建日志</td>
+</tr>
+<tr>
+<td>生成文件已更新，直接请求仍旧</td>
+<td>预览进程使用的目录与端口</td>
+</tr>
+<tr>
+<td>直接请求已更新，浏览器请求旧内容</td>
+<td>HTTP 缓存、Service Worker 和当前受控页面</td>
+</tr>
+<tr>
+<td>页面收到新 CSS，显示仍旧</td>
+<td>规则顺序、优先级、媒体查询和实际 DOM</td>
+</tr>
+</tbody></table>
+<p>我会用同一 URL 再在新的本地浏览器会话检查。若只有原来的标签页有差异，进一步比对 Worker 状态和请求来源。如果当前页面已经收到新规则，就用 Computed 或 Styles 面板定位实际生效的样式，避免用反复清空缓存掩盖样式覆盖。</p>
+<h3 id="保留一次可重复的浏览器比较"><a href="#保留一次可重复的浏览器比较" class="headerlink" title="保留一次可重复的浏览器比较"></a>保留一次可重复的浏览器比较</h3><p>先记录当前页请求的样式 URL、响应正文中有没有新规则，以及页面计算出来的值。保持这个标签页打开，再到新的会话访问同一个预览地址。两个会话分开记录相同的三项信息。若差异从请求开始，就继续看响应来源或 Worker。如果两个响应相同而显示不同，优先核对视口宽度、主题状态和 DOM。</p>
+<p>对比之后可以尝试一次正常刷新，并重新读网络和渲染证据。刷新成功只能说明此时页面已读到正确结果。若问题在下一轮构建后又会出现，还要补一轮「已开页面、重新构建、再次访问」的复现，查清旧页面状态如何继续被使用。</p>
+<h2 id="把验收留在实际预览地址上"><a href="#把验收留在实际预览地址上" class="headerlink" title="把验收留在实际预览地址上"></a>把验收留在实际预览地址上</h2><p>清理和重新构建可以作为检查生成目录的一步。之后仍要确认服务响应和浏览器渲染。一次完整的验收可以保留四项证据。实际修改的规则、生成 CSS 的路径、浏览器用到的响应，以及最终元素的计算样式。下次遇到相似现象，先找到第一项出现差异的证据，再决定检查哪一层。</p>
+<p>如果能在未受旧页面状态影响的新会话里稳定看到效果，要保留原标签页的请求记录和 Worker 生命周期，再检查两边差异。若直接请求的 CSS 和当前浏览器请求都是新版本，继续查 DOM 和样式顺序。旧记录里已检查到新规则进入生成文件，对具体浏览器层原因仍要根据当时的网络与页面证据判断。</p>
+<p>修复结论也按首次出现差异的位置写。如果问题只在生成阶段复现，验收至少要确认新版规则被写入构建产物。若要宣称浏览器端也修好了，补上同一预览 URL 上的响应和实际元素验证。这样决定是否调整缓存策略时，能知道该改的是部署产物、客户端更新，还是样式本身。</p>
+]]></content>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>浏览器</tag>
+        <tag>调试</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>给 Hexo 文章留一个能预览的待审工作树</title>
+    <url>/posts/991ee2ac/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>我的 Hexo 博客在推送 <code>main</code> 后会触发生产部署。一批从实践记录中提炼出来的文章，还有脱敏和事实审核要做。我把待审稿件放到单独的 Git 工作树里，用现有主题生成完整网页，先检查阅读体验，再决定哪些内容进入发布分支。</p>
+<h2 id="一开始为什么先检查触发条件"><a href="#一开始为什么先检查触发条件" class="headerlink" title="一开始为什么先检查触发条件"></a>一开始为什么先检查触发条件</h2><p>这个博客的生产流水线监听主分支。对一个普通内容仓库来说，把 Markdown 加进仓库也许只是把稿件保存下来。对这里的流程来说，推送主分支可能已经开始构建和部署。因此我先查项目实际配置，确认保存本地稿、生成预览和发布生产分别由哪个动作触发。</p>
+<p>接着确认原仓库基线和现有改动。文章需要在与发布版本一致的主题下渲染，已有未提交工作也要保留。用同一基线新建工作树，可以在另一个目录安装依赖、改稿和预览，再逐篇核对新增文件。最终准备上线时，可以按用户批准的文章名单明确要带入哪些稿件。</p>
+<h2 id="从当前发布基线建一个工作树"><a href="#从当前发布基线建一个工作树" class="headerlink" title="从当前发布基线建一个工作树"></a>从当前发布基线建一个工作树</h2><img src="/img/agent-history/hexo-review-path.png" class="" title="Hexo 待审稿的工作树流程" alt="从生产发布基线创建独立工作树，完成真实主题的本地预览后，审核具体稿件和随稿资源。">
+
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">git status <span class="literal">--short</span></span><br><span class="line">git log <span class="literal">-1</span> <span class="literal">--oneline</span> main</span><br><span class="line">git worktree add <span class="literal">-b</span> review/<span class="built_in">new-posts</span> ../blog<span class="literal">-review</span> main</span><br><span class="line"><span class="built_in">Set-Location</span> ../blog<span class="literal">-review</span></span><br><span class="line">npm ci</span><br></pre></td></tr></table></figure>
+
+<p>工作树共享仓库对象，并有自己的工作目录和索引。从选定的提交创建，之后就能用明确的基线解释预览站里有哪些改动。这个步骤也适合提前记录已有测试结果。我的项目在加稿前就有两项后台主题断言失败。知道这一点，稿件审核就可以聚焦文章渲染，同时保留测试现状。 <a href="https://git-scm.com/docs/git-worktree">Git worktree 官方文档</a></p>
+<h3 id="发现锁文件显示修改时"><a href="#发现锁文件显示修改时" class="headerlink" title="发现锁文件显示修改时"></a>发现锁文件显示修改时</h3><p>一次安装后，待审工作树里出现了另一个锁文件的差异。我先查看具体 diff，确认文件内容确实有变化。将内容核回原基线后，Windows 上的工作区还一度显示文件已修改。用 <code>git ls-files --eol</code> 可以分别看到索引和工作区的行尾格式，也能发现换行转换产生的提示。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">diff</span> <span class="literal">--name-status</span></span><br><span class="line">git <span class="built_in">diff</span> <span class="literal">--</span> package<span class="literal">-lock</span>.json yarn.lock</span><br><span class="line">git <span class="built_in">ls</span><span class="literal">-files</span> <span class="literal">--eol</span> <span class="literal">--</span> package<span class="literal">-lock</span>.json yarn.lock</span><br></pre></td></tr></table></figure>
+
+<p>先分清内容差异、行尾和 Git 属性，再决定哪些文件属于稿件改动。这次最终检查的范围只有新增文章。若原目录里有人同时在改锁文件，应先确认各自工作，不宜按文章任务顺手覆盖。 <a href="https://git-scm.com/docs/gitattributes">Git 文件属性</a> · <a href="https://git-scm.com/docs/git-ls-files">git ls-files</a></p>
+<h2 id="用真实主题预览"><a href="#用真实主题预览" class="headerlink" title="用真实主题预览"></a>用真实主题预览</h2><p>我按仓库现有约定在 <code>source/_posts/</code> 加 Markdown，填好标题、日期和标签。站点生成新的短链接后，我会检查每篇文章都有唯一的地址，代码块、表格、标签和站内链接都能正常渲染。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line">npm run build</span><br><span class="line">npm run server <span class="literal">--</span> <span class="literal">--ip</span> <span class="number">127.0</span>.<span class="number">0.1</span> <span class="literal">--port</span> <span class="number">4418</span></span><br></pre></td></tr></table></figure>
+
+<p>这两个 npm 脚本在我的项目里分别调用 <code>hexo generate</code> 和 <code>hexo server</code>。预览只绑定本机地址。命令和端口可以按项目已有配置调整。 <a href="https://hexo.io/docs/commands.html">Hexo 命令文档</a></p>
+<h3 id="把预览链接和源稿绑到同一份清单"><a href="#把预览链接和源稿绑到同一份清单" class="headerlink" title="把预览链接和源稿绑到同一份清单"></a>把预览链接和源稿绑到同一份清单</h3><p>Hexo 生成页面后，我记录稿件文件、短链接、本地预览地址和源稿校验值。这份清单能处理一个经常遇到的情况。文章已经改过，聊天里却还留着旧的审阅结论。再次核对校验值，可以知道手头的源稿是否仍是用户看过的版本。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Get-FileHash</span> <span class="literal">-LiteralPath</span> <span class="string">&#x27;.\source\_posts\example.md&#x27;</span> <span class="literal">-Algorithm</span> SHA256</span><br><span class="line"><span class="built_in">Invoke-WebRequest</span> <span class="literal">-Uri</span> <span class="string">&#x27;http://127.0.0.1:4418/posts/example/&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>example</code> 是示意值，实际检查时替换成已经生成的文件名和短链接。预览返回 HTTP 200 后，我还会检查页面中的标题和文章主体。路径可访问、正文已渲染、预览和源稿对应，是三个可以单独查证的结果。</p>
+<p>首次生成时，短链接插件可能会把链接写回新稿。在这个项目里，生成后的 <code>abbrlink</code> 会随文章保留。因此校验值应在实际构建完成之后记录。若构建改动了原有文章或锁文件，先看具体 diff，厘清变化来源再进入提交范围。</p>
+<h2 id="让审阅结果对应到最终上线稿"><a href="#让审阅结果对应到最终上线稿" class="headerlink" title="让审阅结果对应到最终上线稿"></a>让审阅结果对应到最终上线稿</h2><p>每篇待审稿附上主题、预览地址和要核对的关键结论。整理过程的会话索引、原始记录和复核笔记留在博客目录之外。审核后再核对文章文件与已看过的版本是否一致。</p>
+<p>我把本地构建、稿件确认和生产部署记成三个状态。待审工作树构建时，我逐篇请求短链接，核对状态码和文章正文，再与已生成的静态页面比较。确认前如果改了稿，应更新校验值并确认用户看到的是新版本。生产部署完成后再用公开 URL 验证。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>保留的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地构建</td>
+<td>基线提交、文章文件、生成路径、短链接和构建结果</td>
+</tr>
+<tr>
+<td>稿件审阅</td>
+<td>被确认的文章序号、各自的源稿校验值</td>
+</tr>
+<tr>
+<td>生产部署</td>
+<td>实际发布的提交、运行结果、核验过的公开 URL</td>
+</tr>
+</tbody></table>
+<p>两项历史主题测试失败也留在报告中。文章的预览验证证明生成页面可读，后台行为仍按原来的测试结果理解。用清楚的验收范围，审核者可以判断是否先解决后台问题，也能单独评价这批文章。</p>
+<p>如果审阅期间主分支又有新提交，上线之前我会重新核对两个输入。文章源稿和获批版本一致，构建所用的站点配置对应即将上线的基线。如果主题或导航已经更新，就在新的基线上重建已批准的文章，核对每篇短链接和正文。来源相同但渲染结果变化时，重新提供对应版本的预览。</p>
+]]></content>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>工作方法</tag>
+        <tag>Git</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>会话文件有多少，能读的历史又有多少</title>
+    <url>/posts/7d2c7dd5/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>我想从本机的 Agent 对话中整理技术文章。第一次盘点得到的是一份会话目录，里面有标题、时间和归档状态。开始找正文时才发现，同一条会话可能同时出现在当前目录、迁移备份和 SQLite 里。还有一些索引记录仍在，正文文件已经找不到了。</p>
+<h2 id="同一批历史做了三次不同的对账"><a href="#同一批历史做了三次不同的对账" class="headerlink" title="同一批历史做了三次不同的对账"></a>同一批历史做了三次不同的对账</h2><p>第一次只盘点本机 Codex。我先核对实际数据目录，再检查索引、正文目录、归档和 SQLite 状态。最初看到的文件数包含压缩和未压缩的版本，也包含历史副本。将备份和状态库一并考虑后，早期 Codex 目录基线有 706 个唯一会话 ID，后续跨工具正文整理时再次盘点了各自来源。</p>
+<p>第二次要回答「哪些对话可以提炼经验」。沿着目录找正文时，才发现一个 ID 没有对应的会话文件，还可能在数据库的历史投影里保留用户或助手消息。有的客户端留下了标题和最近活动时间，查看摘要表却读不到聊天内容。为了让数字能复查，我给每个 ID 增加正文状态，保留查过哪些来源。</p>
+<p>第三次是复查选题。第一次写稿时，我从每段对话里挑出行动、结果和验证的片段。这样可以快速找到主题，但连续几个回合的因果容易断掉。例如同一段对话先报告「验证通过」，后面可能又收到用户反馈，发现最早的检查测错了对象。复盘时需要按顺序把后续纠正接回来。会话文件存在、读到其中的正文、读完和核实一个案例，是三个需要各自证明的阶段。</p>
+<h2 id="先用会话-ID-对账"><a href="#先用会话-ID-对账" class="headerlink" title="先用会话 ID 对账"></a>先用会话 ID 对账</h2><p>我给每个工具单独建一份清单，保留会话 ID、发现它的来源，以及那个来源能提供的内容。目录索引能提供标题和更新时间，正文文件头能确认会话身份，状态库能补充归档状态。把这些来源合起来，才能解释某条记录为什么出现在统计中。</p>
+<p>文件名是线索，文件里的会话 ID 才是合并依据。例如，有的子代理记录同时保留当前聊天的 ID 和上层会话的 ID。用上层 ID 归并，会把多段独立聊天合成一条。另一方面，同一条聊天迁移前后的副本可以拥有不同文件名，仍然应该合并。</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>可用于确认</th>
+<th>实际检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>会话索引</td>
+<td>标题、更新时间和索引是否存在</td>
+<td>逐行读取后按 ID 去重</td>
+</tr>
+<tr>
+<td>当前和归档目录</td>
+<td>可匹配的会话文件</td>
+<td>读取文件头及消息，确认 ID</td>
+</tr>
+<tr>
+<td>状态和投影数据库</td>
+<td>目录记录及部分缺失正文</td>
+<td>核对角色、消息顺序和归档状态</td>
+</tr>
+<tr>
+<td>迁移备份</td>
+<td>旧版本、已移出的会话及其副本</td>
+<td>和主目录按 ID 对账</td>
+</tr>
+</tbody></table>
+<h3 id="用同一个-ID-解释几种现场状态"><a href="#用同一个-ID-解释几种现场状态" class="headerlink" title="用同一个 ID 解释几种现场状态"></a>用同一个 ID 解释几种现场状态</h3><p>对每个 ID，我保留「索引存在」「文件存在」「数据库存在」「正文可读」四个独立信号。四个信号合在一起，可以分清索引没写入、会话没有保存正文，以及目录失去访问权限等不同情况。这样的清单也便于第二次核对。比如某条记录原来只有索引，后面从备份找到了文件，可以精确更新这一条记录的覆盖情况。</p>
+<p>如果同一条会话同时有当前副本和旧备份，我先根据 ID 确认两份文件指向同一条记录，再分别记录它们所在目录。归档是一项随时间变化的状态。把备份中的位置直接当成当前状态，容易把后来移回当前目录的会话误算进去。数据库能补充历史状态，但若与实际文件位置不符，两边的证据都值得留下。</p>
+<table>
+<thead>
+<tr>
+<th>同一个 ID 的证据</th>
+<th>盘点时如何记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有正文文件，索引缺失</td>
+<td>会话计入覆盖，保留缺索引的标记</td>
+</tr>
+<tr>
+<td>当前和备份各有一个文件</td>
+<td>一条会话，两个来源</td>
+</tr>
+<tr>
+<td>有索引或数据库记录，尚未读到正文</td>
+<td>保留元数据和可读性状态</td>
+</tr>
+<tr>
+<td>文件路径可见，父目录无法枚举</td>
+<td>记录访问错误，待核实总数</td>
+</tr>
+</tbody></table>
+<h2 id="用读到的内容定义覆盖率"><a href="#用读到的内容定义覆盖率" class="headerlink" title="用读到的内容定义覆盖率"></a>用读到的内容定义覆盖率</h2><p>有的客户端只在搜索表里保留标题，有的快照已经没有消息，另一些数据库仍保留可读的用户和助手消息。于是我用工具名和会话 ID 作为统计单位，分别记录读到正文、部分可读、仅有索引、没有消息等状态。消息数量按用户和助手的可见文本统计。</p>
+<p>不同工具里的 ID 可能来自不同的命名范围。我把「工具名与 ID」当作主键。跨工具的重复讨论可以合在同一选题下，计数时仍沿用各工具的记录。已知的迁移映射和相同消息可用来交叉核对。有两篇对话刚好使用了相同术语，这种情况只能说明相关，通常还需要查明问题、环境和结果是否指向同一次经历。</p>
+<p>在后续跨工具整理的本地来源中，共识别到 1,083 条工具内去重的会话记录，其中 Codex 有 707 条。九个来源共 961 条读到正文，8 条部分可读，其余 114 条没有可确认的正文。共提取了 28,755 条归并后的可见文本消息，这个数量对应程序逐条索引的覆盖。工具运行只保留能核对的事件和退出状态等证据。历史文章的上下文复查深入到具体主案例。Codex 有 22 条在当前和备份中都没有可用会话文件，后来从 SQLite 历史投影找到了对话。另有候选目录无法枚举，其中的会话数量未知。</p>
+<p>其他工具也需要逐份确认。Grok Build 在同一目录保存会话正文和运行事件，我以角色明确的聊天记录为准。Antigravity 的一部分历史同时有步骤日志和 SQLite 数据，我按步骤序号对比文本，确认哪些字段代表用户输入和助手回复。</p>
+<h3 id="先跑一组能对照的样本"><a href="#先跑一组能对照的样本" class="headerlink" title="先跑一组能对照的样本"></a>先跑一组能对照的样本</h3><img src="/img/agent-history/history-coverage.png" class="" title="本机会话正文覆盖" alt="共 1,083 条去重会话，961 条正文可读，8 条部分可读，114 条无可确认正文。">
+
+<p>下面这段 SQL 可以直接粘贴到 SQLite 里试。样本中 <code>01</code> 同时见于索引和归档，另一个工具也使用了 <code>01</code>。先按「工具名和会话 ID」归并，再统计正文状态。这里用 <code>0</code>、<code>1</code>、<code>2</code> 表示可读性，正式盘点时还应另存每次读取的异常和来源。</p>
+<figure class="highlight sql"><table><tr><td class="code"><pre><span class="line"><span class="keyword">WITH</span> evidence(agent, session_id, source, body_rank) <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">VALUES</span> (<span class="string">&#x27;ToolA&#x27;</span>, <span class="string">&#x27;01&#x27;</span>, <span class="string">&#x27;index&#x27;</span>,   <span class="number">0</span>),</span><br><span class="line">           (<span class="string">&#x27;ToolA&#x27;</span>, <span class="string">&#x27;01&#x27;</span>, <span class="string">&#x27;archive&#x27;</span>, <span class="number">2</span>),</span><br><span class="line">           (<span class="string">&#x27;ToolA&#x27;</span>, <span class="string">&#x27;02&#x27;</span>, <span class="string">&#x27;db&#x27;</span>,      <span class="number">1</span>),</span><br><span class="line">           (<span class="string">&#x27;ToolB&#x27;</span>, <span class="string">&#x27;01&#x27;</span>, <span class="string">&#x27;index&#x27;</span>,   <span class="number">0</span>)</span><br><span class="line">), sessions <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">SELECT</span> agent, session_id, <span class="built_in">MAX</span>(body_rank) <span class="keyword">AS</span> body_rank</span><br><span class="line">    <span class="keyword">FROM</span> evidence</span><br><span class="line">    <span class="keyword">GROUP</span> <span class="keyword">BY</span> agent, session_id</span><br><span class="line">)</span><br><span class="line"><span class="keyword">SELECT</span> <span class="built_in">COUNT</span>(<span class="operator">*</span>) <span class="keyword">AS</span> sessions,</span><br><span class="line">       <span class="built_in">COUNT</span>(<span class="keyword">CASE</span> <span class="keyword">WHEN</span> body_rank <span class="operator">=</span> <span class="number">2</span> <span class="keyword">THEN</span> <span class="number">1</span> <span class="keyword">END</span>) <span class="keyword">AS</span> readable,</span><br><span class="line">       <span class="built_in">COUNT</span>(<span class="keyword">CASE</span> <span class="keyword">WHEN</span> body_rank <span class="operator">=</span> <span class="number">1</span> <span class="keyword">THEN</span> <span class="number">1</span> <span class="keyword">END</span>) <span class="keyword">AS</span> partial,</span><br><span class="line">       <span class="built_in">COUNT</span>(<span class="keyword">CASE</span> <span class="keyword">WHEN</span> body_rank <span class="operator">=</span> <span class="number">0</span> <span class="keyword">THEN</span> <span class="number">1</span> <span class="keyword">END</span>) <span class="keyword">AS</span> no_verified_body</span><br><span class="line"><span class="keyword">FROM</span> sessions;</span><br></pre></td></tr></table></figure>
+
+<p>结果为 <code>3 | 1 | 1 | 1</code>。删掉归档证据再跑，结果变成 <code>3 | 0 | 1 | 2</code>。总会话数相同，可确认的正文覆盖变了。</p>
+<p>每接入一个来源，我会挑几条能同时在文件和客户端看到结果的会话，核对 ID、用户问题、助手回复和顺序。一开始就做这项检查，可以发现不同版本中字段名或存储格式的变化，也能发现解析器是否意外把运行事件当成对话。压缩文件可以流式读取，验证时用少量样本与逐行读取的结果比对，再跑全量。</p>
+<p>整理完成后，把各状态的计数相加，检查能否回到本次识别的会话总数。全量读取中遇到的空文件、损坏行和未知格式都应单独留下计数。以后接手的人可以从异常清单补读，不必重新翻过全部会话。</p>
+<p>用这份报告验收时，我会抽几条最容易误算的记录。找一条从备份恢复的会话，确认它只计一次。找一条没有正文文件的会话，核对数据库里的消息和 ID。再找一条只有索引的记录，确认它没有进入「正文可读」的分子。这样的抽查和总量对账相互补充。总量一致，仍有可能把两条错误归到相反的状态里。</p>
+<p>对于在用的数据库，顺序也值得记录。正文副本、索引和 WAL 可能在相邻两次扫描中处于不同版本。本次整理记录了读取窗口，并保留了哪次扫描生成的数值。后续读到新聊天，可作为另一次扫描处理。</p>
+<h2 id="按问题选题"><a href="#按问题选题" class="headerlink" title="按问题选题"></a>按问题选题</h2><p>读完一场对话后，我提取当时要解决的问题、作出的选择、实际执行的动作和结果。一个故障往往在几个窗口里反复出现，我会把有关的证据放在同一个选题下。进入文章的案例需要有明确的适用条件和可以检查的结果。</p>
+<p>本地清单保留文章和会话的对应关系，方便回到源头核实。检索「验证」时也会同时检查「尚未验证」和指向未来的计划。确认是一项已执行的检查后，还要看它验证的是哪一层、哪个版本，以及有没有后续相反证据。这次整理在本机处理原始记录，公开稿用重新写过的例子说明方法。</p>
+]]></content>
+      <tags>
+        <tag>Agent</tag>
+        <tag>数据整理</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>小程序启动页换了样式，加载进度怎样继续可信</title>
+    <url>/posts/efca0970/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>有一次小程序把旧的图片封面换成了简洁的加载页。复核时，真正费时间的是确认界面换掉之后，资源加载、进度提示和进入页面的时机仍然正常。如果封面和正文各维护一份完成状态，就容易出现进度已到 100%，页面仍无法操作，或加载失败却直接进入空页面。</p>
+<h2 id="先查旧封面到底参与了哪些行为"><a href="#先查旧封面到底参与了哪些行为" class="headerlink" title="先查旧封面到底参与了哪些行为"></a>先查旧封面到底参与了哪些行为</h2><p>那次的目标是换掉旧启动封面的展示。先去掉那张图片看起来很直接，但同一份旧资源还有可能出现在页面或关卡切换中。动手前需要明确它由启动入口引用，还是有其他入口仍会使用。历史修改保留了后续过渡所需的素材。标题和资源路径可由代码及静态检查确认，启动时序需要另做行为验证。</p>
+<p>我会在旧版跑一轮启动，记下第一屏、资源准备和进入主体的先后。改版后继续跑同一种场景，对照何时开始画进度、什么时候能进入主体、失败后是否停在可重试状态。业务不要求改变的行为，先靠这份基线守住。</p>
+<h2 id="让封面消费同一个加载状态"><a href="#让封面消费同一个加载状态" class="headerlink" title="让封面消费同一个加载状态"></a>让封面消费同一个加载状态</h2><p>我会先标明几个可以观察的状态。配置、必需资源和会话初始化按实际任务推进，封面只展示这些任务的结果。达到「可进入」时，仍由同一个入口执行页面切换。换标题、进度条和背景时，可以继续复用这组状态。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>用户能看到</th>
+<th>进入下一状态的条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启动</td>
+<td>加载页和初始提示</td>
+<td>开始读取配置</td>
+</tr>
+<tr>
+<td>准备资源</td>
+<td>进度或当前任务</td>
+<td>必需资源加载完成</td>
+</tr>
+<tr>
+<td>初始化</td>
+<td>“正在准备页面”</td>
+<td>交互所需的状态就绪</td>
+</tr>
+<tr>
+<td>可进入</td>
+<td>页面主体</td>
+<td>执行一次页面切换</td>
+</tr>
+<tr>
+<td>失败</td>
+<td>失败原因和重试入口</td>
+<td>新的一次尝试开始</td>
+</tr>
+</tbody></table>
+<p>有的资源缺少准确的字节进度，提示写成「正在加载第几项」更合适。也可以根据已完成步骤合成进度，但应留出“资源已加载、页面仍初始化”的状态。页面真正可用时再完成进度，并进入下一页。</p>
+<h3 id="先区分可延后的资源"><a href="#先区分可延后的资源" class="headerlink" title="先区分可延后的资源"></a>先区分可延后的资源</h3><p>如果新封面引入了大图、字体或动效，可以先查它们是否要阻塞第一屏。能保证进入后可操作的配置和必要资源算作完成条件。展示用的装饰可以稍后加载，并提供简单的替代展示。这能解释为什么同一个页面在不同网络状态下看起来不一样，也能避免为一张装饰图卡住整个入口。</p>
+<p>容易忽略的是「缓存命中但业务仍在初始化」。文件能从缓存立即打开，主体页面依赖的数据却可能还没准备好。此时进度页面仍应等待真正的就绪信号，或切到明确的初始化提示。不要让某个缓存回调单独决定什么时候进入。</p>
+<h2 id="重试要能识别前一次结果"><a href="#重试要能识别前一次结果" class="headerlink" title="重试要能识别前一次结果"></a>重试要能识别前一次结果</h2><img src="/img/agent-history/startup-retry-order.png" class="" title="加载失败重试的异步轮次" alt="第 2 轮先完成并导航后，第 1 轮才返回。轮次校验会忽略旧结果。">
+
+<p>异步任务可能在新的一次启动开始后才返回。如果旧请求仍能更新进度，新页面就会出现跳动。可以给每次尝试分配一个编号。任务回调检查自己的编号，只有当前尝试可以更新状态。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">let</span> attempt = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">start</span>(<span class="params">load, enter, showError</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> current = ++attempt;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">await</span> <span class="title function_">load</span>();</span><br><span class="line">    <span class="keyword">if</span> (current === attempt) <span class="keyword">await</span> <span class="title function_">enter</span>();</span><br><span class="line">  &#125; <span class="keyword">catch</span> (error) &#123;</span><br><span class="line">    <span class="keyword">if</span> (current === attempt) <span class="title function_">showError</span>(error);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>在实际代码里，渲染进度的回调也做同样的检查。页面被卸载或主动取消时，可以让旧编号失效。若页面跳转已经开始，需要使用路由本身的取消或防重复机制。数据与图片是否复用由缓存层决定，当前界面只反映本次尝试的结果。</p>
+<h3 id="用可以控制完成顺序的任务复现"><a href="#用可以控制完成顺序的任务复现" class="headerlink" title="用可以控制完成顺序的任务复现"></a>用可以控制完成顺序的任务复现</h3><p>示例做了两组检查。第一组保持第一次资源请求未完成，随后启动第二次并让它成功进入。接着才放行第一次任务，观察到只有第二次触发进入。第二组让页面跳转返回失败的 Promise。等待这个 Promise 后可以把失败交给本次尝试的提示分支。</p>
+<p>这些检查覆盖重试和异步导航一类状态问题。在真实小程序里还要确认应用退到后台、路由销毁和重启时怎样解除旧回调。代码片段可以证明控制流，实际页面仍依赖运行时提供的生命周期。</p>
+<h2 id="按冷启动、失败和重试逐项验收"><a href="#按冷启动、失败和重试逐项验收" class="headerlink" title="按冷启动、失败和重试逐项验收"></a>按冷启动、失败和重试逐项验收</h2><p>我会先验证标题与资源路径，再做几条行为测试。冷启动时应从初始状态进入，缓存命中时可以快一些。人为延迟资源返回，检查进度和页面跳转是否跟随实际状态。模拟一个必需资源报错，检查停在失败页且能够重试。让前一次请求在重试之后才结束，检查它没有触发第二次跳转。</p>
+<p>还要看原来的过渡资源是否在其他入口使用。启动封面替换和关卡或页面切换是不同场景。把它们分别验收，可以避免一次视觉改动顺带改变已有的加载行为。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>观察顺序</th>
+<th>可接受的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冷启动</td>
+<td>初始画面、资源、初始化、进入</td>
+<td>进入后可以操作，过程有可解释的提示</td>
+</tr>
+<tr>
+<td>缓存命中</td>
+<td>快速完成、进入主体</td>
+<td>跳过必要等待的情况有实际就绪依据</td>
+</tr>
+<tr>
+<td>必需资源失败</td>
+<td>失败提示、用户重试</td>
+<td>留在入口，重试可用</td>
+</tr>
+<tr>
+<td>上一次晚到</td>
+<td>新一次已经完成后收到旧回调</td>
+<td>旧进度与旧错误不会更新当前界面</td>
+</tr>
+<tr>
+<td>启动后再次切换场景</td>
+<td>旧过渡资源调用</td>
+<td>原来需要的过渡仍可正常使用</td>
+</tr>
+</tbody></table>
+<p>交付时可以记录哪些结果来自自动验证，哪些是在体验环境观察。自动验证能守住顺序和重试。实际设备上的第一屏、字体大小和延迟反馈，仍要用代表性的设备与网络环境核对。</p>
+<p>复查日后遇到卡在某个百分比的反馈，可以先询问停留的提示文本，并查看本次尝试最后完成的任务。若资源已完成但没有进入，继续核查应用就绪和路由步骤。若提示仍在等待资源，查看该请求是否有可处理的失败或重试结果。把「动态进度」与「跳转是否成功」分别记下来，下次不必重做封面就能定位原因。</p>
+]]></content>
+      <tags>
+        <tag>前端</tag>
+        <tag>小程序</tag>
+        <tag>状态管理</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>给可搬运的 Agent 插件做一次相对路径验收</title>
+    <url>/posts/87ead8b8/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一次 Agent 插件迁移后，技能入口还能被列出，打开技能所引用的说明和模板时却出现找不到文件。仓库里看得到那个文件，安装后的目录层级已经变了。这样的故障很容易在开发环境躲过检查，因为作者机器上还有原来的源码目录。</p>
+<h2 id="先复查当时为什么一开始没测出来"><a href="#先复查当时为什么一开始没测出来" class="headerlink" title="先复查当时为什么一开始没测出来"></a>先复查当时为什么一开始没测出来</h2><p>原仓库里检查路径时，文档和参考文件处在配套的位置。安装到宿主后，技能可能从重新打包的目录加载，运行时传入的根路径也不同。只检查源仓库中的路径存在，覆盖不了「打包以后是否仍能读取」。当时需要同时校准多处路径引用和各宿主的加载配置。</p>
+<p>我把一条找不到模板的故障追成三步。先确定调用从哪个技能入口发生，再检查相对引用按哪个目录解释，最后查看目标文件是不是实际进入了发布包。路径写错和资源漏打包的错误表现接近，沿这条线可以分别复现。</p>
+<h2 id="每条引用先明确从哪一层解析"><a href="#每条引用先明确从哪一层解析" class="headerlink" title="每条引用先明确从哪一层解析"></a>每条引用先明确从哪一层解析</h2><p>技能文档跳转到参考材料时，相对路径通常从当前 Markdown 文件所在目录解析。启动程序读取配置时，可能以运行目录、安装目录或显式传入的路径为准。两类引用可以在同一个插件里并存，验收时需要沿着实际的消费者确认起点。</p>
+<table>
+<thead>
+<tr>
+<th>引用来源</th>
+<th>需要验证的基准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技能文档链接到参考材料</td>
+<td>文档所在目录</td>
+</tr>
+<tr>
+<td>插件清单指向技能目录</td>
+<td>清单及宿主的解析规则</td>
+</tr>
+<tr>
+<td>运行命令读配置或模板</td>
+<td>参数、安装根目录或实际工作目录</td>
+</tr>
+<tr>
+<td>宿主注入的环境变量</td>
+<td>对应宿主启动时的实际值</td>
+</tr>
+</tbody></table>
+<p>发现在原仓库能读、搬走后找不到时，我先记录失败的引用来自哪个文件和它的解析基准。这样可以分清路径写错、文件未被打包，以及宿主按其他规则解析的情况。</p>
+<h2 id="校验相对引用是否落在发布包里"><a href="#校验相对引用是否落在发布包里" class="headerlink" title="校验相对引用是否落在发布包里"></a>校验相对引用是否落在发布包里</h2><img src="/img/agent-history/plugin-reference-path.png" class="" title="发布包相对引用的验收顺序" alt="从引用所在文档解析路径，检查目标存在且位于发布包内，隔离源仓后用实际调用验收。">
+
+<p>下面是一个用于本地文档引用的最小检查。先解析真实路径，再限制目标必须在插件包内，避免把作者机器上恰好存在的文件也算通过。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_document_reference</span>(<span class="params">document, relative, package_root</span>):</span><br><span class="line">    root = Path(package_root).resolve()</span><br><span class="line">    source = Path(document).resolve()</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> source.is_relative_to(root):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;document is outside the package&quot;</span>)</span><br><span class="line">    reference = Path(relative)</span><br><span class="line">    <span class="keyword">if</span> reference.anchor:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;expected a relative reference&quot;</span>)</span><br><span class="line">    target = (source.parent / reference).resolve()</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> target.is_relative_to(root):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;reference leaves the package&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> target.is_file():</span><br><span class="line">        <span class="keyword">raise</span> FileNotFoundError(reference)</span><br><span class="line">    <span class="keyword">return</span> target</span><br></pre></td></tr></table></figure>
+
+<p>实际扫描 Markdown 时，可以先用解析器提取本地文件链接，剥离页内锚点。对链接中的空格、大小写和编码保留明确规则。仓库启用不同文件系统时，也可以把大小写比对单独做一项检查。示例只检查文件引用，外部 URL、生成时出现的文件和宿主提供的资源要分别验证。</p>
+<h3 id="给校验器准备能解释结果的样本"><a href="#给校验器准备能解释结果的样本" class="headerlink" title="给校验器准备能解释结果的样本"></a>给校验器准备能解释结果的样本</h3><p>准备一份最小目录，包含技能入口和一个参考文件。让同一条引用在此目录中解析成功，然后只把技能文件放进一个缺少参考文件的副本，验证错误能指向缺少的资源。还可以准备一个被引用路径能走出发布包的例子，让校验器拒绝。本地测试实际运行了包内成功和越界失败的情况。</p>
+<p>如果某个文件是宿主提供的，就在文档和清单里说明来源，在真实宿主里验证它。不要让静态检查为了通过而把当前机器上的任何路径当作有效。对发布包引用严格限制边界，会让遗漏的资源尽早出现。</p>
+<p>另外可以对同一个链接跑两次。第一次从源码树读取，第二次从重新放置后的包读取，检查两边都找到期望的内容。在第二次读取前，把工作目录换到完全不同的位置。这样能发现运行时代码暗中从当前目录拼路径的情况。若文本链接都能解析，仍可在执行需要参考材料的实际技能时检查对应文件有没有读到。</p>
+<p>打包配置若允许排除某些目录，也要回头核对规则。对技能文档很重要的示例、图表和模板，可能被一条宽泛的忽略规则过滤掉。静态校验发现文件缺失时，先检查发布包是否带入文件，记录错误在资源清单还是引用本身。针对不同原因调整，往往只需要改其中一处。</p>
+<h2 id="最后在搬走后的副本上跑"><a href="#最后在搬走后的副本上跑" class="headerlink" title="最后在搬走后的副本上跑"></a>最后在搬走后的副本上跑</h2><p>我会把准备交付的目录复制到与源码无关的位置。先检查一次包内所有静态文件，再从该副本通过宿主加载一项实际技能，尝试打开参考材料，最后跑一个使用模板或配置的低影响操作。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>能发现的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在源码目录解析</td>
+<td>引用拼写和源文件结构错误</td>
+</tr>
+<tr>
+<td>在发布副本解析</td>
+<td>文件遗漏、对相邻仓库的隐含依赖</td>
+</tr>
+<tr>
+<td>通过目标宿主加载</td>
+<td>清单、变量和运行目录的分歧</td>
+</tr>
+<tr>
+<td>执行一项实际操作</td>
+<td>仅能发现技能入口，运行时仍找不到素材</td>
+</tr>
+</tbody></table>
+<p>案例里，修正引用之外还做了宿主的验证。把「相对链接解析」和「真实宿主运行」分别记录，后续发布人员也能明白每条检查覆盖了哪一种故障。</p>
+<h3 id="把修复和验收连起来"><a href="#把修复和验收连起来" class="headerlink" title="把修复和验收连起来"></a>把修复和验收连起来</h3><p>我的验收记录按引用来源、打包后目标和实际消费者写一行。若有人反馈某个宿主仍然失败，先核对它用的发布版本和启动目录，再找对应行。这样能证明某个文件被带入了包、某条链接确实可解析，也能知道一次冒烟调用覆盖哪些资源。其他未走到的模板和路径仍由静态校验提供覆盖。</p>
+<p>最初的故障表现是「入口出现在列表里，里面的参考材料打不开」。覆盖该问题的最小验收就应该从宿主的入口打开其中一份参考材料。若仅在源目录跑过链接检查，可以在结果中注明这个范围，再补一次实际安装验证。</p>
+]]></content>
+      <tags>
+        <tag>Agent</tag>
+        <tag>工程实践</tag>
+        <tag>插件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>只读扫描 SQLite 时，为什么会少看到一笔已提交的记录</title>
+    <url>/posts/e472a6e8/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>整理本地会话历史时，我需要从正在使用的 SQLite 数据库里读取目录。一次检查里，文件和表名都对，结果却少了最近的记录。后来用一个临时库复现，差异出在打开参数和 WAL 的读取方式。</p>
+<h2 id="当时怎样缩小问题范围"><a href="#当时怎样缩小问题范围" class="headerlink" title="当时怎样缩小问题范围"></a>当时怎样缩小问题范围</h2><p>最早看到的是两份历史清单的 ID 集合对不上。正文目录、会话索引和状态表都有各自的记录，其中一部分刚发生过更新。我先用同一个已知 ID 查询两个来源，再检查数据库旁的 WAL。这样可以把「目录和数据库覆盖范围不同」与「复制得到的视图落后」作为两个假设分别验证。</p>
+<p>直接在应用正在写入的库上换一串参数，很难控制结果。应用刚好执行检查点，就可能让本次查询突然成功。于是我用临时库保持写入连接打开，明确关闭自动检查点，提交后暂停写入，持有一条已知记录。两个读法看到的差异只围绕这条记录验证，结果更容易复查。</p>
+<h2 id="已提交的数据可以暂时停在-WAL-里"><a href="#已提交的数据可以暂时停在-WAL-里" class="headerlink" title="已提交的数据可以暂时停在 WAL 里"></a>已提交的数据可以暂时停在 WAL 里</h2><p>SQLite 的 WAL 模式可以先把提交写到旁边的 <code>-wal</code> 文件，之后由检查点将变更写回主库。所以只复制 .sqlite 主文件，有可能拿到比应用当前看到的状态更旧的数据。只读连接使用 <code>mode=ro</code> 控制打开权限。启用 <code>immutable=1</code> 意味着整个文件在连接存续期间都不会变化，SQLite 会基于这个假设省略锁和变更检测。 <a href="https://sqlite.org/wal.html">SQLite WAL 文档</a> · <a href="https://sqlite.org/uri.html">SQLite URI 参数</a></p>
+<h2 id="用临时库复现"><a href="#用临时库复现" class="headerlink" title="用临时库复现"></a>用临时库复现</h2><img src="/img/agent-history/wal-read-paths.png" class="" title="两种 SQLite 读取路径" alt="提交尚在 WAL 时，只复制主文件查不到表。通过 SQLite 生成逻辑快照可读取记录 42。">
+
+<p>下面的例子创建一笔已经提交、尚未检查点合并的记录。两个读取步骤都在写入连接仍然打开时执行。实验里只有这个写入者，提交后也没有继续写入。</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="keyword">from</span> contextlib <span class="keyword">import</span> closing</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"><span class="keyword">from</span> shutil <span class="keyword">import</span> copyfile</span><br><span class="line"><span class="keyword">from</span> tempfile <span class="keyword">import</span> TemporaryDirectory</span><br><span class="line"><span class="keyword">import</span> sqlite3</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> TemporaryDirectory() <span class="keyword">as</span> folder:</span><br><span class="line">    root = Path(folder)</span><br><span class="line">    source = root / <span class="string">&quot;live.db&quot;</span></span><br><span class="line">    snapshot = root / <span class="string">&quot;snapshot.db&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> closing(sqlite3.connect(source)) <span class="keyword">as</span> writer:</span><br><span class="line">        writer.execute(<span class="string">&quot;PRAGMA journal_mode=WAL&quot;</span>)</span><br><span class="line">        writer.execute(<span class="string">&quot;PRAGMA wal_autocheckpoint=0&quot;</span>)</span><br><span class="line">        writer.execute(<span class="string">&quot;CREATE TABLE entries (value INTEGER)&quot;</span>)</span><br><span class="line">        writer.execute(<span class="string">&quot;INSERT INTO entries VALUES (42)&quot;</span>)</span><br><span class="line">        writer.commit()</span><br><span class="line"></span><br><span class="line">        <span class="keyword">with</span> closing(sqlite3.connect(</span><br><span class="line">            source.as_uri() + <span class="string">&quot;?mode=ro&amp;immutable=1&quot;</span>, uri=<span class="literal">True</span></span><br><span class="line">        )) <span class="keyword">as</span> reader:</span><br><span class="line">            <span class="keyword">try</span>:</span><br><span class="line">                <span class="built_in">print</span>(<span class="string">&quot;immutable:&quot;</span>, reader.execute(</span><br><span class="line">                    <span class="string">&quot;SELECT value FROM entries&quot;</span></span><br><span class="line">                ).fetchall())</span><br><span class="line">            <span class="keyword">except</span> sqlite3.OperationalError <span class="keyword">as</span> error:</span><br><span class="line">                <span class="built_in">print</span>(<span class="string">&quot;immutable:&quot;</span>, error)</span><br><span class="line"></span><br><span class="line">        copyfile(source, snapshot)</span><br><span class="line">        copyfile(root / <span class="string">&quot;live.db-wal&quot;</span>, root / <span class="string">&quot;snapshot.db-wal&quot;</span>)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">with</span> closing(sqlite3.connect(snapshot)) <span class="keyword">as</span> reader:</span><br><span class="line">            reader.execute(<span class="string">&quot;PRAGMA query_only=ON&quot;</span>)</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">&quot;snapshot:&quot;</span>, reader.execute(</span><br><span class="line">                <span class="string">&quot;SELECT value FROM entries&quot;</span></span><br><span class="line">            ).fetchall())</span><br></pre></td></tr></table></figure>
+
+<p>本机的 SQLite 3.50.4 在这个实验中给出 <code>immutable: no such table: entries</code>，副本返回 <code>snapshot: [(42,)]</code>。不同的 SQLite 版本、文件状态和只读条件可能产生不同结果。验证此类快照时，应检查预期的已提交记录是否能读到。</p>
+<p>这里创建表的操作也在 WAL 中，所以看到的现象是表不存在。换成一个已经检查点合并过的表，再提交一行新的数据，效果可能表现为「表能查到，最新记录缺失」。排查时我会给这两个结果分开命名，避免把所有过期视图都解释成表结构损坏。</p>
+<table>
+<thead>
+<tr>
+<th>实验里的变量</th>
+<th>如何固定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据库内容</td>
+<td>只创建一张表并提交一条值为 42 的记录</td>
+</tr>
+<tr>
+<td>写入窗口</td>
+<td>提交后保持连接打开，暂停后续写入</td>
+</tr>
+<tr>
+<td>读法</td>
+<td>先核对原文件不可变只读视图，再读主库与 WAL 的临时副本</td>
+</tr>
+<tr>
+<td>验收口径</td>
+<td>查询明确的值，记录实际返回及 SQLite 版本</td>
+</tr>
+</tbody></table>
+<h2 id="把一致性写进扫描流程"><a href="#把一致性写进扫描流程" class="headerlink" title="把一致性写进扫描流程"></a>把一致性写进扫描流程</h2><p>如果有应用提供的一致性导出，优先使用它。SQLite 的在线备份 API 也适合通过 SQLite 连接协调读取的场合。 <a href="https://sqlite.org/backup.html">SQLite 在线备份接口</a></p>
+<p>只允许读取原文件时，我把主库和 WAL 作为一组复制到临时目录，复制前后都检查两者是否变化，变化就重新取样。SQLite 在副本上打开和恢复，查询设置 <code>query_only</code>。这是一个保持原文件只读的取样办法。文件大小和修改时间的比对只能发现一部分并发写入，要求强一致时应使用应用导出或 SQLite 协调的备份。</p>
+<p>最后用已知会话 ID 和记录数交叉验证结果。恰好能打开数据库，和本次扫描读到了预期记录，是两项独立的检查。</p>
+<h3 id="实际排查顺序"><a href="#实际排查顺序" class="headerlink" title="实际排查顺序"></a>实际排查顺序</h3><ol>
+<li>先确认应用指向哪个数据库。桌面端可能同时保留当前库、索引库和旧版本副本，多个库里也可能存在同名表。</li>
+<li>从应用或已有目录拿一个近期的已知记录 ID。把这个 ID 当成检查点，在副本中查询它。单看总数容易掩盖遗漏，尤其在扫描期间还有新记录写入时。</li>
+<li>记录主库、WAL 的存在状态和检查时间。把复制时消失、重新出现或发生变化的侧文件视为本次取样不完整，重新取样。</li>
+<li>在副本中核对表结构、近期 ID 和结果数量。如果副本可以打开，但近期 ID 缺失，回到数据来源和取样时间继续核对。</li>
+</ol>
+<p>在本次扫描中，原始文件和临时副本位于不同目录。SQLite 打开副本时会自行处理所需的共享内存文件。这样原路径只被常规文件读取操作访问，SQLite 创建或调整的文件也留在临时目录中。副本用完即可清理。</p>
+<h3 id="发现不一致时怎样重取"><a href="#发现不一致时怎样重取" class="headerlink" title="发现不一致时怎样重取"></a>发现不一致时怎样重取</h3><p>取样前后我都会同时查看主库和 WAL。如果一个文件在复制过程中消失，另一个文件恰好还能打开，仍要把这次尝试记为重取候选。下一次重取之前，先确认原路径和当前文件状态，避免反复复制同一个失效路径。连续无法取得可用数据时，在覆盖报告里留下错误和缺失范围。</p>
+<p>这个任务是读目录，验收时除了看 SQLite 能打开，我还把近期 ID、数量及归档状态与其他来源分别对过。SQLite 的完整性检查可以给出库内部一致性的信号，业务上预期的最新记录还得单独验证。比如副本本身无损，仍可能只代表更早的时间点。将这两条证据分开保存，后续能解释为什么最终采用某批结果。</p>
+<p>若读者在另一个版本运行示例时已经读到 <code>42</code>，可以在本地测试里保留这一结果。这个分支同样有意义，因为 URI 行为、已有侧文件和连接状态会影响结果。把验收落在预期记录和应用查询口径上，记录每种环境的实际结果。</p>
+]]></content>
+      <tags>
+        <tag>SQLite</tag>
+        <tag>故障排查</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>附件上传成功之后，确认弹窗应该等到哪一步</title>
+    <url>/posts/9927cfd3/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>有一次整理附件功能，我看到对话框在文件上传结束后就关掉了。文件服务返回了成功，但下一步保存业务关系的调用仍可能失败。用户看到弹窗关闭，以为附件已挂到单据上，回来却找不到。排查时，真正要厘清的是哪一步能证明用户的操作完成。</p>
+<h2 id="把故障从页面效果追到业务状态"><a href="#把故障从页面效果追到业务状态" class="headerlink" title="把故障从页面效果追到业务状态"></a>把故障从页面效果追到业务状态</h2><p>最早的问题看起来像弹窗交互有瑕疵。用户点了确认，提示消失，文件服务也能找到刚上传的对象。继续追调用顺序，才看到业务关系保存还有单独的结果。它可能在网络请求正常返回时报告业务失败，而页面已经关闭。此时单纯调慢关闭动画或调整提示时机会留下同样的问题。</p>
+<p>当时的改动聚焦在确认处理。先等关联动作结束，再根据它的业务标记决定是否关闭。与此同时把上传失败、关系保存失败和查询不到当前对象分别留下反馈。这样接到用户复现时，能先判断数据停在文件服务、关系服务还是列表查询。</p>
+<p>解耦以后还要关注回退。文件已上传与标识已记录之间也有边界。若页面只把标识当临时变量，下次点击确认会重新上传。用户看到的还是同一个文件，后端已经生成了第二个标识。为了保留第一次尝试的证据，重试应该从已知的状态继续。</p>
+<h2 id="把两个成功拆开"><a href="#把两个成功拆开" class="headerlink" title="把两个成功拆开"></a>把两个成功拆开</h2><img src="/img/agent-history/attachment-confirmation.png" class="" title="附件关联的成功与重试" alt="业务关联确认成功后结束流程。失败或结果不明时保留弹窗与文件 ID，检查后可以复用文件。">
+
+<p>文件服务的响应说明二进制已上传，并返回文件标识。业务接口的响应才说明当前对象和文件之间的关系可以被查到。我把流程拆成上传、保存关系、确认三步。上传结果要有有效的文件标识，保存关系要拿到明确的成功状态，最后才更新列表并关闭弹窗。</p>
+<p>原有流程里，关系保存的调用可能正常完成网络请求，同时在响应体里标记业务失败。单凭 Promise 成功返回就关闭弹窗，会漏掉这类错误。修正时既检查传输异常，也检查业务结果。</p>
+<table>
+<thead>
+<tr>
+<th>操作停在何处</th>
+<th>用户看到什么</th>
+<th>需要保留什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开始提交</td>
+<td>按钮进入执行中状态</td>
+<td>所选文件和业务对象标识</td>
+</tr>
+<tr>
+<td>文件传输失败</td>
+<td>弹窗仍可操作，显示上传错误</td>
+<td>选择状态</td>
+</tr>
+<tr>
+<td>文件传输完成，关系保存失败</td>
+<td>弹窗保留，提示关联失败</td>
+<td>已上传的文件标识</td>
+</tr>
+<tr>
+<td>关系保存成功</td>
+<td>刷新附件列表并关闭</td>
+<td>可查询到的关系记录</td>
+</tr>
+</tbody></table>
+<h2 id="在前端明确提交条件"><a href="#在前端明确提交条件" class="headerlink" title="在前端明确提交条件"></a>在前端明确提交条件</h2><p>下面的独立示例展示控制流。实际项目里的接口字段和错误提示按业务契约替换。</p>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">createConfirmation</span>(<span class="params">&#123; upload, attach, refresh, close, notify &#125;</span>) &#123;</span><br><span class="line">  <span class="keyword">let</span> busy = <span class="literal">false</span>;</span><br><span class="line">  <span class="keyword">let</span> pending = <span class="literal">null</span>;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">confirm</span>(<span class="params">objectId, file</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (objectId == <span class="literal">null</span> || objectId === <span class="string">&#x27;&#x27;</span> || !file || busy) <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    busy = <span class="literal">true</span>;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      <span class="keyword">if</span> (!pending || pending.<span class="property">objectId</span> !== objectId || pending.<span class="property">file</span> !== file) &#123;</span><br><span class="line">        <span class="keyword">const</span> uploaded = <span class="keyword">await</span> <span class="title function_">upload</span>(file);</span><br><span class="line">        <span class="keyword">if</span> (!uploaded?.<span class="property">id</span>) &#123;</span><br><span class="line">          <span class="title function_">notify</span>(<span class="string">&#x27;没有拿到文件标识&#x27;</span>);</span><br><span class="line">          <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        pending = &#123; objectId, file, <span class="attr">fileId</span>: uploaded.<span class="property">id</span> &#125;;</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      <span class="keyword">const</span> result = <span class="keyword">await</span> <span class="title function_">attach</span>(objectId, pending.<span class="property">fileId</span>);</span><br><span class="line">      <span class="keyword">if</span> (result?.<span class="property">success</span> !== <span class="literal">true</span> || result?.<span class="property">failed</span> === <span class="literal">true</span>) &#123;</span><br><span class="line">        <span class="title function_">notify</span>(<span class="string">&#x27;文件已上传，附件关联待确认&#x27;</span>);</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      pending = <span class="literal">null</span>;</span><br><span class="line">      <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">await</span> <span class="title function_">refresh</span>();</span><br><span class="line">      &#125; <span class="keyword">catch</span> &#123;</span><br><span class="line">        <span class="title function_">notify</span>(<span class="string">&#x27;附件已关联，列表刷新失败&#x27;</span>);</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="title function_">close</span>();</span><br><span class="line">      <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">    &#125; <span class="keyword">catch</span> &#123;</span><br><span class="line">      <span class="title function_">notify</span>(<span class="string">&#x27;提交结果待确认，请核对附件列表&#x27;</span>);</span><br><span class="line">      <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">      busy = <span class="literal">false</span>;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>示例里的 <code>busy</code> 防止同一个页面连点。同一次选择中，重试关联会复用已上传的文件标识。遇到请求超时，服务端可能已经保存成功，客户端没有收到响应。生产实现可以用业务对象 ID 和文件 ID 核对关系，或让关系接口支持幂等请求。刷新列表独立失败时，示例仍报告附件已关联。</p>
+<h3 id="复现一次重试问题"><a href="#复现一次重试问题" class="headerlink" title="复现一次重试问题"></a>复现一次重试问题</h3><p>我用一个可控的上传函数做了本地检查。第一次上传返回固定标识，业务接口返回失败。再次点击确认后，早期示例调用了两次上传函数。将失败分支中的文件标识留给同一次选择后，同样的检查只记录一次上传，第二次从关联步骤继续。这个结果验证了示例的请求顺序。</p>
+<p>还特意让「保存成功后的列表刷新」失败。示例收到成功的业务结果后保留这一结论，只提示刷新失败。这可以分清页面显示暂时落后和保存本身失败。完整业务联调还需要核对服务器上的关联记录、服务端幂等约束与实际超时行为。</p>
+<h2 id="处理已上传但待确认的文件"><a href="#处理已上传但待确认的文件" class="headerlink" title="处理已上传但待确认的文件"></a>处理已上传但待确认的文件</h2><p>把每次关联失败都直接转成删除，也有风险。比如用户在另一个窗口已经成功关联，或附件接口已经保存完成但响应超时。清理应针对本次创建的临时文件，并先核对文件是否已被业务引用。若文件服务支持临时对象和过期回收，可以在业务保存成功后确认引用，其他对象按规则回收。</p>
+<p>删除现有附件时也需要对齐两步的边界。先解除哪一条关系、是否有其他单据共享文件、何时允许物理删除，应由服务端根据数据状态判断。前端可以防重入和显示结果，跨请求的一致性由服务端保证。</p>
+<p>我会用三条路径验收这个流程。业务失败时弹窗保持打开，成功时列表和关系能对上，重复点击时一次操作只产生一次提交。超时用例另做一次状态核对，这能验证重试是否会重复创建附件。</p>
+<table>
+<thead>
+<tr>
+<th>复查时找到的状态</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有文件标识，明确没有关联</td>
+<td>用这个标识重试保存，按规则保留或回收临时文件</td>
+</tr>
+<tr>
+<td>有文件标识，关联状态未知</td>
+<td>先查询关系或用幂等请求重试</td>
+</tr>
+<tr>
+<td>已查到业务关联，列表刷新失败</td>
+<td>重试刷新并保留已有关系</td>
+</tr>
+<tr>
+<td>没有可用的文件标识</td>
+<td>核对上传返回，必要时重新发起上传</td>
+</tr>
+</tbody></table>
+<p>这张表也能用于定位历史上的孤儿文件。先看每一次上传之后有没有关联结果，再判断应该补业务记录还是清理文件。检查结果能分别落到用户提示、服务端关系和存储对象，排查时就有了一个可以复用的顺序。</p>
+]]></content>
+      <tags>
+        <tag>前端</tag>
+        <tag>故障排查</tag>
+        <tag>附件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>迁移 Vue 选择组件，先固定父页面能观察到的行为</title>
+    <url>/posts/744ca6dc/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>一次 Vue 选择弹窗迁移涉及 Vue 2、Vue 3 和新的移动端组件库。旧弹窗负责搜索、选择、回填和确认，外部表单还依赖它怎样初始化。即使新窗口看起来接近，只要关闭后回填了不同类型的值，原来的表单仍会出问题。我先把父页面依赖的行为写出来，再做组件迁移。</p>
+<h2 id="从「把组件放进新项目」追到实际调用方"><a href="#从「把组件放进新项目」追到实际调用方" class="headerlink" title="从「把组件放进新项目」追到实际调用方"></a>从「把组件放进新项目」追到实际调用方</h2><p>历史里的迁移要求不止换 Vue 版本。原组件还会向后端查列表、接收传入条件、显示已有选择，有的调用方还要接桥接能力。直接把旧模板和方法搬过去，即使新项目可以编译，也可能把这些依赖留在旧的全局对象里。继续核对时，我把界面、请求和宿主能力拆开。</p>
+<p>先找到一个真实使用它的父页面，记录它打开弹窗时传了什么，确认和取消之后分别收到什么，再把列表查询换成新工程一致的请求方式。若宿主有扫码等能力，先检查新宿主是否提供相同入口。页面上出现了一个扫码按钮，只能证明界面渲染成功。</p>
+<p>同一轮迁移的记录里，还处理了输入框占位符和浮动标签重叠。这条记录适合单独验收输入框的空值和聚焦表现。选择结果有没有正确回到表单，仍要通过调用方的事件和请求去确认。两项结果放在一起，交接者能知道视觉修整与业务交互分别验证到了哪里。</p>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>最容易漏掉的旧行为</th>
+<th>一项直接的复查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>换移动端组件库</td>
+<td>点击遮罩或系统返回的取消含义</td>
+<td>关闭后表单值保持进入前的状态</td>
+</tr>
+<tr>
+<td>换请求封装</td>
+<td>打开时默认筛选、异常提示</td>
+<td>对照一次请求体及失败显示</td>
+</tr>
+<tr>
+<td>换选择和回填事件</td>
+<td>确认提交的是稳定 ID，展示用另外的数据</td>
+<td>核对父页面事件与后续接口入参</td>
+</tr>
+<tr>
+<td>换宿主桥接</td>
+<td>旧回调正常返回空值或失败</td>
+<td>在支持桥接的实际宿主重跑一次</td>
+</tr>
+</tbody></table>
+<h2 id="把交互契约列在实现之前"><a href="#把交互契约列在实现之前" class="headerlink" title="把交互契约列在实现之前"></a>把交互契约列在实现之前</h2><table>
+<thead>
+<tr>
+<th>父页面动作</th>
+<th>组件需要保留的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带着既有值打开</td>
+<td>显示已有选择，仍使用原来的 ID 类型</td>
+</tr>
+<tr>
+<td>选中一项</td>
+<td>弹窗里有临时选中项，父表单等待确认</td>
+</tr>
+<tr>
+<td>确认</td>
+<td>向父页面发出一次值变更，并按原约定关闭</td>
+</tr>
+<tr>
+<td>取消或点击遮罩</td>
+<td>丢弃临时选择，保留进入弹窗前的值</td>
+</tr>
+<tr>
+<td>列表重载</td>
+<td>用稳定 ID 匹配选中项，再使用新列表中的展示文字</td>
+</tr>
+<tr>
+<td>查询返回失败</td>
+<td>保留清晰的错误和重试入口</td>
+</tr>
+</tbody></table>
+<p>迁移时可先把旧组件依赖的父页面调用列一遍，包括 props、事件、公开方法和插槽。判断某个行为是否重要，可以检查是否有调用方用到它。例如旧页面可能以数字 ID 发请求，而新弹窗返回含 label 的对象。即使选项文本一致，也要记录并验证最终传给后端的类型。</p>
+<h2 id="把弹窗草稿和表单值分开"><a href="#把弹窗草稿和表单值分开" class="headerlink" title="把弹窗草稿和表单值分开"></a>把弹窗草稿和表单值分开</h2><img src="/img/agent-history/picker-value-contract.png" class="" title="弹窗草稿和父页面值" alt="取消时丢弃草稿，父页面保持原值。确认时回传稳定 ID 和显示信息，父页面写回。">
+
+<p>在 Vue 3 中，常见的组件 <code>v-model</code> 契约是接收 <code>modelValue</code> 并发出 <code>update:modelValue</code>。弹窗内部仍可以维护一个候选项，确认时再把稳定标识交给外部。取消时只关闭弹窗。 <a href="https://vuejs.org/guide/components/v-model.html">Vue 组件 v-model</a></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&lt;script setup&gt;</span><br><span class="line">import &#123; ref &#125; from &#x27;vue&#x27;</span><br><span class="line"></span><br><span class="line">const props = defineProps(&#123; modelValue: [String, Number] &#125;)</span><br><span class="line">const emit = defineEmits([&#x27;update:modelValue&#x27;, &#x27;close&#x27;])</span><br><span class="line">const selected = ref(null)</span><br><span class="line"></span><br><span class="line">function open() &#123;</span><br><span class="line">  selected.value = props.modelValue ?? null</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">function confirm() &#123;</span><br><span class="line">  emit(&#x27;update:modelValue&#x27;, selected.value)</span><br><span class="line">  emit(&#x27;close&#x27;)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">function cancel() &#123;</span><br><span class="line">  emit(&#x27;close&#x27;)</span><br><span class="line">&#125;</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+
+<p>示例只展示值的流向。实际组件要在弹窗打开时调用 <code>open</code>，并把列表交互绑定到 <code>selected</code>。若旧组件存在「清空即提交」的特殊行为，应把它单独写进矩阵。空值也要区分 <code>null</code>、空字符串和数字 <code>0</code>。用空值合并运算符 <code>??</code> 初始化，可以保留合法的 <code>0</code>。</p>
+<p>回填还要考虑一个时序。第一次打开时给了既有 ID，列表稍后才返回。可以先保存 ID，等响应到达再映射显示项。如果选项列表更新了显示文字，保持稳定的身份，然后使用新的文字。用户已经在窗口中做了临时选择时，也要避免较晚返回的默认值把它覆盖。</p>
+<h2 id="给异步查询做一次反序验证"><a href="#给异步查询做一次反序验证" class="headerlink" title="给异步查询做一次反序验证"></a>给异步查询做一次反序验证</h2><p>选择弹窗常和搜索请求绑定。先输入 A、再输入 B，A 的响应可能最后才回来。组件内可以给加载请求编号，只接收最新请求的列表结果。一次简单的验证是延迟 A、让 B 先返回，再确认列表仍显示 B 的结果。若高亮项来自 A 的旧列表，也要核对它不会覆盖 B 的候选。</p>
+<h3 id="用一个父页面保存迁移前后的结果"><a href="#用一个父页面保存迁移前后的结果" class="headerlink" title="用一个父页面保存迁移前后的结果"></a>用一个父页面保存迁移前后的结果</h3><p>准备一个最小父页面，表单里先放一个有效的数字 ID，包括容易被真假判断误伤的 <code>0</code>。打开选择器后，模拟一次列表还在查询的状态，再返回带有这个 ID 的选项，检查显示值是否正确。选了新值后先取消，观测父页面记录仍为旧值。再次打开并确认，核对实际发出的更新事件和随后的接口参数。</p>
+<p>复查时，我会在同一份表里记下事件名、事件参数、是否关闭弹窗和下一步请求体。旧版与新版的显示组件可以不同。父页面依赖的交互如果确实变化，应列出具体受影响的调用方。有其他页面依赖同一组件时，也能在上线前检查这些表单是否需要一起改。</p>
+<p>如果迁移里替换了网络请求封装，还要保留请求失败的分支。比如查询失败时保留用户输入、给出下一次重试入口。有些封装会用异常表示失败，有些返回包含错误字段的响应。确认新版如何识别这两个结果，再触发一次故障回归。</p>
+<p>这类迁移的测试重点是父页面行为。分别跑一轮初始回填、确认回传、取消、空值、重开和搜索乱序，再检查一个真实表单发出的请求体。视觉变化可以在这之后单独评审。看见弹窗能打开只是最早的一项检查。</p>
+<p>验收记录应注明检查层级。代码和构建可以验证依赖与语法。模拟响应可以验证空值和顺序。真实父页面可以验证调用方用法。宿主专属能力还要在对应环境查看。如果过去的记录只覆盖某一层，复盘就保留这一层的结果和后一层待测情形。这样能判断改动是否达到「核心交互一致」，也能给接手人留下明确的下一项验证。</p>
+]]></content>
+      <tags>
+        <tag>Vue</tag>
+        <tag>前端</tag>
+        <tag>组件迁移</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Windows 上验证 Agent 工具，从命令解析到一次真实调用</title>
+    <url>/posts/180eb1f/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>给几个 Agent 整理本地运行环境时，我遇到过两种容易误判的情况。一个命令在终端里能找到，却解析到 WindowsApps 里的入口。另一个插件的配置已存在，宿主仍无法完成工具调用。把这两个情况都记作「已安装」，后续排查就会从错误的地方开始。</p>
+<h2 id="一次环境验收怎样被改写"><a href="#一次环境验收怎样被改写" class="headerlink" title="一次环境验收怎样被改写"></a>一次环境验收怎样被改写</h2><p>最早的清单记录了哪些命令存在、配置归在哪个目录、插件是否显示在宿主中。这份清单主要用于迁移前对账。等到要确认「这个宿主能完成预期操作」，可用性口径变了。终端找到两个解释器入口，桌面应用启动子进程时却可能继承不同的路径顺序。发生故障的宿主才是验收起点。</p>
+<p>我把「系统上有」「当前命令能解析」「启动后能完成代表调用」写成三个结果。这样遇到 WindowsApps 入口时，能先核对命令实际返回的解释器。插件列表里即使看起来已加载，也知道后面还要验证握手和工具调用。</p>
+<h2 id="先确认宿主会运行哪个程序"><a href="#先确认宿主会运行哪个程序" class="headerlink" title="先确认宿主会运行哪个程序"></a>先确认宿主会运行哪个程序</h2><img src="/img/agent-history/runtime-checks.png" class="" title="Windows 下验证 Agent 工具" alt="依次确认宿主的命令解析、MCP 握手和一次代表性只读调用，每层单独记录结果。">
+
+<p>PowerShell 的命令名可能解析到别名、函数或不同位置的程序。我先看命令解析结果，再执行一个能返回身份信息的小命令。下面的 PowerShell 命令会同时检查 Python 入口和启动器记录的解释器。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="built_in">Get-Command</span> python, py <span class="literal">-All</span> | <span class="built_in">Select-Object</span> Name, CommandType, Source</span><br><span class="line">python <span class="literal">-c</span> <span class="string">&quot;import sys; print(sys.executable)&quot;</span></span><br><span class="line">py <span class="literal">-0p</span></span><br><span class="line">py <span class="literal">-3</span>.<span class="number">14</span> <span class="literal">-c</span> <span class="string">&quot;import sys; print(sys.executable)&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>-3.14</code> 对应当时机器上的已安装版本。换机器时可以先从 <code>py -0p</code> 的结果选中目标解释器。分别记录两个入口的实际输出和退出状态，再通过解释器路径确认宿主运行在哪个环境里。 <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_command_precedence">PowerShell 命令优先级</a></p>
+<p>CLI、桌面应用、IDE 扩展各自运行在不同进程里。修改配置后，我会在实际调用的宿主里重做解析和运行检查。环境变量的进程、用户和系统作用域可以帮助定位差异。检查时只选需要的变量，避免把整个环境写进日志。 <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables">PowerShell 环境变量作用域</a></p>
+<h3 id="把检查放回失败发生的宿主"><a href="#把检查放回失败发生的宿主" class="headerlink" title="把检查放回失败发生的宿主"></a>把检查放回失败发生的宿主</h3><p>我会用一个最小命令确认程序路径、版本和退出状态，然后把它交给同一路径启动的宿主执行。有些宿主能显示插件名，但启动子进程时用的是缓存目录里的另一份配置。还有些配置引用了需要从特定目录解析的相对路径。比较时把命令、实际运行目录和结果一起留下，后续能知道变化发生在哪个环节。</p>
+<p>例如终端里的启动器能定位真实解释器，只说明终端这条链路成立。修正 IDE 的集成配置后，还要在 IDE 发起一次调用，确认它也进入目标解释器。只有宿主实际调用过，才能判断修改对那个宿主生效。另一个宿主的成功结果可以作为对照。</p>
+<h2 id="将-MCP-启动拆成三次可观察的检查"><a href="#将-MCP-启动拆成三次可观察的检查" class="headerlink" title="将 MCP 启动拆成三次可观察的检查"></a>将 MCP 启动拆成三次可观察的检查</h2><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>应看到的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置和入口</td>
+<td>宿主能解析可执行文件、参数和配置路径</td>
+</tr>
+<tr>
+<td>握手和工具列表</td>
+<td><code>initialize</code> 完成，<code>tools/list</code> 返回预期工具</td>
+</tr>
+<tr>
+<td>一次代表性调用</td>
+<td>用低影响的输入调用工具，收到符合预期结构的响应</td>
+</tr>
+</tbody></table>
+<p>我在一次插件迁移里先对齐了入口和引用路径，再通过 stdio 做一次只读查询的冒烟测试。这样即使最后一步失败，也可以根据前两步的结果判断问题更可能出在宿主加载、协议还是工具本身。</p>
+<p>调试 stdio 服务时还要留意日志通道。协议消息经由标准输入和标准输出传输，启动日志应去标准错误输出。把普通日志混到标准输出，会让宿主拿到无法解析的协议消息。 <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio">MCP stdio 传输规范</a></p>
+<p>我给每个宿主保留一行验收记录，写下解析到的程序和版本、握手结果及代表调用的结果。下次升级时，可以复用这些检查来判断具体是哪一步发生了变化。</p>
+<h3 id="从最早出现差异的检查开始"><a href="#从最早出现差异的检查开始" class="headerlink" title="从最早出现差异的检查开始"></a>从最早出现差异的检查开始</h3><table>
+<thead>
+<tr>
+<th>现场信号</th>
+<th>下一项检查</th>
+<th>可以结束排查的证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两个宿主的同名命令表现不同</td>
+<td>在各自进程中打印程序路径和版本</td>
+<td>已找到入口差异，并在目标宿主重跑通过</td>
+</tr>
+<tr>
+<td>子进程有启动日志，宿主报告协议异常</td>
+<td>区分标准输出和标准错误中的首条内容</td>
+<td>宿主收到可解析的初始化响应</td>
+</tr>
+<tr>
+<td>握手返回成功，预期工具未出现</td>
+<td>检查工具列表和宿主加载的配置</td>
+<td>列表中出现约定的工具名</td>
+</tr>
+<tr>
+<td>工具已列出，实际调用报错</td>
+<td>用固定输入记录响应结构和错误</td>
+<td>同一个代表输入返回预期结果</td>
+</tr>
+</tbody></table>
+<p>这个顺序特别适合两类场景。一类是新装工具时有多个包装入口，安装记录和运行者不一致。另一类是插件在一个宿主验证成功之后迁到另一个宿主，实际工作目录、参数或环境发生了变化。每个步骤都有独立的观察结果，出现失败时可以缩小排查范围。</p>
+<p>我还会写下本次调用的输入范围。有的工具需要数据库或文件，冒烟时可选择只读、固定、可复查的输入。记录返回类型、条目数和退出状态，已经足以说明链路正常。实际数据和完整环境变量没有必要出现在验收日志里。</p>
+<h3 id="保留一次能区分故障层的记录"><a href="#保留一次能区分故障层的记录" class="headerlink" title="保留一次能区分故障层的记录"></a>保留一次能区分故障层的记录</h3><p>迁移验收里，我先确认宿主可以启动程序，再列工具，最后调用一项影响很小的代表操作。若启动失败，记录可执行文件和参数的解析结果。若握手成功但调用失败，继续检查工具输入、权限或依赖。把这两种情况都写成「不可用」会丢掉很有用的证据。</p>
+<p>如果同一个故障在两台机器上表现不同，可以逐项比较这行记录。例如两个宿主都成功握手，但只有一个列出目标工具，优先核对实际加载的包或配置。如果目标工具都列出了，核对同一个代表输入及其响应。每次只改变一个条件并重跑故障步骤，最容易解释最终为什么成功。</p>
+]]></content>
+      <tags>
+        <tag>Windows</tag>
+        <tag>PowerShell</tag>
+        <tag>MCP</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>排查 Windows 句柄持续增长，从三组同状态对照开始</title>
+    <url>/posts/9e82317e/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>有一次，某个 Windows 桌面客户端刚加载完界面就持续增加句柄。最早一轮观察到，停用一个可选扩展之后几十秒内表现平稳。那一轮没有确认应用已经进入相同页面，也就没法判断差异来自扩展，还是来自登录和加载阶段不同。后来重新做了三组对照。</p>
+<h2 id="首轮为什么还不能写成定论"><a href="#首轮为什么还不能写成定论" class="headerlink" title="首轮为什么还不能写成定论"></a>首轮为什么还不能写成定论</h2><p>初始采样能看到进程句柄持续增加。分析对象构成后，怀疑范围缩到客户端启动时加载的一组扩展。首轮临时停用一个候选组件，约 48 秒观察期里没有出现同样的增长。这个现象支持继续检查该组件，但用户指出当时还没确认应用完成登录和页面加载。</p>
+<p>提前采样会引入一个很具体的混淆。正在等登录的进程可能还没走到会话工作负载，显示出来的句柄曲线自然更平。原条件下看到高速增长、停用后短时间平稳，可以来自两种假设。加载了该组件引发累积，或者两次采样根本处在不同阶段。需要控制应用状态才能区分。</p>
+<p>因此我保留首轮结果作为线索，重新设计采样起点。各组都等用户确认已进入相同页面后开始。每组还记录客户端运行的实际版本、进程启动时间和扩展的加载状态。最重要的改变发生在实验安排里，采样命令可以保持简单。</p>
+<h2 id="统一采样开始的条件"><a href="#统一采样开始的条件" class="headerlink" title="统一采样开始的条件"></a>统一采样开始的条件</h2><p>把采样起点定义为「同一页面完成加载，可以接受交互」之后，等三组都达到这个条件再开始。期间保持同一客户端版本和账户状态。对照过程改变扩展加载条件，并检查实际加载状态。进程一旦重启，重新记一段采样，避免把两个 PID 的计数拼在一条线上。</p>
+<table>
+<thead>
+<tr>
+<th>对照条件</th>
+<th align="right">采样时间</th>
+<th align="right">总句柄变化</th>
+<th align="right">注册表键</th>
+<th align="right">映射对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅停用一个候选扩展</td>
+<td align="right">93.0 秒</td>
+<td align="right">1,070 → 1,091</td>
+<td align="right">89 → 89</td>
+<td align="right">40 → 40</td>
+</tr>
+<tr>
+<td>停用这一组可选扩展</td>
+<td align="right">92.7 秒</td>
+<td align="right">1,061 → 1,077</td>
+<td align="right">89 → 89</td>
+<td align="right">40 → 40</td>
+</tr>
+<tr>
+<td>恢复原有扩展并回到同状态</td>
+<td align="right">93.8 秒</td>
+<td align="right">2,936 → 5,972</td>
+<td align="right">1,404 → 3,700</td>
+<td align="right">481 → 1,247</td>
+</tr>
+</tbody></table>
+<img src="/img/agent-history/matched-handle-counts.png" class="" title="三组同状态的句柄净增对照" alt="停用一个扩展净增 21，停用整组净增 16，恢复原有扩展净增 3,036，各组采样约 93 秒。">
+
+<p>恢复组的净增速约为每分钟 1,942 个。其他组的总量略有波动，重点关注的两种对象保持稳定。恢复组的文件句柄也保持稳定。这些结果支持「本机在该加载条件下持续累积某些句柄」的判断。定位具体代码还需要更细的资源取得和释放证据。</p>
+<p>用恢复组示范怎么算。总句柄净增为 5,972 减 2,936，得到 3,036。除以 93.8 秒后换算成一分钟约 1,942。注册表键增加 2,296，映射对象增加 766，增量接近 3 比 1。仅停用一个候选扩展时，总量净增 21，这两类对象都没有净增。总量波动本身说服力有限，类型差量可以检验之前怀疑的增长模式是否复现。</p>
+<p>另一个可以混过去的变量是内存。几组的私有内存都约在 1 GB 左右，变化没有表现出与句柄同样的持续趋势。单凭进程内存占得多，容易引出另一个未证实的原因。把 CPU、内存和句柄各自留一条序列，异常类型会更清楚。</p>
+<h2 id="先采趋势，再检查分类"><a href="#先采趋势，再检查分类" class="headerlink" title="先采趋势，再检查分类"></a>先采趋势，再检查分类</h2><p>PowerShell 可以先取总句柄数。下面这个片段适合在应用已经就绪后采一小段。保存时间戳和进程启动时间，可以发现间隔偏差和进程重启。</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="keyword">param</span>(</span><br><span class="line">    [<span class="type">Parameter</span>(<span class="type">Mandatory</span> = <span class="variable">$true</span>)]</span><br><span class="line">    [<span class="built_in">int</span>]<span class="variable">$TargetProcessId</span>,</span><br><span class="line">    [<span class="built_in">int</span>]<span class="variable">$Samples</span> = <span class="number">12</span>,</span><br><span class="line">    [<span class="built_in">int</span>]<span class="variable">$IntervalSeconds</span> = <span class="number">5</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="variable">$sample</span> = <span class="number">0</span>; <span class="variable">$sample</span> <span class="operator">-lt</span> <span class="variable">$Samples</span>; <span class="variable">$sample</span>++) &#123;</span><br><span class="line">    <span class="variable">$process</span> = <span class="built_in">Get-Process</span> <span class="literal">-Id</span> <span class="variable">$TargetProcessId</span> <span class="literal">-ErrorAction</span> Stop</span><br><span class="line">    [<span class="type">pscustomobject</span>]<span class="selector-tag">@</span>&#123;</span><br><span class="line">        Time = [<span class="built_in">DateTime</span><span class="type">Offset</span>]::UtcNow.ToString(<span class="string">&#x27;o&#x27;</span>)</span><br><span class="line">        Started = <span class="variable">$process</span>.StartTime.ToString(<span class="string">&#x27;o&#x27;</span>)</span><br><span class="line">        Handles = <span class="variable">$process</span>.HandleCount</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$sample</span> + <span class="number">1</span> <span class="operator">-lt</span> <span class="variable">$Samples</span>) &#123;</span><br><span class="line">        <span class="built_in">Start-Sleep</span> <span class="literal">-Seconds</span> <span class="variable">$IntervalSeconds</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>总数适合发现是否有重复的持续增长。确认趋势后，再用有授权的诊断工具记录对象类型的前后差量。本次如果只看总数，很容易把注册表键和映射对象的增长混成「文件句柄泄漏」。按类型核对后，排查方向可以缩小到实际增长的对象。</p>
+<h2 id="写清这组实验能证明什么"><a href="#写清这组实验能证明什么" class="headerlink" title="写清这组实验能证明什么"></a>写清这组实验能证明什么</h2><p>三组实验的关键证据是相同页面完成加载后的差异和恢复时的复现。记录时我会同时保留观察窗口和版本条件。只跑一组停用测试，可能遇到加载尚未完成。只比较起始数值，也容易把一次性初始化误判成持续泄漏。</p>
+<p>同样的方法可用于内存和 CPU 抖动。先固定页面或任务状态，再看一段时间内的变化量和对象构成。高占用时刻可以作为线索，稳定的场景复现能让下一步诊断更具体。</p>
+<h3 id="下次怎样复用这次记录"><a href="#下次怎样复用这次记录" class="headerlink" title="下次怎样复用这次记录"></a>下次怎样复用这次记录</h3><p>先从负载描述开始。写下什么页面、怎样算加载完成、采多长，以及如果进程重启怎样切分记录。第二步抓总趋势。只有趋势复现时才增加更细的对象分类。最后核对实际改变的条件，有无同时改变其他组件，以及恢复原条件结果是否再现。</p>
+<p>采集表不要只有起始和结束两列。保留间隔中的多次计数，能分清一次跳升与持续累积。若数值在某次操作后跳一截，接着恢复平稳，值得先验证该操作是否正常打开了一批资源。若连续多段采样都增加，再核对对象类型和负载状态。使用实际采样时间计算速率，可以避免系统繁忙导致采样间隔拉长所带来的偏差。</p>
+<p>复查时先对照进程启动时间和每组的开始条件，再汇总差值。这次恢复原条件后，具体类型继续累积，比只停用后看一小段更有说服力。它仍然是本机这个版本和场景的验证，之后能用同一份协议比较其他版本。</p>
+<p>复盘可以写到「本机在该扩展加载条件下稳定复现，待定位具体资源释放路径」。这个结论足以指导下一次诊断。组件内部的某个函数、不同版本是否共用同一机制、其他机器会不会复现，还需要另外采证据。复盘越明确，下一轮越容易验证到真正缺失的那一步。</p>
+]]></content>
+      <tags>
+        <tag>Windows</tag>
+        <tag>PowerShell</tag>
+        <tag>性能排查</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Windows 上遇到拒绝访问，如何把读取结果写准确</title>
+    <url>/posts/d4de2121/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>清点本地文件时，我遇到过一种容易被脚本统计成零的情况。系统能返回目录的属性，枚举目录却报 <code>Access is denied</code>。同一个目录在较早的检查中曾被另一运行身份读取过。两次观察放在一起，能说明读取条件不同，目录里有多少当前记录仍然未知。</p>
+<h2 id="目录存在、较早有记录、当前可读是三件事"><a href="#目录存在、较早有记录、当前可读是三件事" class="headerlink" title="目录存在、较早有记录、当前可读是三件事"></a>目录存在、较早有记录、当前可读是三件事</h2><p>当时先找了一份历史迁移备份。系统可以返回它的创建和修改时间，也能在另一个位置找到备份目录的名字。访问原目录内部却被拒绝。若脚本把查找失败的结果直接交给计数器，就很可能输出一个看似正常的零。</p>
+<p>为了追溯这个零的来历，我把三种证据单独记账。一份旧清单在其采集时间有过直接子项记录。当前进程能确认目录对象存在。当前枚举失败，无法得出子项数或进一步核对会话文件。旧清单说明以前的观察结果，保留它能帮助之后继续核对。</p>
+<table>
+<thead>
+<tr>
+<th>当时拿到的证据</th>
+<th>支持的结论</th>
+<th>接下来能做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Get-Item</code> 返回目录及属性</td>
+<td>路径对应的对象存在</td>
+<td>继续尝试实际需要的读取动作</td>
+</tr>
+<tr>
+<td><code>Get-ChildItem</code> 返回访问错误</td>
+<td>当前身份无法完成枚举</td>
+<td>记录未知范围，可以继续扫描其他来源</td>
+</tr>
+<tr>
+<td>早先由另一个进程生成的清单</td>
+<td>该时间点曾经看到这些条目</td>
+<td>将它作为历史线索，保留采集条件</td>
+</tr>
+<tr>
+<td>保存下来的备份目录没有文件</td>
+<td>该副本没有可读文件</td>
+<td>单独核对备份覆盖，原目录情况仍待查</td>
+</tr>
+</tbody></table>
+<h2 id="把读取动作拆开记录"><a href="#把读取动作拆开记录" class="headerlink" title="把读取动作拆开记录"></a>把读取动作拆开记录</h2><img src="/img/agent-history/directory-read-outcomes.png" class="" title="目录枚举的三种结果" alt="枚举返回目录项时记录项数，枚举成功且无目录项时记零，枚举报错时保留未知项数。">
+
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$folder</span> = <span class="string">&#x27;.\example-directory&#x27;</span></span><br><span class="line"><span class="built_in">Get-Item</span> <span class="literal">-LiteralPath</span> <span class="variable">$folder</span> <span class="literal">-ErrorAction</span> Stop</span><br><span class="line"><span class="built_in">Get-ChildItem</span> <span class="literal">-LiteralPath</span> <span class="variable">$folder</span> <span class="literal">-Force</span> <span class="literal">-ErrorAction</span> Stop</span><br></pre></td></tr></table></figure>
+
+<p>一个命令用来确认目录对象本身，另一个用来检查是否能列出子项。使用 <code>-LiteralPath</code> 可以让名称里的方括号等字符按字面处理。用 <code>-ErrorAction Stop</code> 保留明确的失败状态，后续统计可以记录「无法枚举」，避免把错误折算成一个正常的零值。</p>
+<p>在普通的审计工具里，我把结果写成三种。成功且无子项写零，成功且有子项写实际数量，失败写错误类型和未确定的数量。若父级枚举失败，访问不到的子级也应该跟随这个未知状态。</p>
+<h3 id="在脚本里保留未知值"><a href="#在脚本里保留未知值" class="headerlink" title="在脚本里保留未知值"></a>在脚本里保留未知值</h3><figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$folder</span> = <span class="string">&#x27;.\example-directory&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="variable">$entries</span> = <span class="selector-tag">@</span>(<span class="built_in">Get-ChildItem</span> <span class="literal">-LiteralPath</span> <span class="variable">$folder</span> <span class="literal">-Force</span> <span class="literal">-ErrorAction</span> Stop)</span><br><span class="line">    [<span class="type">pscustomobject</span>]<span class="selector-tag">@</span>&#123;</span><br><span class="line">        State = <span class="string">&#x27;enumerated&#x27;</span></span><br><span class="line">        EntryCount = <span class="variable">$entries</span>.Count</span><br><span class="line">        ErrorKind = <span class="variable">$null</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">catch</span> &#123;</span><br><span class="line">    [<span class="type">pscustomobject</span>]<span class="selector-tag">@</span>&#123;</span><br><span class="line">        State = <span class="string">&#x27;unavailable&#x27;</span></span><br><span class="line">        EntryCount = <span class="variable">$null</span></span><br><span class="line">        ErrorKind = <span class="variable">$_</span>.CategoryInfo.Category.ToString()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>EntryCount</code> 只表示成功枚举到的直接子项。后续若要统计特定格式的记录，可以在同一个成功分支里再筛选，失败时继续保留空值。导出 CSV 时也应保留状态列，否则空值在表格里容易被当成零。汇总时可以把已知数量相加，把不可访问来源单列。</p>
+<p>脚本还要避免把所有失败都归到权限。找不到路径、临时不可用和拒绝访问都应留着原错误类别。我的报告先保留失败时的类别和目录范围，再决定要核对配置、网络位置或访问身份。对使用目录的实际进程记录采集时间也很重要，因为权限和路径可能在两轮检查之间发生变化。</p>
+<p>递归扫描尤其容易混淆范围。根目录可枚举，并不意味着每个子目录都可访问。可以按子目录收集成功和失败，再将成功范围里的记录加总。报告的标题应说明这是已读范围，读者才不会把总数误解成整个目录树的实际数量。</p>
+<h2 id="只在证据需要时读取权限"><a href="#只在证据需要时读取权限" class="headerlink" title="只在证据需要时读取权限"></a>只在证据需要时读取权限</h2><p>要理解相同路径为什么有不同结果，可在能访问权限描述符的上下文里查看所有者、继承状态和与当前身份相关的访问条目。Windows 会结合进程的访问令牌与对象的 DACL 判断具体请求，目录读取和枚举有各自的权限条件。 <a href="https://learn.microsoft.com/windows/win32/secauthz/access-control-lists">Windows 访问控制列表</a> · <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl">PowerShell Get-Acl</a></p>
+<p>我会在本机记录检查时间、宿主和实际执行的读取操作，并将权限明细留在本地证据里。旧清单能说明当时的观察结果，当前扫描则需要按当前许可独立记账。对外的报告只需要提供覆盖范围和未能读取的原因。</p>
+<p>如果另一个进程可以枚举同一目录，先记录它执行的命令和身份，再判断两份结果的可比性。一个常见误差是拿提升权限的检查结论去证明普通用户进程也能读取。在准备修复访问问题之前，也可以先临时用已经授权的只读清单补齐报告中缺失的部分。这样读取证据和权限变更可以独立验证。</p>
+<p>这种做法对迁移盘点也有用。先把「零记录」和「数量未知」分清楚，再决定是否需要由有权限的人提供只读清单或已有备份。</p>
+<p>最后复查时，我会特意准备一个空目录和一个不存在的路径，确认程序分别给出零与未知。访问拒绝用例用已经授权的现有只读记录对照。这样验证了状态和汇总逻辑，也能留出位置，之后补读到新资料时只更新对应的那一条。</p>
+<p>本次分支检查还用到了两个输出。正常空目录应该返回 <code>enumerated</code> 和 <code>0</code>，无法读取时则返回 <code>unavailable</code> 和空数量。把这两种结果写成结构化记录后，检查者不必从一段长日志里猜脚本到底走到哪一步。若报告同时使用 CSV 和 JSON，我会各读一遍，确认表格空单元格仍能凭状态列解释。</p>
+]]></content>
+      <tags>
+        <tag>故障排查</tag>
+        <tag>Windows</tag>
+        <tag>PowerShell</tag>
       </tags>
   </entry>
   <entry>
