@@ -248,184 +248,6 @@
       </tags>
   </entry>
   <entry>
-    <title>Google搜索</title>
-    <url>/posts/48777106/</url>
-    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>整理常用 Google 高级搜索语法与组合规则。</p>
-<h2 id="常用逻辑与匹配符"><a href="#常用逻辑与匹配符" class="headerlink" title="常用逻辑与匹配符"></a>常用逻辑与匹配符</h2><table>
-<thead>
-<tr>
-<th align="left">语法</th>
-<th align="left">作用</th>
-<th align="left">示例</th>
-<th align="left">说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left">空格 &#x2F; <code>+</code></td>
-<td align="left">逻辑与（AND）</td>
-<td align="left"><code>搜索 + 引擎</code></td>
-<td align="left">同时包含多个关键词（默认空格即代表 AND）</td>
-</tr>
-<tr>
-<td align="left"><code>OR</code> &#x2F; <code>|</code></td>
-<td align="left">逻辑或（OR）</td>
-<td align="left"><code>搜索 OR 引擎</code></td>
-<td align="left">包含任意一个关键词，<code>OR</code> 必须大写，优先级高于 AND</td>
-</tr>
-<tr>
-<td align="left"><code>-</code></td>
-<td align="left">逻辑非（排除）</td>
-<td align="left"><code>搜索引擎 -百度</code></td>
-<td align="left">结果中排除指定关键词，减号前有空格、后无空格</td>
-</tr>
-<tr>
-<td align="left"><code>&quot;&quot;</code></td>
-<td align="left">精确匹配</td>
-<td align="left"><code>&quot;world war I&quot;</code></td>
-<td align="left">按完整词组顺序精确匹配</td>
-</tr>
-<tr>
-<td align="left"><code>*</code></td>
-<td align="left">词级通配符</td>
-<td align="left"><code>搜 * 引擎</code></td>
-<td align="left">匹配一串词或占位词</td>
-</tr>
-<tr>
-<td align="left"><code>?</code></td>
-<td align="left">单字符占位（有限生效）</td>
-<td align="left"><code>progr?m</code></td>
-<td align="left">视分词而定，可能拆成独立词匹配而非单字通配</td>
-</tr>
-<tr>
-<td align="left"><code>..</code></td>
-<td align="left">数值范围</td>
-<td align="left"><code>camera 500..1000</code></td>
-<td align="left">检索指定数值区间（数字与后方单位之间需空格）</td>
-</tr>
-<tr>
-<td align="left"><code>$</code></td>
-<td align="left">货币&#x2F;价格</td>
-<td align="left"><code>camera $400</code></td>
-<td align="left">在数字前加 <code>$</code> 搜索标价</td>
-</tr>
-<tr>
-<td align="left"><code>#</code></td>
-<td align="left">话题标签</td>
-<td align="left"><code>#throwbackthursday</code></td>
-<td align="left">搜索社交媒体标签</td>
-</tr>
-<tr>
-<td align="left"><code>@</code></td>
-<td align="left">社交账号</td>
-<td align="left"><code>trump @twitter</code></td>
-<td align="left">检索特定社交平台或账号提及</td>
-</tr>
-</tbody></table>
-<h2 id="常用限定指令"><a href="#常用限定指令" class="headerlink" title="常用限定指令"></a>常用限定指令</h2><h3 id="1-站点与文件类型"><a href="#1-站点与文件类型" class="headerlink" title="1. 站点与文件类型"></a>1. 站点与文件类型</h3><ul>
-<li>**<code>site:</code>**：限定在指定域名或站点内检索。<ul>
-<li>示例：<code>搜索引擎 技巧 site:edu.cn</code>、<code>C++ site:zhihu.com</code></li>
-</ul>
-</li>
-<li>**<code>filetype:</code>**：限定搜索指定格式的文件（如 PDF、DOC、PPT 等）。<ul>
-<li>示例：<code>C++ filetype:pdf</code></li>
-</ul>
-</li>
-</ul>
-<h3 id="2-位置限定指令（URL-标题-正文-锚文本）"><a href="#2-位置限定指令（URL-标题-正文-锚文本）" class="headerlink" title="2. 位置限定指令（URL &#x2F; 标题 &#x2F; 正文 &#x2F; 锚文本）"></a>2. 位置限定指令（URL &#x2F; 标题 &#x2F; 正文 &#x2F; 锚文本）</h3><p>以下单关键词指令可与普通搜索条件混用；而对应的 <code>allin*</code> 前缀为排他指令，同一条搜索中通常不能与其他限定指令混用（例如 <code>allintitle:&quot;GeForce 7800&quot; 测试</code> 有效，但不能再叠加 <code>site:</code> 等其他域外条件，混合检索需写 <code>intitle:&quot;GeForce 7800&quot; intitle:测试</code>）。</p>
-<table>
-<thead>
-<tr>
-<th align="left">单关键词指令</th>
-<th align="left">排他多词指令</th>
-<th align="left">检索位置</th>
-<th align="left">示例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>inurl:</code></td>
-<td align="left"><code>allinurl:</code></td>
-<td align="left">网页 URL 地址中</td>
-<td align="left"><code>inurl:download</code>、<code>allinurl:SEO 搜索引擎优化</code></td>
-</tr>
-<tr>
-<td align="left"><code>intitle:</code></td>
-<td align="left"><code>allintitle:</code></td>
-<td align="left">网页 <code>&lt;title&gt;</code> 标题中</td>
-<td align="left"><code>intitle:搜索引擎</code>、<code>allintitle:SEO 搜索引擎优化</code></td>
-</tr>
-<tr>
-<td align="left"><code>intext:</code></td>
-<td align="left"><code>allintext:</code></td>
-<td align="left">网页正文文本中</td>
-<td align="left"><code>SEO intext:搜索引擎</code>、<code>allintext:SEO 搜索引擎优化</code></td>
-</tr>
-<tr>
-<td align="left"><code>inanchor:</code></td>
-<td align="left"><code>allinanchor:</code></td>
-<td align="left">指向该网页的外部链接锚文本中</td>
-<td align="left"><code>inanchor:前端</code>、<code>allinanchor:SEO 搜索引擎优化</code></td>
-</tr>
-</tbody></table>
-<p>注：<code>inurl:</code> 看网页自身的 URL，<code>inanchor:</code> 看其他页面链接到它时显示的文字（<code>&lt;a&gt;...&lt;/a&gt;</code> 内部文本）。</p>
-<h3 id="3-其他站点与实用指令"><a href="#3-其他站点与实用指令" class="headerlink" title="3. 其他站点与实用指令"></a>3. 其他站点与实用指令</h3><table>
-<thead>
-<tr>
-<th align="left">指令</th>
-<th align="left">作用</th>
-<th align="left">示例</th>
-<th align="left">备注</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>cache:</code></td>
-<td align="left">查看 Google 缓存快照</td>
-<td align="left"><code>cache:weibo.com</code></td>
-<td align="left">近年该命令支持已逐步弱化或下线</td>
-</tr>
-<tr>
-<td align="left"><code>info:</code></td>
-<td align="left">查看网址基本信息</td>
-<td align="left"><code>info:github.com</code></td>
-<td align="left">仅展示基础收录条目</td>
-</tr>
-<tr>
-<td align="left"><code>related:</code></td>
-<td align="left">查找结构&#x2F;内容相似站点</td>
-<td align="left"><code>related:baidu.com</code></td>
-<td align="left">部分地区&#x2F;版本中功能已缩减</td>
-</tr>
-<tr>
-<td align="left"><code>link:</code></td>
-<td align="left">查找链向目标 URL 的页面</td>
-<td align="left"><code>link:www.csdn.net</code></td>
-<td align="left">Google 官方已弃用该指令，结果仅供参考；指令与 URL 间不能有空格</td>
-</tr>
-<tr>
-<td align="left"><code>weather:</code></td>
-<td align="left">查询城市天气</td>
-<td align="left"><code>weather:beijing</code></td>
-<td align="left">同类还有 <code>time:</code>、<code>sunrise:</code>、<code>sundown:</code></td>
-</tr>
-<tr>
-<td align="left"><code>music</code> &#x2F; <code>songs</code></td>
-<td align="left">搜索歌手歌曲</td>
-<td align="left"><code>周杰伦 music</code></td>
-<td align="left">关键词后附加 <code>music</code> 或 <code>songs</code></td>
-</tr>
-</tbody></table>
-<h2 id="逻辑组合提示"><a href="#逻辑组合提示" class="headerlink" title="逻辑组合提示"></a>逻辑组合提示</h2><ul>
-<li><code>OR</code> 优先级高于隐式 <code>AND</code>：例如 <code>Inverted OR Signature files OR file OR index</code> 等同于 <code>(Inverted OR Signature) AND (files OR file OR index)</code>。</li>
-<li>语法冒号与关键词之间不要留空格（如 <code>site:github.com</code>、<code>filetype:pdf</code>）。</li>
-</ul>
-]]></content>
-      <categories>
-        <category>基础与工具</category>
-      </categories>
-      <tags>
-        <tag>Study</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Hexo 服务器部署</title>
     <url>/posts/281342c4/</url>
     <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><h2 id="服务器-Git-部署"><a href="#服务器-Git-部署" class="headerlink" title="服务器 Git 部署"></a>服务器 Git 部署</h2><p>前提：本地已有 SSH 公钥（如 <code>~/.ssh/id_rsa.pub</code>）。</p>
@@ -1399,8 +1221,8 @@
     <title>Vue</title>
     <url>/posts/f8e09374/</url>
     <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><h1 id="思维导图"><a href="#思维导图" class="headerlink" title="思维导图"></a>思维导图</h1>
-    <div id="xmind-hrqvin1" style="height: 600px; width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; position: relative;">
-      <div id="xmind-hrqvin1-msg" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666;">
+    <div id="xmind-yncq0nq" style="height: 600px; width: 100%; background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; position: relative;">
+      <div id="xmind-yncq0nq-msg" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666;">
         正在加载思维导图...
       </div>
     </div>
@@ -1408,8 +1230,8 @@
     <script>
     (function() {
       const init = () => {
-        const container = document.getElementById('xmind-hrqvin1');
-        const msgBox = document.getElementById('xmind-hrqvin1-msg');
+        const container = document.getElementById('xmind-yncq0nq');
+        const msgBox = document.getElementById('xmind-yncq0nq-msg');
         
         // 检查库是否加载
         if (typeof XMindEmbedViewer === 'undefined') {
@@ -1426,7 +1248,7 @@
         function runViewer() {
           // 2. 初始化 Viewer
           const viewer = new XMindEmbedViewer({
-            el: '#xmind-hrqvin1',
+            el: '#xmind-yncq0nq',
             region: 'cn', // <--- 关键！国内必须加这个！
             styles: { height: '100%', width: '100%' } // 确保撑满容器
           });
@@ -3679,5 +3501,183 @@ style="border: none;">
       <categories>
         <category>随笔</category>
       </categories>
+  </entry>
+  <entry>
+    <title>Google搜索</title>
+    <url>/posts/48777106/</url>
+    <content><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="/assets/css/APlayer.min.css"><script src="/assets/js/APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>整理常用 Google 高级搜索语法与组合规则。</p>
+<h2 id="常用逻辑与匹配符"><a href="#常用逻辑与匹配符" class="headerlink" title="常用逻辑与匹配符"></a>常用逻辑与匹配符</h2><table>
+<thead>
+<tr>
+<th align="left">语法</th>
+<th align="left">作用</th>
+<th align="left">示例</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">空格 &#x2F; <code>+</code></td>
+<td align="left">逻辑与（AND）</td>
+<td align="left"><code>搜索 + 引擎</code></td>
+<td align="left">同时包含多个关键词（默认空格即代表 AND）</td>
+</tr>
+<tr>
+<td align="left"><code>OR</code> &#x2F; <code>|</code></td>
+<td align="left">逻辑或（OR）</td>
+<td align="left"><code>搜索 OR 引擎</code></td>
+<td align="left">包含任意一个关键词，<code>OR</code> 必须大写，优先级高于 AND</td>
+</tr>
+<tr>
+<td align="left"><code>-</code></td>
+<td align="left">逻辑非（排除）</td>
+<td align="left"><code>搜索引擎 -百度</code></td>
+<td align="left">结果中排除指定关键词，减号前有空格、后无空格</td>
+</tr>
+<tr>
+<td align="left"><code>&quot;&quot;</code></td>
+<td align="left">精确匹配</td>
+<td align="left"><code>&quot;world war I&quot;</code></td>
+<td align="left">按完整词组顺序精确匹配</td>
+</tr>
+<tr>
+<td align="left"><code>*</code></td>
+<td align="left">词级通配符</td>
+<td align="left"><code>搜 * 引擎</code></td>
+<td align="left">匹配一串词或占位词</td>
+</tr>
+<tr>
+<td align="left"><code>?</code></td>
+<td align="left">单字符占位（有限生效）</td>
+<td align="left"><code>progr?m</code></td>
+<td align="left">视分词而定，可能拆成独立词匹配而非单字通配</td>
+</tr>
+<tr>
+<td align="left"><code>..</code></td>
+<td align="left">数值范围</td>
+<td align="left"><code>camera 500..1000</code></td>
+<td align="left">检索指定数值区间（数字与后方单位之间需空格）</td>
+</tr>
+<tr>
+<td align="left"><code>$</code></td>
+<td align="left">货币&#x2F;价格</td>
+<td align="left"><code>camera $400</code></td>
+<td align="left">在数字前加 <code>$</code> 搜索标价</td>
+</tr>
+<tr>
+<td align="left"><code>#</code></td>
+<td align="left">话题标签</td>
+<td align="left"><code>#throwbackthursday</code></td>
+<td align="left">搜索社交媒体标签</td>
+</tr>
+<tr>
+<td align="left"><code>@</code></td>
+<td align="left">社交账号</td>
+<td align="left"><code>trump @twitter</code></td>
+<td align="left">检索特定社交平台或账号提及</td>
+</tr>
+</tbody></table>
+<h2 id="常用限定指令"><a href="#常用限定指令" class="headerlink" title="常用限定指令"></a>常用限定指令</h2><h3 id="1-站点与文件类型"><a href="#1-站点与文件类型" class="headerlink" title="1. 站点与文件类型"></a>1. 站点与文件类型</h3><ul>
+<li>**<code>site:</code>**：限定在指定域名或站点内检索。<ul>
+<li>示例：<code>搜索引擎 技巧 site:edu.cn</code>、<code>C++ site:zhihu.com</code></li>
+</ul>
+</li>
+<li>**<code>filetype:</code>**：限定搜索指定格式的文件（如 PDF、DOC、PPT 等）。<ul>
+<li>示例：<code>C++ filetype:pdf</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="2-位置限定指令（URL-标题-正文-锚文本）"><a href="#2-位置限定指令（URL-标题-正文-锚文本）" class="headerlink" title="2. 位置限定指令（URL &#x2F; 标题 &#x2F; 正文 &#x2F; 锚文本）"></a>2. 位置限定指令（URL &#x2F; 标题 &#x2F; 正文 &#x2F; 锚文本）</h3><p>以下单关键词指令可与普通搜索条件混用；而对应的 <code>allin*</code> 前缀为排他指令，同一条搜索中通常不能与其他限定指令混用（例如 <code>allintitle:&quot;GeForce 7800&quot; 测试</code> 有效，但不能再叠加 <code>site:</code> 等其他域外条件，混合检索需写 <code>intitle:&quot;GeForce 7800&quot; intitle:测试</code>）。</p>
+<table>
+<thead>
+<tr>
+<th align="left">单关键词指令</th>
+<th align="left">排他多词指令</th>
+<th align="left">检索位置</th>
+<th align="left">示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>inurl:</code></td>
+<td align="left"><code>allinurl:</code></td>
+<td align="left">网页 URL 地址中</td>
+<td align="left"><code>inurl:download</code>、<code>allinurl:SEO 搜索引擎优化</code></td>
+</tr>
+<tr>
+<td align="left"><code>intitle:</code></td>
+<td align="left"><code>allintitle:</code></td>
+<td align="left">网页 <code>&lt;title&gt;</code> 标题中</td>
+<td align="left"><code>intitle:搜索引擎</code>、<code>allintitle:SEO 搜索引擎优化</code></td>
+</tr>
+<tr>
+<td align="left"><code>intext:</code></td>
+<td align="left"><code>allintext:</code></td>
+<td align="left">网页正文文本中</td>
+<td align="left"><code>SEO intext:搜索引擎</code>、<code>allintext:SEO 搜索引擎优化</code></td>
+</tr>
+<tr>
+<td align="left"><code>inanchor:</code></td>
+<td align="left"><code>allinanchor:</code></td>
+<td align="left">指向该网页的外部链接锚文本中</td>
+<td align="left"><code>inanchor:前端</code>、<code>allinanchor:SEO 搜索引擎优化</code></td>
+</tr>
+</tbody></table>
+<p>注：<code>inurl:</code> 看网页自身的 URL，<code>inanchor:</code> 看其他页面链接到它时显示的文字（<code>&lt;a&gt;...&lt;/a&gt;</code> 内部文本）。</p>
+<h3 id="3-其他站点与实用指令"><a href="#3-其他站点与实用指令" class="headerlink" title="3. 其他站点与实用指令"></a>3. 其他站点与实用指令</h3><table>
+<thead>
+<tr>
+<th align="left">指令</th>
+<th align="left">作用</th>
+<th align="left">示例</th>
+<th align="left">备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>cache:</code></td>
+<td align="left">查看 Google 缓存快照</td>
+<td align="left"><code>cache:weibo.com</code></td>
+<td align="left">近年该命令支持已逐步弱化或下线</td>
+</tr>
+<tr>
+<td align="left"><code>info:</code></td>
+<td align="left">查看网址基本信息</td>
+<td align="left"><code>info:github.com</code></td>
+<td align="left">仅展示基础收录条目</td>
+</tr>
+<tr>
+<td align="left"><code>related:</code></td>
+<td align="left">查找结构&#x2F;内容相似站点</td>
+<td align="left"><code>related:baidu.com</code></td>
+<td align="left">部分地区&#x2F;版本中功能已缩减</td>
+</tr>
+<tr>
+<td align="left"><code>link:</code></td>
+<td align="left">查找链向目标 URL 的页面</td>
+<td align="left"><code>link:www.csdn.net</code></td>
+<td align="left">Google 官方已弃用该指令，结果仅供参考；指令与 URL 间不能有空格</td>
+</tr>
+<tr>
+<td align="left"><code>weather:</code></td>
+<td align="left">查询城市天气</td>
+<td align="left"><code>weather:beijing</code></td>
+<td align="left">同类还有 <code>time:</code>、<code>sunrise:</code>、<code>sundown:</code></td>
+</tr>
+<tr>
+<td align="left"><code>music</code> &#x2F; <code>songs</code></td>
+<td align="left">搜索歌手歌曲</td>
+<td align="left"><code>周杰伦 music</code></td>
+<td align="left">关键词后附加 <code>music</code> 或 <code>songs</code></td>
+</tr>
+</tbody></table>
+<h2 id="逻辑组合提示"><a href="#逻辑组合提示" class="headerlink" title="逻辑组合提示"></a>逻辑组合提示</h2><ul>
+<li><code>OR</code> 优先级高于隐式 <code>AND</code>：例如 <code>Inverted OR Signature files OR file OR index</code> 等同于 <code>(Inverted OR Signature) AND (files OR file OR index)</code>。</li>
+<li>语法冒号与关键词之间不要留空格（如 <code>site:github.com</code>、<code>filetype:pdf</code>）。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>基础与工具</category>
+      </categories>
+      <tags>
+        <tag>Study</tag>
+      </tags>
   </entry>
 </search>
