@@ -43,7 +43,7 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
 #loading-bar .loading-bar-progress{position:absolute;top:0;left:0;width:100%;height:100%;transform:translateX(-100%);background:linear-gradient(90deg,transparent 0%,rgba(var(--rt-loader-primary-rgb,31, 31, 31),.35) 28%,var(--rt-loader-primary,#1f1f1f) 62%,var(--rt-loader-accent,#595959) 88%,#fff 100%);box-shadow:0 0 14px rgba(var(--rt-loader-primary-rgb,31, 31, 31),.5);will-change:transform}
 #loading-bar .loading-bar-progress:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.5) 72%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;animation:rt-bar-shine 1.05s linear infinite;pointer-events:none}
 @keyframes rt-bar-shine{0%{background-position:-40% 0}100%{background-position:140% 0}}</style><script id="rt-loader-bootstrap">;(function(){
-  var cfg={"theme":{"paletteMode":"style","primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","syncButtons":true,"syncScrollbar":true,"syncSelection":true,"syncLinks":true,"cardPalette":false,"headerOverlay":0.34,"cachePalette":true,"stylePalette":{"primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","mood":"ink-scroll"}},"loading":{"enable":true,"firstVisit":true,"reload":false,"navigation":false,"showPercent":true,"minDuration":120,"maxDuration":8000,"barDelay":0,"colorMode":"theme","primary":"#222222","accent":"#737373","brand":"Reiki","messages":["正在连接云端…","整理文章记忆…","唤醒页面精灵…","即将就绪…","欢迎回来 ✨"]}};
+  var cfg={"theme":{"paletteMode":"style","primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","syncButtons":true,"syncScrollbar":true,"syncSelection":true,"syncLinks":true,"cardPalette":false,"headerOverlay":0.34,"cachePalette":true,"stylePalette":{"primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","mood":"ink-scroll"}},"loading":{"enable":true,"firstVisit":true,"reload":false,"navigation":false,"showPercent":true,"minDuration":120,"maxDuration":8000,"barDelay":0,"colorMode":"theme","primary":"#222222","accent":"#737373","brand":"Reiki","messages":["正在连接云端…","整理文章记忆…","唤醒页面精灵…","即将就绪…","欢迎回来 ✨"]},"displayMode":"light","autoDark":1,"darkStart":6,"darkEnd":18};
   var root=document.documentElement;
   window.__RT_CONFIG__=cfg;
   function hexRgb(value,fallback){
@@ -54,10 +54,50 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
   var palette=cfg.theme||{};
   var stylePal=palette.stylePalette||{};
   var loading=cfg.loading||{};
+  // 首屏优先同步计算深浅色，避免写入浅色 --rt-primary 后再闪烁变亮
+  var bootPref;
+  try{
+    var savedRaw=localStorage.getItem('theme');
+    if(savedRaw){
+      var savedObj=JSON.parse(savedRaw);
+      if(savedObj&&typeof savedObj==='object'&&Date.now()<=savedObj.expiry&&(savedObj.value==='dark'||savedObj.value==='light')){
+        bootPref=savedObj.value;
+      }
+    }
+  }catch(e){}
+  var bootDark=false;
+  if(bootPref==='dark'){
+    bootDark=true;
+  }else if(bootPref==='light'){
+    bootDark=false;
+  }else if(cfg.autoDark===1){
+    if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches) bootDark=true;
+    else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches) bootDark=false;
+    else{var bh=new Date().getHours();bootDark=bh<=cfg.darkStart||bh>=cfg.darkEnd;}
+  }else if(cfg.autoDark===2){
+    var bh2=new Date().getHours();
+    bootDark=bh2<=cfg.darkStart||bh2>=cfg.darkEnd;
+  }else{
+    bootDark=cfg.displayMode==='dark';
+  }
+  root.setAttribute('data-theme',bootDark?'dark':'light');
+  root.setAttribute('data-theme-pref',bootPref||'auto');
+  root.style.colorScheme=bootDark?'dark':'light';
+  function bootHexDarkSafe(val,fb,darkFb){
+    var item=hexRgb(val,fb);
+    if(!bootDark) return item;
+    var m=/^#([0-9a-f]{6})$/i.exec(item.hex);
+    var n=parseInt(m[1],16);
+    var r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+    var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+    var s=d?(l>0.5?d/(2-max-min):d/(max+min)):0;
+    if(s<0.14&&l<0.5) return hexRgb(darkFb,darkFb);
+    return item;
+  }
   // 主题色同步写入：仅读构建期 JSON，无图片采样，不拖慢首屏
-  var primary=hexRgb(palette.primary||stylePal.primary,'#1f1f1f');
-  var accent=hexRgb(palette.accent||stylePal.accent,'#595959');
-  var inverse=hexRgb(palette.inverse||stylePal.inverse,'#2c2c2c');
+  var primary=bootHexDarkSafe(palette.primary||stylePal.primary,'#1f1f1f','#D4D4D4');
+  var accent=bootHexDarkSafe(palette.accent||stylePal.accent,'#595959','#A8A8A8');
+  var inverse=bootHexDarkSafe(palette.inverse||stylePal.inverse,'#2c2c2c','#E6E6E6');
   // 加载器配色：theme=跟随主题；custom=固定浅蓝+浅紫（或后台自定义），同样零采样开销
   var colorMode=loading.colorMode==='custom'?'custom':'theme';
   var loaderPrimary=colorMode==='custom'?hexRgb(loading.primary,'#5CBCFF'):primary;
@@ -234,14 +274,14 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
     rightside: true,
   },
   scrollbar: 'always_hide',
-  autoDarkmode: false
+  autoDarkmode: true
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
   title: '页面没有找到',
   isPost: false,
   isHome: false,
   isHighlightShrink: undefined,
   isToc: false,
-  postUpdate: '2026-12-07 08:53:57'
+  postUpdate: '2026-12-07 11:24:12'
 }</script><script>(win=>{
       win.saveToLocal = {
         set: (key, value, ttl) => {
@@ -257,18 +297,27 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
       
         get: key => {
           const itemStr = localStorage.getItem(key)
-      
+
           if (!itemStr) {
             return undefined
           }
-          const item = JSON.parse(itemStr)
-          const now = Date.now()
-      
-          if (now > item.expiry) {
+          try {
+            const item = JSON.parse(itemStr)
+            const now = Date.now()
+
+            if (!item || typeof item !== 'object' || now > item.expiry) {
+              localStorage.removeItem(key)
+              return undefined
+            }
+            return item.value
+          } catch (e) {
             localStorage.removeItem(key)
             return undefined
           }
-          return item.value
+        },
+
+        remove: key => {
+          localStorage.removeItem(key)
         }
       }
     
@@ -308,21 +357,50 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
     
       win.activateDarkMode = () => {
         document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111')
+        document.documentElement.style.colorScheme = 'dark'
+        const meta = document.querySelector('meta[name="theme-color"]')
+        if (meta !== null) {
+          meta.setAttribute('content', '#111111')
         }
       }
       win.activateLightMode = () => {
         document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa')
+        document.documentElement.style.colorScheme = 'light'
+        const meta = document.querySelector('meta[name="theme-color"]')
+        if (meta !== null) {
+          meta.setAttribute('content', '#fafafa')
         }
       }
-      const t = saveToLocal.get('theme')
+      win.getSystemTheme = () => {
+        if (window.matchMedia) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
+          if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
+        }
+        const hour = new Date().getHours()
+        return (hour <= 6 || hour >= 18) ? 'dark' : 'light'
+      }
+      win.applyThemePref = pref => {
+        const normalized = (pref === 'dark' || pref === 'light') ? pref : undefined
+        document.documentElement.setAttribute('data-theme-pref', normalized || 'auto')
+        const target = normalized || win.getSystemTheme()
+        target === 'dark' ? win.activateDarkMode() : win.activateLightMode()
+        return target
+      }
+      const rawT = saveToLocal.get('theme')
+      const t = (rawT === 'dark' || rawT === 'light') ? rawT : undefined
     
-        if (t === 'dark') activateDarkMode()
-        else if (t === 'light') activateLightMode()
-      
+          win.applyThemePref(t)
+          if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-color-scheme: dark)')
+            const onSysChange = () => {
+              if (saveToLocal.get('theme') === undefined) {
+                win.applyThemePref(undefined)
+              }
+            }
+            if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSysChange)
+            else if (typeof mq.addListener === 'function') mq.addListener(onSysChange)
+          }
+        
       const asideStatus = saveToLocal.get('aside-status')
       if (asideStatus !== undefined) {
         if (asideStatus === 'hide') {
@@ -360,7 +438,7 @@ html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}
     if (msgs[idx]) text.textContent = msgs[idx]
   }
 })()
-</script><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.jpg" onerror="onerror=null;src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">46</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="error404" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Reiki"><span class="site-name">Reiki</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><div id="error-wrap"><div class="error-content"><div class="error-img"><img src="/img/styles/ink-scroll/error404.webp" alt="Page not found" loading="lazy" decoding="async"></div><div class="error-info"><h1 class="error_title">404</h1><div class="error_subtitle">页面似乎丢失了，可以联系Reiki呦!</div></div></div></div></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-water" aria-hidden="true"></span><span class="scroll-percent">0</span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.33/fancybox/fancybox.umd.min.js" defer></script><div class="js-pjax"></div><script src="/js/time.js" defer></script><script src="/js/theme-palette.js"></script><script src="/js/loading.js"></script><script src="/js/progress-bar.js" defer></script><script src="/js/darkmode-transition.js" defer></script><script src="/js/motion-runtime.js" defer></script><script src="https://cdn.bootcdn.net/ajax/libs/pjax/0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["link[rel=\"canonical\"]","meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+</script><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.jpg" onerror="onerror=null;src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">46</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-user-friends"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="error404" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="Reiki"><span class="site-name">Reiki</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-user-friends"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav></header><div id="error-wrap"><div class="error-content"><div class="error-img"><img src="/img/styles/ink-scroll/error404.webp" alt="Page not found" loading="lazy" decoding="async"></div><div class="error-info"><h1 class="error_title">404</h1><div class="error_subtitle">页面似乎丢失了，可以联系Reiki呦!</div></div></div></div></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-water" aria-hidden="true"></span><span class="scroll-percent">0</span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.bootcdn.net/ajax/libs/fancyapps-ui/5.0.33/fancybox/fancybox.umd.min.js" defer></script><div class="js-pjax"></div><script src="/js/time.js" defer></script><script src="/js/theme-palette.js"></script><script src="/js/loading.js"></script><script src="/js/progress-bar.js" defer></script><script src="/js/darkmode-transition.js" defer></script><script src="/js/motion-runtime.js" defer></script><script src="https://cdn.bootcdn.net/ajax/libs/pjax/0.2.8/pjax.min.js"></script><script>let pjaxSelectors = ["link[rel=\"canonical\"]","meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
 
 var pjax = typeof Pjax === 'function' ? new Pjax({
   elements: 'a:not([target="_blank"]):not([download]):not([href*="/tools/"]):not([href$=".pdf"]):not([href$=".zip"]):not([href$=".xmind"]):not([href$=".xml"]):not([href*=".xml?"]):not([href$=".rss"]):not([href$=".atom"]):not([href$=".json"]):not([href$=".txt"]):not([href*="mailto:"]):not([href*="javascript:"])',

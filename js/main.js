@@ -567,6 +567,58 @@ document.addEventListener('DOMContentLoaded', function () {
     btf.addEventListenerPjax(window, 'scroll', tocScrollFn, { passive: true })
   }
 
+  const getStoredThemePref = () => {
+    if (typeof saveToLocal === 'undefined') return undefined
+    const val = saveToLocal.get('theme')
+    return (val === 'light' || val === 'dark') ? val : undefined
+  }
+
+  const getEffectiveSystemDark = () => {
+    if (typeof window.getSystemTheme === 'function') {
+      return window.getSystemTheme() === 'dark'
+    }
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  }
+
+  const syncDarkmodeButton = pref => {
+    const normalized = (pref === 'light' || pref === 'dark') ? pref : undefined
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    document.documentElement.setAttribute('data-theme-pref', normalized || 'auto')
+    const btn = document.getElementById('darkmode')
+    if (!btn) return
+    const icon = btn.querySelector('i')
+    if (normalized === 'light') {
+      if (icon) icon.className = 'fas fa-sun'
+      btn.title = '外观：浅色模式（点击切换）'
+    } else if (normalized === 'dark') {
+      if (icon) icon.className = 'fas fa-moon'
+      btn.title = '外观：深色模式（点击切换）'
+    } else {
+      if (icon) icon.className = 'fas fa-circle-half-stroke'
+      btn.title = '外观：跟随系统（当前' + (isDark ? '深色' : '浅色') + '，点击切换）'
+    }
+    btn.setAttribute('aria-label', btn.title)
+  }
+
+  let themeToastTimer = null
+  const showThemeToast = text => {
+    if (!text) return
+    let toast = document.getElementById('rt-theme-toast')
+    if (!toast) {
+      toast = document.createElement('div')
+      toast.id = 'rt-theme-toast'
+      toast.setAttribute('role', 'status')
+      toast.setAttribute('aria-live', 'polite')
+      document.body.appendChild(toast)
+    }
+    toast.textContent = text
+    toast.classList.add('is-visible')
+    clearTimeout(themeToastTimer)
+    themeToastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible')
+    }, 1600)
+  }
+
   const handleThemeChange = mode => {
     const globalFn = window.globalFn || {}
     const themeChange = globalFn.themeChange || {}
@@ -604,17 +656,53 @@ document.addEventListener('DOMContentLoaded', function () {
 
       newEle.addEventListener('click', clickFn)
     },
-    darkmode: () => { // switch between light and dark mode
-      const willChangeMode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-      if (willChangeMode === 'dark') {
-        activateDarkMode()
-        GLOBAL_CONFIG.Snackbar !== undefined && btf.snackbarShow(GLOBAL_CONFIG.Snackbar.day_to_night)
+    darkmode: () => { // 三态循环：跟随系统 <-> 反色 <-> 同色 -> 跟随系统
+      const sysDark = getEffectiveSystemDark()
+      const curPref = getStoredThemePref()
+      let nextPref
+      if (curPref === undefined) {
+        nextPref = sysDark ? 'light' : 'dark'
+      } else if ((sysDark && curPref === 'light') || (!sysDark && curPref === 'dark')) {
+        nextPref = sysDark ? 'dark' : 'light'
       } else {
-        activateLightMode()
-        GLOBAL_CONFIG.Snackbar !== undefined && btf.snackbarShow(GLOBAL_CONFIG.Snackbar.night_to_day)
+        nextPref = undefined
       }
-      saveToLocal.set('theme', willChangeMode, 2)
-      handleThemeChange(willChangeMode)
+
+      if (nextPref) {
+        saveToLocal.set('theme', nextPref, 30)
+      } else if (typeof saveToLocal.remove === 'function') {
+        saveToLocal.remove('theme')
+      } else {
+        localStorage.removeItem('theme')
+      }
+
+      const targetMode = nextPref || (sysDark ? 'dark' : 'light')
+      const applyTheme = () => {
+        if (targetMode === 'dark') {
+          activateDarkMode()
+        } else {
+          activateLightMode()
+        }
+        handleThemeChange(targetMode)
+        syncDarkmodeButton(nextPref)
+      }
+
+      if (typeof window.__rtThemeTransition === 'function') {
+        window.__rtThemeTransition(applyTheme)
+      } else {
+        applyTheme()
+      }
+
+      const toastText = nextPref === 'dark'
+        ? '已切换：深色模式'
+        : (nextPref === 'light'
+          ? '已切换：浅色模式'
+          : ('已恢复：跟随系统（当前' + (targetMode === 'dark' ? '深色' : '浅色') + '）'))
+      showThemeToast(toastText)
+
+      if (GLOBAL_CONFIG.Snackbar !== undefined) {
+        btf.snackbarShow(targetMode === 'dark' ? GLOBAL_CONFIG.Snackbar.day_to_night : GLOBAL_CONFIG.Snackbar.night_to_day)
+      }
     },
     'rightside-config': item => { // Show or hide rightside-hide-btn
       const hideLayout = item.firstElementChild
@@ -880,11 +968,24 @@ document.addEventListener('DOMContentLoaded', function () {
     GLOBAL_CONFIG.islazyload && lazyloadImg()
     GLOBAL_CONFIG.copyright !== undefined && addCopyright()
 
-    if (GLOBAL_CONFIG.autoDarkmode) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (saveToLocal.get('theme') !== undefined) return
-        e.matches ? handleThemeChange('dark') : handleThemeChange('light')
-      })
+    if (GLOBAL_CONFIG.autoDarkmode && window.matchMedia) {
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)')
+      const onSystemThemeChange = e => {
+        if (getStoredThemePref() !== undefined) return
+        const targetMode = e.matches ? 'dark' : 'light'
+        const applySystemTheme = () => {
+          e.matches ? activateDarkMode() : activateLightMode()
+          handleThemeChange(targetMode)
+          syncDarkmodeButton(undefined)
+        }
+        if (typeof window.__rtThemeTransition === 'function') {
+          window.__rtThemeTransition(applySystemTheme)
+        } else {
+          applySystemTheme()
+        }
+      }
+      if (typeof darkMedia.addEventListener === 'function') darkMedia.addEventListener('change', onSystemThemeChange)
+      else if (typeof darkMedia.addListener === 'function') darkMedia.addListener(onSystemThemeChange)
     }
 
     window.addEventListener('pageshow', e => {
@@ -910,6 +1011,7 @@ document.addEventListener('DOMContentLoaded', function () {
     tabsFn()
     switchComments()
     openMobileMenu()
+    syncDarkmodeButton(getStoredThemePref())
   }
 
   window.refreshFn = function () {
@@ -942,6 +1044,7 @@ document.addEventListener('DOMContentLoaded', function () {
     clickFnOfTagHide()
     tabsFn()
     switchComments()
+    syncDarkmodeButton(getStoredThemePref())
   }
 
   refreshFn()

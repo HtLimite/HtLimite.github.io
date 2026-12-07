@@ -155,9 +155,17 @@
     root.style.setProperty('--rt-header-overlay-opacity', String(clamp(Number(config.headerOverlay) || 0.34, 0, 0.8)))
 
     if (config.syncButtons !== false) {
-      root.style.setProperty('--btn-bg', toHex(primary))
-      root.style.setProperty('--btn-hover-color', toHex(accent))
-      root.style.setProperty('--btn-color', foregroundFor(primary))
+      if (dark) {
+        // 暗色下保持高对比炭黑按钮底色与浅色图标，避免浅灰底配深黑字反差刺眼
+        var isNeutral = rgbToHsl(primary).s < 0.14
+        root.style.setProperty('--btn-bg', isNeutral ? '#242629' : '#22252A')
+        root.style.setProperty('--btn-hover-color', isNeutral ? '#36393F' : toHex(shiftLightness(primary, -0.18)))
+        root.style.setProperty('--btn-color', '#EDEDED')
+      } else {
+        root.style.setProperty('--btn-bg', toHex(primary))
+        root.style.setProperty('--btn-hover-color', toHex(accent))
+        root.style.setProperty('--btn-color', foregroundFor(primary))
+      }
     }
     if (config.syncScrollbar !== false) root.style.setProperty('--scrollbar-color', toHex(primary))
     if (config.syncSelection !== false) root.style.setProperty('--rt-selection-bg', toHex(primary))
@@ -174,7 +182,7 @@
     root.dataset.rtPalette = source
 
     var themeMeta = document.querySelector('meta[name="theme-color"]')
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#111111' : toHex(primary))
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0F1012' : toHex(primary))
     try {
       window.dispatchEvent(new CustomEvent('rt:palette', { detail: currentPalette }))
     } catch (e) {}
