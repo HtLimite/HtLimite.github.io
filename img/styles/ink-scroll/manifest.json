@@ -13,9 +13,9 @@
   "slots": {
     "index": "/img/ui/ink-mountain-hero.webp",
     "top": "/img/ui/mist-paper-banner.webp",
-    "archive": "/img/ui/mist-paper-banner.webp",
-    "category": "/img/ui/mist-paper-banner.webp",
-    "tag": "/img/ui/mist-paper-banner.webp",
+    "archive": "archive.webp",
+    "category": "category.webp",
+    "tag": "tag.webp",
     "footer": "footer.webp",
     "bg": "bg.webp",
     "error404": "error404.webp",
@@ -31,16 +31,22 @@
       "covers/07.webp",
       "covers/08.webp",
       "covers/09.webp",
-      "covers/10.webp"
+      "covers/10.webp",
+      "covers/11.webp",
+      "covers/12.webp",
+      "covers/13.webp",
+      "covers/14.webp",
+      "covers/15.webp",
+      "covers/16.webp"
     ]
   },
   "source": {
     "from": "image_gen",
     "importedAt": "2026-07-13T15:36:28.622Z",
-    "fileCount": 29
+    "fileCount": 27
   },
   "optimized": {
-    "at": "2026-07-13T15:36:49.145Z",
+    "at": "2026-12-07T08:00:00.000Z",
     "format": "webp",
     "quality": 72,
     "maxWidth": 1920
