@@ -1408,8 +1408,8 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
     
     (function() {
       const init = () => {
-        const container = document.getElementById('xmind-f2rjmba');
-        const msgBox = document.getElementById('xmind-f2rjmba-msg');
+        const container = document.getElementById('xmind-a0hn0wn');
+        const msgBox = document.getElementById('xmind-a0hn0wn-msg');
         
         // 检查库是否加载
         if (typeof XMindEmbedViewer === 'undefined') {
@@ -1426,7 +1426,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
         function runViewer() {
           // 2. 初始化 Viewer
           const viewer = new XMindEmbedViewer({
-            el: '#xmind-f2rjmba',
+            el: '#xmind-a0hn0wn',
             region: 'cn', //  {
               if (!res.ok) {
                 throw new Error('HTTP ' + res.status + ' ' + res.statusText);
@@ -1445,7 +1445,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
       };
 
       const safeInit = () => {
-        const container = document.getElementById('xmind-f2rjmba');
+        const container = document.getElementById('xmind-a0hn0wn');
         if (!container || container.dataset.xmindLoaded === '1') return;
         container.dataset.xmindLoaded = '1';
         init();
