@@ -248,6 +248,67 @@ git remote add origin git@github.com:HtLimite/study.gitgit branch -M maingit pus
       </tags>
   </entry>
   <entry>
+    <title>Hexo 服务器部署</title>
+    <url>/posts/281342c4/</url>
+    <content><![CDATA[服务器 Git 部署前提：本地已有 SSH 公钥（如 ~/.ssh/id_rsa.pub）。
+1. 创建 git 用户并配置免密登录adduser gitchmod 740 /etc/sudoersvim /etc/sudoers
+
+在 root ALL=(ALL) ALL 下面添加（如无需 sudo 权限可跳过此步）：
+git    ALL=(ALL)   ALL
+
+改回权限并设置密码：
+chmod 400 /etc/sudoerspasswd git
+
+切换至 git 用户并写入本地公钥：
+su gitmkdir -p ~/.sshvim ~/.ssh/authorized_keys# 粘贴本地公钥内容
+
+本地测试连接（免密登录即成功）：
+ssh -v git@your-server-ip
+
+2. 准备站点目录与 bare 仓库创建网站静态目录：
+mkdir -p /www/wwwroot/hexochmod -R 755 /www/wwwroot/hexo
+
+创建 Git 裸仓库目录：
+mkdir -p /home/git/repochown -R git:git /home/git/repochmod -R 755 /home/git/repo
+
+3. 配置 Git post-receive 钩子初始化裸仓库：
+cd /home/git/repogit init --bare hexo.git
+
+新建钩子脚本：
+vim /home/git/repo/hexo.git/hooks/post-receive
+
+写入以下内容（将推送内容强制检出到站点目录）：
+#!/bin/bashgit --work-tree=/www/wwwroot/hexo --git-dir=/home/git/repo/hexo.git checkout -f
+
+设置目录与钩子权限：
+chown -R git:git /home/git/repo/hexo.git/hooks/post-receivechmod +x /home/git/repo/hexo.git/hooks/post-receivechown -R git:git /www/wwwroot/hexochown -R git:git /home/git/repo
+
+本地配置与推送部署配置在博客根目录 _config.yml 中配置（端口请按服务器实际 SSH 端口填写）：
+deploy:  type: git  repo: ssh://git@your-server-ip:22/home/git/repo/hexo.git  branch: master
+
+配置 RSS（可选）安装 hexo-generator-feed：
+npm install hexo-generator-feed --save
+
+在 _config.yml 中添加：
+# RSS 生成插件 hexo-generator-feedfeed:  enable: true  generator: true  type: atom  path: atom.xml  limit: false  hub:  content: true  order_by: -datesocial:  RSS: /atom.xml || fa fa-rss  fas fa-rss: https://your-domain/atom.xml
+
+构建并推送本地需先安装 Node.js（可用 NVM 管理）及 hexo-cli：
+npm install -g hexo-cli
+
+清理并生成部署：
+hexo cleanhexo g -d
+
+主题升级（Git 克隆方式）在主题目录下拉取更新：
+git stashgit pullgit stash pop
+
+若遇 Git 目录所有权报错，可将主题目录加入信任列表：
+git config --global --add safe.directory /path/to/Hexo/themes/butterfly
+]]></content>
+      <categories>
+        <category>工程实践</category>
+      </categories>
+  </entry>
+  <entry>
     <title>Google搜索</title>
     <url>/posts/48777106/</url>
     <content><![CDATA[整理常用 Google 高级搜索语法与组合规则。
@@ -424,67 +485,6 @@ OR 优先级高于隐式 AND：例如 Inverted OR Signature files OR file OR ind
       <tags>
         <tag>Study</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>Hexo 服务器部署</title>
-    <url>/posts/281342c4/</url>
-    <content><![CDATA[服务器 Git 部署前提：本地已有 SSH 公钥（如 ~/.ssh/id_rsa.pub）。
-1. 创建 git 用户并配置免密登录adduser gitchmod 740 /etc/sudoersvim /etc/sudoers
-
-在 root ALL=(ALL) ALL 下面添加（如无需 sudo 权限可跳过此步）：
-git    ALL=(ALL)   ALL
-
-改回权限并设置密码：
-chmod 400 /etc/sudoerspasswd git
-
-切换至 git 用户并写入本地公钥：
-su gitmkdir -p ~/.sshvim ~/.ssh/authorized_keys# 粘贴本地公钥内容
-
-本地测试连接（免密登录即成功）：
-ssh -v git@your-server-ip
-
-2. 准备站点目录与 bare 仓库创建网站静态目录：
-mkdir -p /www/wwwroot/hexochmod -R 755 /www/wwwroot/hexo
-
-创建 Git 裸仓库目录：
-mkdir -p /home/git/repochown -R git:git /home/git/repochmod -R 755 /home/git/repo
-
-3. 配置 Git post-receive 钩子初始化裸仓库：
-cd /home/git/repogit init --bare hexo.git
-
-新建钩子脚本：
-vim /home/git/repo/hexo.git/hooks/post-receive
-
-写入以下内容（将推送内容强制检出到站点目录）：
-#!/bin/bashgit --work-tree=/www/wwwroot/hexo --git-dir=/home/git/repo/hexo.git checkout -f
-
-设置目录与钩子权限：
-chown -R git:git /home/git/repo/hexo.git/hooks/post-receivechmod +x /home/git/repo/hexo.git/hooks/post-receivechown -R git:git /www/wwwroot/hexochown -R git:git /home/git/repo
-
-本地配置与推送部署配置在博客根目录 _config.yml 中配置（端口请按服务器实际 SSH 端口填写）：
-deploy:  type: git  repo: ssh://git@your-server-ip:22/home/git/repo/hexo.git  branch: master
-
-配置 RSS（可选）安装 hexo-generator-feed：
-npm install hexo-generator-feed --save
-
-在 _config.yml 中添加：
-# RSS 生成插件 hexo-generator-feedfeed:  enable: true  generator: true  type: atom  path: atom.xml  limit: false  hub:  content: true  order_by: -datesocial:  RSS: /atom.xml || fa fa-rss  fas fa-rss: https://your-domain/atom.xml
-
-构建并推送本地需先安装 Node.js（可用 NVM 管理）及 hexo-cli：
-npm install -g hexo-cli
-
-清理并生成部署：
-hexo cleanhexo g -d
-
-主题升级（Git 克隆方式）在主题目录下拉取更新：
-git stashgit pullgit stash pop
-
-若遇 Git 目录所有权报错，可将主题目录加入信任列表：
-git config --global --add safe.directory /path/to/Hexo/themes/butterfly
-]]></content>
-      <categories>
-        <category>工程实践</category>
-      </categories>
   </entry>
   <entry>
     <title>Hexo博客重构与优化</title>
@@ -1408,8 +1408,8 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
     
     (function() {
       const init = () => {
-        const container = document.getElementById('xmind-u6pia1j');
-        const msgBox = document.getElementById('xmind-u6pia1j-msg');
+        const container = document.getElementById('xmind-ukkent2');
+        const msgBox = document.getElementById('xmind-ukkent2-msg');
         
         // 检查库是否加载
         if (typeof XMindEmbedViewer === 'undefined') {
@@ -1426,7 +1426,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
         function runViewer() {
           // 2. 初始化 Viewer
           const viewer = new XMindEmbedViewer({
-            el: '#xmind-u6pia1j',
+            el: '#xmind-ukkent2',
             region: 'cn', //  {
               if (!res.ok) {
                 throw new Error('HTTP ' + res.status + ' ' + res.statusText);
@@ -1445,7 +1445,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
       };
 
       const safeInit = () => {
-        const container = document.getElementById('xmind-u6pia1j');
+        const container = document.getElementById('xmind-ukkent2');
         if (!container || container.dataset.xmindLoaded === '1') return;
         container.dataset.xmindLoaded = '1';
         init();
@@ -2682,63 +2682,6 @@ from pathlib import Pathdef check_document_reference(document, relative, package
       </tags>
   </entry>
   <entry>
-    <title>只读扫描 SQLite 时，为什么会少看到一笔已提交的记录</title>
-    <url>/posts/e472a6e8/</url>
-    <content><![CDATA[整理本地会话历史时，我需要从正在使用的 SQLite 数据库里读取目录。一次检查里，文件和表名都对，结果却少了最近的记录。后来用一个临时库复现，差异出在打开参数和 WAL 的读取方式。
-当时怎样缩小问题范围最早看到的是两份历史清单的 ID 集合对不上。正文目录、会话索引和状态表都有各自的记录，其中一部分刚发生过更新。我先用同一个已知 ID 查询两个来源，再检查数据库旁的 WAL。这样可以把「目录和数据库覆盖范围不同」与「复制得到的视图落后」作为两个假设分别验证。
-直接在应用正在写入的库上换一串参数，很难控制结果。应用刚好执行检查点，就可能让本次查询突然成功。于是我用临时库保持写入连接打开，明确关闭自动检查点，提交后暂停写入，持有一条已知记录。两个读法看到的差异只围绕这条记录验证，结果更容易复查。
-已提交的数据可以暂时停在 WAL 里SQLite 的 WAL 模式可以先把提交写到旁边的 -wal 文件，之后由检查点将变更写回主库。所以只复制 .sqlite 主文件，有可能拿到比应用当前看到的状态更旧的数据。只读连接使用 mode=ro 控制打开权限。启用 immutable=1 意味着整个文件在连接存续期间都不会变化，SQLite 会基于这个假设省略锁和变更检测。 SQLite WAL 文档 · SQLite URI 参数
-用临时库复现
-
-下面的例子创建一笔已经提交、尚未检查点合并的记录。两个读取步骤都在写入连接仍然打开时执行。实验里只有这个写入者，提交后也没有继续写入。
-from contextlib import closingfrom pathlib import Pathfrom shutil import copyfilefrom tempfile import TemporaryDirectoryimport sqlite3with TemporaryDirectory() as folder:    root = Path(folder)    source = root / &quot;live.db&quot;    snapshot = root / &quot;snapshot.db&quot;    with closing(sqlite3.connect(source)) as writer:        writer.execute(&quot;PRAGMA journal_mode=WAL&quot;)        writer.execute(&quot;PRAGMA wal_autocheckpoint=0&quot;)        writer.execute(&quot;CREATE TABLE entries (value INTEGER)&quot;)        writer.execute(&quot;INSERT INTO entries VALUES (42)&quot;)        writer.commit()        with closing(sqlite3.connect(            source.as_uri() + &quot;?mode=ro&amp;immutable=1&quot;, uri=True        )) as reader:            try:                print(&quot;immutable:&quot;, reader.execute(                    &quot;SELECT value FROM entries&quot;                ).fetchall())            except sqlite3.OperationalError as error:                print(&quot;immutable:&quot;, error)        copyfile(source, snapshot)        copyfile(root / &quot;live.db-wal&quot;, root / &quot;snapshot.db-wal&quot;)        with closing(sqlite3.connect(snapshot)) as reader:            reader.execute(&quot;PRAGMA query_only=ON&quot;)            print(&quot;snapshot:&quot;, reader.execute(                &quot;SELECT value FROM entries&quot;            ).fetchall())
-
-本机的 SQLite 3.50.4 在这个实验中给出 immutable: no such table: entries，副本返回 snapshot: [(42,)]。不同的 SQLite 版本、文件状态和只读条件可能产生不同结果。验证此类快照时，应检查预期的已提交记录是否能读到。
-这里创建表的操作也在 WAL 中，所以看到的现象是表不存在。换成一个已经检查点合并过的表，再提交一行新的数据，效果可能表现为「表能查到，最新记录缺失」。排查时我会给这两个结果分开命名，避免把所有过期视图都解释成表结构损坏。
-
-
-
-实验里的变量
-如何固定
-
-
-
-数据库内容
-只创建一张表并提交一条值为 42 的记录
-
-
-写入窗口
-提交后保持连接打开，暂停后续写入
-
-
-读法
-先核对原文件不可变只读视图，再读主库与 WAL 的临时副本
-
-
-验收口径
-查询明确的值，记录实际返回及 SQLite 版本
-
-
-把一致性写进扫描流程如果有应用提供的一致性导出，优先使用它。SQLite 的在线备份 API 也适合通过 SQLite 连接协调读取的场合。 SQLite 在线备份接口
-只允许读取原文件时，我把主库和 WAL 作为一组复制到临时目录，复制前后都检查两者是否变化，变化就重新取样。SQLite 在副本上打开和恢复，查询设置 query_only。这是一个保持原文件只读的取样办法。文件大小和修改时间的比对只能发现一部分并发写入，要求强一致时应使用应用导出或 SQLite 协调的备份。
-最后用已知会话 ID 和记录数交叉验证结果。恰好能打开数据库，和本次扫描读到了预期记录，是两项独立的检查。
-实际排查顺序
-先确认应用指向哪个数据库。桌面端可能同时保留当前库、索引库和旧版本副本，多个库里也可能存在同名表。
-从应用或已有目录拿一个近期的已知记录 ID。把这个 ID 当成检查点，在副本中查询它。单看总数容易掩盖遗漏，尤其在扫描期间还有新记录写入时。
-记录主库、WAL 的存在状态和检查时间。把复制时消失、重新出现或发生变化的侧文件视为本次取样不完整，重新取样。
-在副本中核对表结构、近期 ID 和结果数量。如果副本可以打开，但近期 ID 缺失，回到数据来源和取样时间继续核对。
-
-在本次扫描中，原始文件和临时副本位于不同目录。SQLite 打开副本时会自行处理所需的共享内存文件。这样原路径只被常规文件读取操作访问，SQLite 创建或调整的文件也留在临时目录中。副本用完即可清理。
-发现不一致时怎样重取取样前后我都会同时查看主库和 WAL。如果一个文件在复制过程中消失，另一个文件恰好还能打开，仍要把这次尝试记为重取候选。下一次重取之前，先确认原路径和当前文件状态，避免反复复制同一个失效路径。连续无法取得可用数据时，在覆盖报告里留下错误和缺失范围。
-这个任务是读目录，验收时除了看 SQLite 能打开，我还把近期 ID、数量及归档状态与其他来源分别对过。SQLite 的完整性检查可以给出库内部一致性的信号，业务上预期的最新记录还得单独验证。比如副本本身无损，仍可能只代表更早的时间点。将这两条证据分开保存，后续能解释为什么最终采用某批结果。
-若读者在另一个版本运行示例时已经读到 42，可以在本地测试里保留这一结果。这个分支同样有意义，因为 URI 行为、已有侧文件和连接状态会影响结果。把验收落在预期记录和应用查询口径上，记录每种环境的实际结果。
-]]></content>
-      <tags>
-        <tag>SQLite</tag>
-        <tag>故障排查</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>附件上传成功之后，确认弹窗应该等到哪一步</title>
     <url>/posts/9927cfd3/</url>
     <content><![CDATA[有一次整理附件功能，我看到对话框在文件上传结束后就关掉了。文件服务返回了成功，但下一步保存业务关系的调用仍可能失败。用户看到弹窗关闭，以为附件已挂到单据上，回来却找不到。排查时，真正要厘清的是哪一步能证明用户的操作完成。
@@ -2815,8 +2758,8 @@ function createConfirmation(&#123; upload, attach, refresh, close, notify &#125;
 ]]></content>
       <tags>
         <tag>前端</tag>
-        <tag>故障排查</tag>
         <tag>附件</tag>
+        <tag>故障排查</tag>
       </tags>
   </entry>
   <entry>
@@ -2906,6 +2849,63 @@ function createConfirmation(&#123; upload, attach, refresh, close, notify &#125;
         <tag>Vue</tag>
         <tag>前端</tag>
         <tag>组件迁移</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>只读扫描 SQLite 时，为什么会少看到一笔已提交的记录</title>
+    <url>/posts/e472a6e8/</url>
+    <content><![CDATA[整理本地会话历史时，我需要从正在使用的 SQLite 数据库里读取目录。一次检查里，文件和表名都对，结果却少了最近的记录。后来用一个临时库复现，差异出在打开参数和 WAL 的读取方式。
+当时怎样缩小问题范围最早看到的是两份历史清单的 ID 集合对不上。正文目录、会话索引和状态表都有各自的记录，其中一部分刚发生过更新。我先用同一个已知 ID 查询两个来源，再检查数据库旁的 WAL。这样可以把「目录和数据库覆盖范围不同」与「复制得到的视图落后」作为两个假设分别验证。
+直接在应用正在写入的库上换一串参数，很难控制结果。应用刚好执行检查点，就可能让本次查询突然成功。于是我用临时库保持写入连接打开，明确关闭自动检查点，提交后暂停写入，持有一条已知记录。两个读法看到的差异只围绕这条记录验证，结果更容易复查。
+已提交的数据可以暂时停在 WAL 里SQLite 的 WAL 模式可以先把提交写到旁边的 -wal 文件，之后由检查点将变更写回主库。所以只复制 .sqlite 主文件，有可能拿到比应用当前看到的状态更旧的数据。只读连接使用 mode=ro 控制打开权限。启用 immutable=1 意味着整个文件在连接存续期间都不会变化，SQLite 会基于这个假设省略锁和变更检测。 SQLite WAL 文档 · SQLite URI 参数
+用临时库复现
+
+下面的例子创建一笔已经提交、尚未检查点合并的记录。两个读取步骤都在写入连接仍然打开时执行。实验里只有这个写入者，提交后也没有继续写入。
+from contextlib import closingfrom pathlib import Pathfrom shutil import copyfilefrom tempfile import TemporaryDirectoryimport sqlite3with TemporaryDirectory() as folder:    root = Path(folder)    source = root / &quot;live.db&quot;    snapshot = root / &quot;snapshot.db&quot;    with closing(sqlite3.connect(source)) as writer:        writer.execute(&quot;PRAGMA journal_mode=WAL&quot;)        writer.execute(&quot;PRAGMA wal_autocheckpoint=0&quot;)        writer.execute(&quot;CREATE TABLE entries (value INTEGER)&quot;)        writer.execute(&quot;INSERT INTO entries VALUES (42)&quot;)        writer.commit()        with closing(sqlite3.connect(            source.as_uri() + &quot;?mode=ro&amp;immutable=1&quot;, uri=True        )) as reader:            try:                print(&quot;immutable:&quot;, reader.execute(                    &quot;SELECT value FROM entries&quot;                ).fetchall())            except sqlite3.OperationalError as error:                print(&quot;immutable:&quot;, error)        copyfile(source, snapshot)        copyfile(root / &quot;live.db-wal&quot;, root / &quot;snapshot.db-wal&quot;)        with closing(sqlite3.connect(snapshot)) as reader:            reader.execute(&quot;PRAGMA query_only=ON&quot;)            print(&quot;snapshot:&quot;, reader.execute(                &quot;SELECT value FROM entries&quot;            ).fetchall())
+
+本机的 SQLite 3.50.4 在这个实验中给出 immutable: no such table: entries，副本返回 snapshot: [(42,)]。不同的 SQLite 版本、文件状态和只读条件可能产生不同结果。验证此类快照时，应检查预期的已提交记录是否能读到。
+这里创建表的操作也在 WAL 中，所以看到的现象是表不存在。换成一个已经检查点合并过的表，再提交一行新的数据，效果可能表现为「表能查到，最新记录缺失」。排查时我会给这两个结果分开命名，避免把所有过期视图都解释成表结构损坏。
+
+
+
+实验里的变量
+如何固定
+
+
+
+数据库内容
+只创建一张表并提交一条值为 42 的记录
+
+
+写入窗口
+提交后保持连接打开，暂停后续写入
+
+
+读法
+先核对原文件不可变只读视图，再读主库与 WAL 的临时副本
+
+
+验收口径
+查询明确的值，记录实际返回及 SQLite 版本
+
+
+把一致性写进扫描流程如果有应用提供的一致性导出，优先使用它。SQLite 的在线备份 API 也适合通过 SQLite 连接协调读取的场合。 SQLite 在线备份接口
+只允许读取原文件时，我把主库和 WAL 作为一组复制到临时目录，复制前后都检查两者是否变化，变化就重新取样。SQLite 在副本上打开和恢复，查询设置 query_only。这是一个保持原文件只读的取样办法。文件大小和修改时间的比对只能发现一部分并发写入，要求强一致时应使用应用导出或 SQLite 协调的备份。
+最后用已知会话 ID 和记录数交叉验证结果。恰好能打开数据库，和本次扫描读到了预期记录，是两项独立的检查。
+实际排查顺序
+先确认应用指向哪个数据库。桌面端可能同时保留当前库、索引库和旧版本副本，多个库里也可能存在同名表。
+从应用或已有目录拿一个近期的已知记录 ID。把这个 ID 当成检查点，在副本中查询它。单看总数容易掩盖遗漏，尤其在扫描期间还有新记录写入时。
+记录主库、WAL 的存在状态和检查时间。把复制时消失、重新出现或发生变化的侧文件视为本次取样不完整，重新取样。
+在副本中核对表结构、近期 ID 和结果数量。如果副本可以打开，但近期 ID 缺失，回到数据来源和取样时间继续核对。
+
+在本次扫描中，原始文件和临时副本位于不同目录。SQLite 打开副本时会自行处理所需的共享内存文件。这样原路径只被常规文件读取操作访问，SQLite 创建或调整的文件也留在临时目录中。副本用完即可清理。
+发现不一致时怎样重取取样前后我都会同时查看主库和 WAL。如果一个文件在复制过程中消失，另一个文件恰好还能打开，仍要把这次尝试记为重取候选。下一次重取之前，先确认原路径和当前文件状态，避免反复复制同一个失效路径。连续无法取得可用数据时，在覆盖报告里留下错误和缺失范围。
+这个任务是读目录，验收时除了看 SQLite 能打开，我还把近期 ID、数量及归档状态与其他来源分别对过。SQLite 的完整性检查可以给出库内部一致性的信号，业务上预期的最新记录还得单独验证。比如副本本身无损，仍可能只代表更早的时间点。将这两条证据分开保存，后续能解释为什么最终采用某批结果。
+若读者在另一个版本运行示例时已经读到 42，可以在本地测试里保留这一结果。这个分支同样有意义，因为 URI 行为、已有侧文件和连接状态会影响结果。把验收落在预期记录和应用查询口径上，记录每种环境的实际结果。
+]]></content>
+      <tags>
+        <tag>故障排查</tag>
+        <tag>SQLite</tag>
       </tags>
   </entry>
   <entry>
@@ -3619,6 +3619,17 @@ GRUB 命令行手动引导（失败）：参考 GNU GRUB 命令行文档 尝试�
       </tags>
   </entry>
   <entry>
+    <title>迷雾</title>
+    <url>/posts/41b8f7df/</url>
+    <content><![CDATA[
+高尚是高尚者的墓志铭。卑鄙是卑鄙者的通行证。
+
+]]></content>
+      <categories>
+        <category>随笔</category>
+      </categories>
+  </entry>
+  <entry>
     <title>记忆之词-多端重构</title>
     <url>/posts/2910840a/</url>
     <content><![CDATA[「记忆之词」是大学时期就写下的背单词小程序。最初后端用的是 Laravel 8（wx-api），前端只跑在原生微信小程序里。后来陆陆续续往里加了 H5、App 端支持和实时单词对战，老项目在多端兼容、数据库查询和状态同步上越改越吃力，于是干脆拆成两套工程重写：前端升级为 wx-uniapp（Vue 3 + uni-app + Vite），后端迁到 wx-api-spring（Java 21 + Spring Boot 4）。
@@ -3665,16 +3676,5 @@ CREATE TABLE word_books (  id BIGINT PRIMARY KEY AUTO_INCREMENT,  book_code VARC
         <tag>uni-app</tag>
         <tag>Spring Boot</tag>
       </tags>
-  </entry>
-  <entry>
-    <title>迷雾</title>
-    <url>/posts/41b8f7df/</url>
-    <content><![CDATA[
-高尚是高尚者的墓志铭。卑鄙是卑鄙者的通行证。
-
-]]></content>
-      <categories>
-        <category>随笔</category>
-      </categories>
   </entry>
 </search>
