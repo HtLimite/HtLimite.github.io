@@ -1,0 +1,654 @@
+<!DOCTYPE html><html class="rt-hide-scrollbar" lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style id="rt-loader-critical">html.rt-show-loader,html.rt-show-loader body{overflow:hidden}#rt-loader{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;background:#111622;color:#f5f7fb}html.rt-show-loader #rt-loader{display:flex}html.rt-skip-loader #rt-loader{display:none!important}#rt-loader .rt-loader-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#111622 0,#1a2233 50%,#121826 100%)}#rt-loader .rt-loader-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}#rt-loader .rt-loader-stage{position:relative;width:160px;height:160px;flex-shrink:0}#rt-loader .rt-progress-ring{position:absolute;top:50%;left:50%;width:118px;height:118px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);animation:none}#rt-loader .rt-ring-bg,#rt-loader .rt-ring-fg{fill:none;stroke-width:3.5;cx:60;cy:60}#rt-loader .rt-ring-bg{stroke:rgba(255,255,255,.18)}#rt-loader .rt-ring-fg{stroke:url(#rt-grad);stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:325}#rt-loader .rt-grad-primary{stop-color:var(--rt-loader-primary,#1f1f1f)}#rt-loader .rt-grad-accent{stop-color:var(--rt-loader-accent,#595959)}#rt-loader .rt-loader-core{position:absolute;top:50%;left:50%;z-index:3;width:52px;height:52px;margin:0;padding:2px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--rt-loader-primary,#1f1f1f),var(--rt-loader-accent,#595959));border:1px solid rgba(255,255,255,.28);box-shadow:0 0 18px rgba(var(--rt-loader-primary-rgb,31,31,31),.35)}#rt-loader .rt-loader-core img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}#rt-loader .rt-orbit{position:absolute;top:50%;left:50%;box-sizing:border-box;border:2px solid transparent;border-radius:50%;transform:translate(-50%,-50%);animation:rt-critical-spin 2.4s linear infinite;box-shadow:none}#rt-loader .rt-orbit-a{width:160px;height:160px;margin:0;border-top-color:var(--rt-loader-primary,#1f1f1f);border-right-color:rgba(var(--rt-loader-primary-rgb,31,31,31),.35)}#rt-loader .rt-orbit-b{width:138px;height:138px;border-bottom-color:var(--rt-loader-accent,#595959);border-left-color:rgba(var(--rt-loader-accent-rgb,89,89,89),.3);animation-duration:3.1s;animation-name:rt-critical-spin-rev}#rt-loader .rt-orbit-c{width:118px;height:118px;border-top-color:rgba(255,255,255,.55);border-right-color:rgba(255,255,255,.16);animation-duration:4.2s}#rt-loader .rt-loader-percent-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;width:180px}#rt-loader .rt-loader-percent-wrap.is-hidden{display:none}#rt-loader .rt-loader-percent{margin:0;font-size:40px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-fill-color:#fff;background:0 0;filter:none;text-shadow:none;animation:none}#rt-loader .rt-loader-meter{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}#rt-loader .rt-loader-meter-fill{height:100%;width:0;border-radius:inherit;background:#fff;transition:width .12s linear}#rt-loader .rt-loader-brand{margin:4px 0 0;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:rgba(255,255,255,.72);text-shadow:none}#rt-loader .rt-loader-text{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.62);letter-spacing:.03em}html.rt-show-loader #body-wrap,html.rt-show-loader #sidebar,html.rt-show-loader #web_bg{opacity:0;transform:translateY(-36px);pointer-events:none}html.rt-page-enter #body-wrap,html.rt-page-enter #sidebar,html.rt-page-enter #web_bg{animation:rt-page-slide-in 1.25s cubic-bezier(.22,1,.36,1) forwards}html.rt-page-enter #page-header.full_page{background-attachment:scroll!important}html.rt-page-enter #content-inner,html.rt-page-enter #footer,html.rt-page-enter #site-subtitle,html.rt-page-enter #site-title{animation:none!important;opacity:1;transform:none}html.rt-page-settled #body-wrap,html.rt-page-settled #sidebar,html.rt-page-settled #web_bg{animation:none!important;opacity:1!important;transform:none!important}html.rt-page-settled #page-header.full_page{background-attachment:fixed}@keyframes rt-critical-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes rt-critical-spin-rev{to{transform:translate(-50%,-50%) rotate(-360deg)}}@keyframes rt-page-slide-in{0%{opacity:0;transform:translateY(-36px)}100%{opacity:1;transform:none}}#loading-bar{position:fixed;inset:0 0 auto;z-index:2147483000;width:100%;height:3px;pointer-events:none;opacity:0;overflow:hidden;background:rgba(var(--rt-loader-primary-rgb,31,31,31),.1);transition:opacity .12s ease}#loading-bar.is-active,html.rt-topbar-loading #loading-bar{opacity:1}html.rt-show-loader #loading-bar{opacity:0!important;visibility:hidden}#loading-bar .loading-bar-progress{position:absolute;top:0;left:0;width:100%;height:100%;transform:translateX(-100%);background:linear-gradient(90deg,transparent 0,rgba(var(--rt-loader-primary-rgb,31,31,31),.35) 28%,var(--rt-loader-primary,#1f1f1f) 62%,var(--rt-loader-accent,#595959) 88%,#fff 100%);box-shadow:0 0 14px rgba(var(--rt-loader-primary-rgb,31,31,31),.5);will-change:transform}#loading-bar .loading-bar-progress:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,0) 40%,rgba(255,255,255,.5) 72%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;animation:rt-bar-shine 1.05s linear infinite;pointer-events:none}@keyframes rt-bar-shine{0%{background-position:-40% 0}100%{background-position:140% 0}}</style><script id="rt-loader-bootstrap">;(function(){
+  var cfg={"theme":{"paletteMode":"style","primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","syncButtons":true,"syncScrollbar":true,"syncSelection":true,"syncLinks":true,"cardPalette":false,"headerOverlay":0.34,"cachePalette":true,"stylePalette":{"primary":"#1f1f1f","accent":"#595959","inverse":"#2c2c2c","mood":"ink-scroll"}},"loading":{"enable":true,"firstVisit":true,"reload":false,"navigation":false,"showPercent":true,"minDuration":120,"maxDuration":8000,"barDelay":0,"colorMode":"theme","primary":"#222222","accent":"#737373","brand":"Reiki","messages":["正在连接云端…","整理文章记忆…","唤醒页面精灵…","即将就绪…","欢迎回来 ✨"]},"displayMode":"light","autoDark":1,"darkStart":6,"darkEnd":18};
+  var root=document.documentElement;
+  window.__RT_CONFIG__=cfg;
+  function hexRgb(value,fallback){
+    var match=/^#([0-9a-f]{6})$/i.exec(value||fallback);
+    var number=parseInt((match||/^#([0-9a-f]{6})$/i.exec(fallback))[1],16);
+    return {hex:'#'+number.toString(16).padStart(6,'0').toUpperCase(),rgb:(number>>16)+', '+((number>>8)&255)+', '+(number&255)};
+  }
+  var palette=cfg.theme||{};
+  var stylePal=palette.stylePalette||{};
+  var loading=cfg.loading||{};
+  // 首屏优先同步计算深浅色，避免写入浅色 --rt-primary 后再闪烁变亮
+  var bootPref;
+  try{
+    var savedRaw=localStorage.getItem('theme');
+    if(savedRaw){
+      var savedObj=JSON.parse(savedRaw);
+      if(savedObj&&typeof savedObj==='object'&&Date.now()<=savedObj.expiry&&(savedObj.value==='dark'||savedObj.value==='light')){
+        bootPref=savedObj.value;
+      }
+    }
+  }catch(e){}
+  var bootDark=false;
+  if(bootPref==='dark'){
+    bootDark=true;
+  }else if(bootPref==='light'){
+    bootDark=false;
+  }else if(cfg.autoDark===1){
+    if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches) bootDark=true;
+    else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches) bootDark=false;
+    else{var bh=new Date().getHours();bootDark=bh<=cfg.darkStart||bh>=cfg.darkEnd;}
+  }else if(cfg.autoDark===2){
+    var bh2=new Date().getHours();
+    bootDark=bh2<=cfg.darkStart||bh2>=cfg.darkEnd;
+  }else{
+    bootDark=cfg.displayMode==='dark';
+  }
+  root.setAttribute('data-theme',bootDark?'dark':'light');
+  root.setAttribute('data-theme-pref',bootPref||'auto');
+  root.style.colorScheme=bootDark?'dark':'light';
+  function bootHexDarkSafe(val,fb,darkFb){
+    var item=hexRgb(val,fb);
+    if(!bootDark) return item;
+    var m=/^#([0-9a-f]{6})$/i.exec(item.hex);
+    var n=parseInt(m[1],16);
+    var r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+    var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+    var s=d?(l>0.5?d/(2-max-min):d/(max+min)):0;
+    if(s<0.14&&l<0.5) return hexRgb(darkFb,darkFb);
+    return item;
+  }
+  // 深空暗底专用提亮：避免水墨深黑主色(#1F1F1F/#595959)在暗底加载遮罩上隐身
+  function bootHexOnDarkBg(val,fb,brightFb){
+    var item=hexRgb(val,fb);
+    var m=/^#([0-9a-f]{6})$/i.exec(item.hex);
+    var n=parseInt(m[1],16);
+    var r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+    var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+    var s=d?(l>0.5?d/(2-max-min):d/(max+min)):0;
+    if(l<0.55&&s<0.22) return hexRgb(brightFb,brightFb);
+    return item;
+  }
+  // 主题色同步写入：仅读构建期 JSON，无图片采样，不拖慢首屏
+  var primary=bootHexDarkSafe(palette.primary||stylePal.primary,'#1f1f1f','#D4D4D4');
+  var accent=bootHexDarkSafe(palette.accent||stylePal.accent,'#595959','#A8A8A8');
+  var inverse=bootHexDarkSafe(palette.inverse||stylePal.inverse,'#2c2c2c','#E6E6E6');
+  // 加载器配色：暗底遮罩专用高对比色（浅色模式下也对星环/进度环清晰可见）
+  var colorMode=loading.colorMode==='custom'?'custom':'theme';
+  var loaderPrimary=colorMode==='custom'?hexRgb(loading.primary,'#5CBCFF'):bootHexOnDarkBg(palette.primary||stylePal.primary,'#1f1f1f','#E6ECF5');
+  var loaderAccent=colorMode==='custom'?hexRgb(loading.accent,'#9B86FF'):bootHexOnDarkBg(palette.accent||stylePal.accent,'#595959','#9FB0C7');
+  // 主题色 + 加载专用色（custom 时仅影响加载器/顶栏，不改全站 UI）
+  [['--rt-primary',primary],['--rt-accent',accent],['--rt-inverse',inverse],['--rt-loader-primary',loaderPrimary],['--rt-loader-accent',loaderAccent]].forEach(function(item){
+    root.style.setProperty(item[0],item[1].hex);
+    root.style.setProperty(item[0]+'-rgb',item[1].rgb);
+  });
+  root.style.setProperty('--rt-header-overlay-opacity',String(palette.headerOverlay == null ? .34 : palette.headerOverlay));
+  var type='navigate';
+  try{
+    var entry=performance.getEntriesByType('navigation')[0];
+    if(entry&&entry.type)type=entry.type;
+    else if(performance.navigation)type=['navigate','reload','back_forward'][performance.navigation.type]||'navigate';
+  }catch(e){}
+  var visited=false;
+  var pendingNav=false;
+  try{
+    visited=sessionStorage.getItem('rt_loaded')==='1';
+    pendingNav=sessionStorage.getItem('rt_nav_bar')==='1';
+    if(pendingNav) sessionStorage.removeItem('rt_nav_bar');
+  }catch(e){}
+  var show=loading.enable!==false&&((!visited&&loading.firstVisit!==false)||(type==='reload'&&loading.reload!==false)||(visited&&type==='navigate'&&loading.navigation===true));
+  root.classList.add(show?'rt-show-loader':'rt-skip-loader');
+  // 非全屏：进页立刻顶栏（含站内点击带来的 pending），不等 body 尾脚本
+  var topbar=!show&&loading.enable!==false&&(pendingNav||type==='navigate'||type==='reload'||!visited);
+  if(topbar) root.classList.add('rt-topbar-loading');
+  var start=performance.now();
+  window.__RT_LOAD__={start:start,show:show,type:type,progress:show?0.04:(pendingNav?0.12:0),topbar:!!topbar,colorMode:colorMode};
+  // 顶栏早期进度
+  if(topbar){
+    var lastP=0;
+    var tick=function(){
+      var bar=document.getElementById('loading-bar');
+      var fill=bar&&bar.querySelector('.loading-bar-progress');
+      if(!fill||window.__RT_LOAD__.owned) return;
+      var t=Math.min(1,(performance.now()-start)/2200);
+      var p=0.08+0.62*(t*t*(3-2*t));
+      if(p<lastP) p=lastP;
+      lastP=p;
+      window.__RT_LOAD__.progress=p;
+      fill.style.transform='translateX('+(-100+p*100)+'%)';
+      if(bar) bar.classList.add('is-active');
+      if(!window.__RT_LOAD__.owned) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // 全屏早期进度：body 出现后立刻涨数字，避免卡在 0% 等尾部脚本
+  if(show){
+    var lastFP=0.04;
+    var ftick=function(){
+      if(window.__RT_LOAD__.owned) return;
+      var elapsed=performance.now()-start;
+      var p=0.04+0.72*(1-Math.exp(-elapsed/1100));
+      if(p>0.8) p=0.8;
+      if(p<lastFP) p=lastFP;
+      lastFP=p;
+      window.__RT_LOAD__.progress=p;
+      var wrap=document.querySelector('#rt-loader .rt-loader-percent-wrap');
+      var percent=document.querySelector('#rt-loader .rt-loader-percent');
+      var meter=document.querySelector('#rt-loader .rt-loader-meter-fill');
+      var ring=document.querySelector('#rt-loader .rt-ring-fg');
+      if(percent&&!(wrap&&wrap.classList.contains('is-hidden'))) percent.textContent=Math.floor(p*100)+'%';
+      if(meter) meter.style.width=(Math.floor(p*1000)/10)+'%';
+      if(ring) ring.style.strokeDashoffset=String(339.292*(1-p));
+      if(!window.__RT_LOAD__.owned) requestAnimationFrame(ftick);
+    };
+    requestAnimationFrame(ftick);
+  }
+  // 点击站内链接：当前页立刻顶栏 + 下页 head 继续顶栏
+  function isInternalNav(a){
+    if(!a||!a.getAttribute) return false;
+    var href=a.getAttribute('href');
+    if(!href||href.charAt(0)==='#'||href.indexOf('javascript:')===0||href.indexOf('mailto:')===0||href.indexOf('tel:')===0) return false;
+    if(a.target&&a.target!==''&&a.target!=='_self') return false;
+    if(a.hasAttribute('download')) return false;
+    try{
+      var url=new URL(a.href,location.href);
+      if(url.origin!==location.origin) return false;
+      if(/\.(?:pdf|zip|xmind|xml|rss|atom|json|txt)$/i.test(url.pathname)) return false;
+      if(url.pathname===location.pathname&&url.search===location.search&&url.hash) return false;
+      return true;
+    }catch(e){return false;}
+  }
+  function readBarP(fill){
+    if(!fill) return 0;
+    var m=/translateX\(\s*(-?[\d.]+)\s*%\s*\)/.exec(fill.style.transform||'');
+    if(!m) return 0;
+    return Math.max(0,Math.min(1,(100+parseFloat(m[1],10))/100));
+  }
+  function armTopbar(opts){
+    if(loading.enable===false) return;
+    opts=opts||{};
+    // PJAX 开启时站内跳转不落 sessionStorage，避免“假整页刷新”顶栏状态
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    var href=opts.href||'';
+    var forceFull=!pjaxOn||(href&&href.indexOf('/tools/')!==-1);
+    if(forceFull){
+      try{sessionStorage.setItem('rt_nav_bar','1');}catch(e){}
+    }
+    root.classList.add('rt-topbar-loading');
+    var bar=document.getElementById('loading-bar');
+    var fill=bar&&bar.querySelector('.loading-bar-progress');
+    if(bar) bar.classList.add('is-active');
+    // 点击瞬时反馈：只抬高、不写死回退（空条→8%；已有进度→+4%）
+    if(fill){
+      var cur=readBarP(fill);
+      var next=cur>0.02?Math.min(0.9,cur+0.04):0.08;
+      fill.style.transform='translateX('+(-100+next*100)+'%)';
+    }
+  }
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(isInternalNav(a)) armTopbar({href:a.getAttribute('href')||a.href||''});
+  },true);
+  window.addEventListener('beforeunload',function(){
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    if(!show&&!pjaxOn) armTopbar({href:location.pathname});
+  });
+  window.addEventListener('pagehide',function(e){
+    if(e&&e.persisted) return;
+    var pjaxOn=document.documentElement.getAttribute('data-rt-pjax')==='1'||!!window.pjax;
+    if(!show&&!pjaxOn) armTopbar({href:location.pathname});
+  });
+})();</script><title>JavaScript 异步与事件循环：从 Task、微任务到 Promise | Reiki</title><meta name="author" content="Reiki"><meta name="copyright" content="Reiki"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#fafafa"><meta name="description" content="从执行上下文、任务队列、微任务检查点到 Promise 与 await，理解异步的底层调度。"> <meta property="og:type" content="article"> <meta property="og:title" content="JavaScript 异步与事件循环：从 Task、微任务到 Promise"> <meta property="og:url" content="https://htlimite.github.io/posts/4aec57a2/index.html"> <meta property="og:site_name" content="Reiki"> <meta property="og:description" content="从执行上下文、任务队列、微任务检查点到 Promise 与 await，理解异步的底层调度。"> <meta property="og:locale" content="zh_CN"> <meta property="og:image" content="https://htlimite.github.io/img/styles/ink-scroll/covers/16.webp"> <meta property="article:published_time" content="2026-12-11T15:16:00.000Z"> <meta property="article:modified_time" content="2026-12-11T09:25:38.362Z"> <meta property="article:author" content="Reiki"> <meta property="article:tag" content="JS"> <meta property="article:tag" content="Node.js"> <meta property="article:tag" content="浏览器"> <meta name="twitter:card" content="summary"> <meta name="twitter:image" content="https://htlimite.github.io/img/styles/ink-scroll/covers/16.webp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://htlimite.github.io/posts/4aec57a2/index.html"><link rel="dns-prefetch" href="//busuanzi.ibruce.info"><link rel="preload" as="image" href="/img/styles/ink-scroll/covers/16.webp" fetchpriority="high"><link rel="manifest" href="/pwa/manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="/img/pwa/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/img/pwa/icon-192.png"><link rel="icon" type="image/png" sizes="16x16" href="/img/pwa/icon-192.png"><link rel="mask-icon" href="/img/pwa/icon-512.png" color="#5bbad5"><link rel="stylesheet" href="/css/index.24ad9d3d.css"><link rel="stylesheet" href="/css/icons.961d7bbd.css"><link rel="stylesheet" href="/fonts/lxgw/lxgwwenkaigbscreen.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":300},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":50,"languages":{"author":"作者: Reiki","link":"链接: ","source":"来源: Reiki","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  fancyboxAssets: {"css":"/lib/vendor/fancybox.min.996e06f2.css","js":"/lib/vendor/fancybox.umd.min.dd424262.js"},
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.11.1',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: true,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  scrollbar: 'always_hide',
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'JavaScript 异步与事件循环：从 Task、微任务到 Promise',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: undefined,
+  isToc: true,
+  postUpdate: '2026-12-11 09:25:38'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+
+          if (!itemStr) {
+            return undefined
+          }
+          try {
+            const item = JSON.parse(itemStr)
+            const now = Date.now()
+
+            if (!item || typeof item !== 'object' || now > item.expiry) {
+              localStorage.removeItem(key)
+              return undefined
+            }
+            return item.value
+          } catch (e) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+        },
+
+        remove: key => {
+          localStorage.removeItem(key)
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        document.documentElement.style.colorScheme = 'dark'
+        const meta = document.querySelector('meta[name="theme-color"]')
+        if (meta !== null) {
+          meta.setAttribute('content', '#111111')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        document.documentElement.style.colorScheme = 'light'
+        const meta = document.querySelector('meta[name="theme-color"]')
+        if (meta !== null) {
+          meta.setAttribute('content', '#fafafa')
+        }
+      }
+      win.getSystemTheme = () => {
+        if (window.matchMedia) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
+          if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
+        }
+        const hour = new Date().getHours()
+        return (hour <= 6 || hour >= 18) ? 'dark' : 'light'
+      }
+      win.applyThemePref = pref => {
+        const normalized = (pref === 'dark' || pref === 'light') ? pref : undefined
+        document.documentElement.setAttribute('data-theme-pref', normalized || 'auto')
+        const target = normalized || win.getSystemTheme()
+        target === 'dark' ? win.activateDarkMode() : win.activateLightMode()
+        return target
+      }
+      const rawT = saveToLocal.get('theme')
+      const t = (rawT === 'dark' || rawT === 'light') ? rawT : undefined
+    
+          win.applyThemePref(t)
+          if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-color-scheme: dark)')
+            const onSysChange = () => {
+              if (saveToLocal.get('theme') === undefined) {
+                win.applyThemePref(undefined)
+              }
+            }
+            if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onSysChange)
+            else if (typeof mq.addListener === 'function') mq.addListener(onSysChange)
+          }
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><style>#archive .article-sort-item-title:hover{color:var(--rt-primary)!important}#archive .article-sort::before{background:var(--rt-primary)!important}#archive .article-sort-item-year{color:var(--rt-primary)!important}#archive .article-sort-item{transition:box-shadow .3s,transform .3s!important}#archive .article-sort-item:hover{box-shadow:0 4px 12px rgba(var(--rt-primary-rgb),.18)!important;transform:translateX(4px)}#archive .article-sort-item-year::before{content:"●";color:var(--rt-primary);margin-right:6px}</style><!-- hexo injector head_end start --><meta name="robots" content="noindex,follow"> <style id="rt-photo-style-bg">#web_bg{background:url(/img/styles/ink-scroll/bg.webp)!important;background-attachment:local!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}</style> <!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Reiki" type="application/atom+xml"> </head><body><div id="loading-bar" aria-hidden="true"><div class="loading-bar-progress"></div></div><div id="rt-loader" aria-hidden="true" role="status" aria-live="polite"><div class="rt-loader-mask"></div><div class="rt-loader-fx" aria-hidden="true"><div class="rt-nebula rt-nebula-a"></div><div class="rt-nebula rt-nebula-b"></div><div class="rt-nebula rt-nebula-c"></div><div class="rt-blob rt-blob-1"></div><div class="rt-blob rt-blob-2"></div><div class="rt-blob rt-blob-3"></div><div class="rt-stars rt-stars-a"></div><div class="rt-stars rt-stars-b"></div><div class="rt-stars rt-stars-c"></div><div class="rt-grid"></div><div class="rt-meteor rt-meteor-1"></div><div class="rt-meteor rt-meteor-2"></div><div class="rt-meteor rt-meteor-3"></div><div class="rt-spark rt-spark-1"></div><div class="rt-spark rt-spark-2"></div><div class="rt-spark rt-spark-3"></div><div class="rt-spark rt-spark-4"></div><div class="rt-spark rt-spark-5"></div><div class="rt-spark rt-spark-6"></div><div class="rt-spark rt-spark-7"></div><div class="rt-spark rt-spark-8"></div></div><div class="rt-loader-center"><div class="rt-loader-stage"><div class="rt-orbit rt-orbit-a"></div><div class="rt-orbit rt-orbit-b"></div><div class="rt-orbit rt-orbit-c"></div><svg class="rt-progress-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rt-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop class="rt-grad-primary" offset="0%"></stop><stop class="rt-grad-accent" offset="55%"></stop><stop class="rt-grad-inverse" offset="100%"></stop></linearGradient></defs><circle class="rt-ring-bg" cx="60" cy="60" r="54"></circle><circle class="rt-ring-fg" cx="60" cy="60" r="54"></circle></svg><div class="rt-loader-core"><img src="/img/favicon.png" alt=""></div></div><div class="rt-loader-percent-wrap"><div class="rt-loader-percent">0%</div><div class="rt-loader-meter" aria-hidden="true"><div class="rt-loader-meter-fill"></div></div></div><div class="rt-loader-brand">Reiki</div><div class="rt-loader-text">正在连接云端…</div></div></div><script>;(function () {
+  var load = window.__RT_LOAD__ || {}
+  var p = Math.max(0, Math.min(1, Number(load.progress) || 0))
+  var wrap = document.querySelector('#rt-loader .rt-loader-percent-wrap')
+  var percent = document.querySelector('#rt-loader .rt-loader-percent')
+  var meter = document.querySelector('#rt-loader .rt-loader-meter-fill')
+  var ring = document.querySelector('#rt-loader .rt-ring-fg')
+  var text = document.querySelector('#rt-loader .rt-loader-text')
+  var msgs = (window.__RT_CONFIG__ && window.__RT_CONFIG__.loading && window.__RT_CONFIG__.loading.messages) || []
+  if (percent && !(wrap && wrap.classList.contains('is-hidden'))) percent.textContent = Math.floor(p * 100) + '%'
+  if (meter) meter.style.width = (Math.floor(p * 1000) / 10) + '%'
+  if (ring) ring.style.strokeDashoffset = String(339.292 * (1 - p))
+  if (text && msgs.length) {
+    var n = msgs.length
+    var idx = p >= 1 ? n - 1 : Math.min(n - 1, Math.floor(p * n))
+    if (msgs[idx]) text.textContent = msgs[idx]
+  }
+})() </script><div id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/logo.jpg" onerror="onerror=null;src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">43</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">48</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><hr class="custom-hr"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-user-friends"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image:url('/img/styles/ink-scroll/covers/16.webp')"><nav id="nav"><span id="blog-info"><a href="/" title="Reiki"><span class="site-name">Reiki</span></a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search" href="javascript:void(0);"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-book-open"></i><span> 文章</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-layer-group"></i><span> 作品</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-toolbox"></i><span> 工具</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/tools/watermark/"><i class="fa-fw fas fa-stamp"></i><span> 图片水印</span></a></li><li><a class="site-page child" href="/tools/qrcode/"><i class="fa-fw fas fa-qrcode"></i><span> 二维码生成</span></a></li><li><a class="site-page child" href="/tools/img-compress/"><i class="fa-fw fas fa-compress-arrows-alt"></i><span> 图片压缩</span></a></li><li><a class="site-page child" href="/tools/img-convert/"><i class="fa-fw fas fa-file-image"></i><span> 图片格式转换</span></a></li><li><a class="site-page child" href="/tools/json-format/"><i class="fa-fw fas fa-code"></i><span> JSON 格式化</span></a></li><li><a class="site-page child" href="/tools/regex-tester/"><i class="fa-fw fas fa-search"></i><span> 正则测试器</span></a></li><li><a class="site-page child" href="/tools/color-picker/"><i class="fa-fw fas fa-palette"></i><span> 颜色工具箱</span></a></li><li><a class="site-page child" href="/tools/codec/"><i class="fa-fw fas fa-key"></i><span> 编解码工具箱</span></a></li><li><a class="site-page child" href="/tools/convert/"><i class="fa-fw fas fa-exchange-alt"></i><span> 格式转换</span></a></li><li><a class="site-page child" href="/tools/cron-parser/"><i class="fa-fw fas fa-clock"></i><span> Cron 解析器</span></a></li><li><a class="site-page child" href="/tools/text-diff/"><i class="fa-fw fas fa-columns"></i><span> 文本 Diff 对比</span></a></li><li><a class="site-page child" href="/tools/text-stats/"><i class="fa-fw fas fa-calculator"></i><span> 字数与 Token 估算</span></a></li><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具首页</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-user-friends"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/message/"><i class="fa-fw fa fa-comments"></i><span> 留言</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">JavaScript 异步与事件循环：从 Task、微任务到 Promise</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-11T15:16:00.000Z" title="发表于 2026-12-11 15:16:00">2026-12-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-11T09:25:38.362Z" title="更新于 2026-12-11 09:25:38">2026-12-11</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E7%AB%AF%E4%B8%8E%E5%A4%9A%E7%AB%AF/">前端与多端</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">字数总计:</span><span class="word-count">4.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>16分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="JavaScript 异步与事件循环：从 Task、微任务到 Promise"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner" data-motion><div id="post"><article class="post-content" id="article-container"><p>从执行上下文、任务队列、微任务检查点到 Promise 与 await，理解异步的底层调度。</p> <span id="more"></span> <h2 id="先分清四个层次"><a href="#先分清四个层次" class="headerlink" title="先分清四个层次"></a>先分清四个层次</h2><p><img src="/img/posts/js-async-boundary/layers.svg" alt="语言、宿主、框架和操作系统的职责" loading="lazy" decoding="async"></p> <table> <thead> <tr> <th>层次</th> <th>核心职责</th> <th>代表机制</th> </tr> </thead> <tbody><tr> <td>操作系统</td> <td>调度线程、处理 I&#x2F;O、隔离进程</td> <td>虚拟内存、系统调用、SEH</td> </tr> <tr> <td>JavaScript 引擎</td> <td>实现语言执行语义</td> <td>执行上下文、Promise Jobs、throw</td> </tr> <tr> <td>宿主环境</td> <td>协调外部工作与任务</td> <td>浏览器事件循环、Node.js&#x2F;libuv</td> </tr> <tr> <td>UI 框架</td> <td>管理组件、更新和异常</td> <td>React Fiber、Vue Scheduler</td> </tr> </tbody></table> <p>ECMAScript 定义 Promise、async&#x2F;await、执行上下文与异常语义；WHATWG HTML 定义浏览器的事件循环、Task、Microtask 和渲染机会。DOM、Fetch 分别由相关 Web 标准定义。Node.js 则使用自己的宿主调度规则。</p> <p>同一 JS Agent 内的普通同步代码通常运行至完成；其他排队的回调不能任意插入当前执行流程。但浏览器是多进程、多线程的系统，网络、合成等工作可以并发进行，Web Worker 还可以拥有独立执行代理。不要把 JS 主线程串行执行误解为浏览器只有一个线程，也不要把每个标签页必然独占一个进程当成标准保证。</p> <h2 id="事件循环：本质是任务调度"><a href="#事件循环：本质是任务调度" class="headerlink" title="事件循环：本质是任务调度"></a>事件循环：本质是任务调度</h2><p><img src="/img/posts/js-async-boundary/event-loop.svg" alt="浏览器任务、微任务和渲染机会" loading="lazy" decoding="async"></p> <p>函数执行时建立执行上下文，调用栈按后进先出管理它们。宿主无需让主线程原地等待网络或计时条件；条件满足后，再调度相关工作。</p> <p>简化教学模型：</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">while</span> (<span class="literal">true</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> task = <span class="title function_">selectRunnableTask</span>()</span><br><span class="line">  <span class="keyword">if</span> (task) &#123;</span><br><span class="line">    <span class="title function_">execute</span>(task)</span><br><span class="line">    <span class="title function_">performMicrotaskCheckpoint</span>()</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="comment">// 宿主根据规范安排其他工作</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <p>微任务检查点持续处理队列中的微任务，包括执行期间新增的微任务，直到队列清空。检查点也可能发生在规范指定的其他脚本或回调结束位置，而非只有普通 Task 结束时。</p> <h3 id="展开-performMicrotaskCheckpoint：微任务检查点的具体实现"><a href="#展开-performMicrotaskCheckpoint：微任务检查点的具体实现" class="headerlink" title="展开 performMicrotaskCheckpoint：微任务检查点的具体实现"></a>展开 performMicrotaskCheckpoint：微任务检查点的具体实现</h3><p>performMicrotaskCheckpoint 并不是 JS 对外暴露的函数，而是 <a target="_blank" rel="noopener" href="https://html.spec.whatwg.org/multipage/webappapis.html#perform-a-microtask-checkpoint">WHATWG HTML 规范定义的宿主内部算法</a>。</p> <p>最小核心只有一个循环：</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">performMicrotaskCheckpoint</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">while</span> (microtaskQueue.<span class="property">length</span> &gt; <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> microtask = microtaskQueue.<span class="title function_">shift</span>()</span><br><span class="line">    <span class="title function_">microtask</span>()</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <p>但这个模型没有考虑检查点重入、错误报告及收尾工作。按当前 HTML 规范的步骤转写成更完整的伪代码：</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">performMicrotaskCheckpoint</span>(<span class="params">loop</span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (loop.<span class="property">performingCheckpoint</span>) <span class="keyword">return</span></span><br><span class="line">  loop.<span class="property">performingCheckpoint</span> = <span class="literal">true</span></span><br><span class="line"></span><br><span class="line">  <span class="keyword">while</span> (loop.<span class="property">microtaskQueue</span>.<span class="property">length</span> &gt; <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> task = loop.<span class="property">microtaskQueue</span>.<span class="title function_">shift</span>()</span><br><span class="line">    loop.<span class="property">currentlyRunningTask</span> = task</span><br><span class="line">    <span class="title function_">runTaskSteps</span>(task) <span class="comment">// 按该任务自身的规范语义执行</span></span><br><span class="line">    loop.<span class="property">currentlyRunningTask</span> = <span class="literal">null</span></span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">const</span> settings <span class="keyword">of</span> loop.<span class="property">responsibleSettings</span>) &#123;</span><br><span class="line">    <span class="title function_">notifyRejectedPromises</span>(settings.<span class="property">globalObject</span>)</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="title function_">cleanupIndexedDBTransactions</span>()</span><br><span class="line">  <span class="title function_">clearKeptObjects</span>() <span class="comment">// 对应 ECMAScript ClearKeptObjects</span></span><br><span class="line">  loop.<span class="property">performingCheckpoint</span> = <span class="literal">false</span></span><br><span class="line">  <span class="title function_">recordCheckpointTiming</span>()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <p>以上是规范算法的教学转写，不是浏览器引擎的可调用 API。runTaskSteps、notifyRejectedPromises 等名称代表内部抽象操作，不是原生 JS 函数。</p> <table> <thead> <tr> <th>步骤</th> <th>本质</th> </tr> </thead> <tbody><tr> <td>performingCheckpoint</td> <td>防止回调执行期间再次进入检查点</td> </tr> <tr> <td>shift</td> <td>按队列顺序取出最早的微任务</td> </tr> <tr> <td>runTaskSteps</td> <td>执行任务规定的步骤，包括各自的错误处理语义</td> </tr> <tr> <td>while</td> <td>执行中新增的微任务也继续被清空</td> </tr> <tr> <td>notifyRejectedPromises</td> <td>处理仍未被处理的 Promise 拒绝通知</td> </tr> <tr> <td>cleanupIndexedDBTransactions</td> <td>按 IndexedDB 规范完成相关事务清理</td> </tr> <tr> <td>clearKeptObjects</td> <td>解除 WeakRef 相关的临时保活，不代表立即 GC</td> </tr> <tr> <td>recordCheckpointTiming</td> <td>记录检查点时序信息</td> </tr> </tbody></table> <p>未处理 Promise 拒绝通知涉及宿主后续安排的任务，并不等同于在此处同步执行所有 unhandledrejection 监听器。</p> <h3 id="可以直接运行的原生-JS-模拟"><a href="#可以直接运行的原生-JS-模拟" class="headerlink" title="可以直接运行的原生 JS 模拟"></a>可以直接运行的原生 JS 模拟</h3><p>以下模拟队列、重入保护及错误报告；故意不模拟 Promise 内部状态、IndexedDB、WeakRef 和宿主实际调度。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> microtaskQueue = []</span><br><span class="line"><span class="keyword">let</span> performing = <span class="literal">false</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">enqueueMicrotask</span>(<span class="params">fn</span>) &#123;</span><br><span class="line">  microtaskQueue.<span class="title function_">push</span>(fn)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">performMicrotaskCheckpoint</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (performing) <span class="keyword">return</span></span><br><span class="line">  performing = <span class="literal">true</span></span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">while</span> (microtaskQueue.<span class="property">length</span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> fn = microtaskQueue.<span class="title function_">shift</span>()</span><br><span class="line">      <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="title function_">fn</span>()</span><br><span class="line">      &#125; <span class="keyword">catch</span> (error) &#123;</span><br><span class="line">        <span class="variable language_">console</span>.<span class="title function_">error</span>(<span class="string">&#x27;microtask error:&#x27;</span>, error)</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">    performing = <span class="literal">false</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">enqueueMicrotask</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;A&#x27;</span>)</span><br><span class="line">  <span class="title function_">enqueueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;C&#x27;</span>))</span><br><span class="line">  <span class="title function_">performMicrotaskCheckpoint</span>() <span class="comment">// 重入保护：直接返回</span></span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;A end&#x27;</span>)</span><br><span class="line">&#125;)</span><br><span class="line"><span class="title function_">enqueueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;B&#x27;</span>))</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;sync&#x27;</span>)</span><br><span class="line"><span class="title function_">performMicrotaskCheckpoint</span>()</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;end&#x27;</span>)</span><br><span class="line"><span class="comment">// sync -&gt; A -&gt; A end -&gt; B -&gt; C -&gt; end</span></span><br></pre></td></tr></table></figure> <p>这段代码使用自己的数组队列，手动调用检查点，不能接管浏览器真正的微任务队列。这里的 try&#x2F;catch 仅模拟直接回调异常报告，原生 Promise reaction 的异常则会使对应 Promise 拒绝。</p> <p>防重入标记的意义是：执行 A 时，即使回调间接触发另一次检查点，也不应提前执行 B 和 C；必须先结束 A，再由外层循环继续清空队列。</p> <p><strong>事件循环负责决定何时进入检查点；微任务检查点负责持续清空队列；Promise &#x2F; queueMicrotask 等负责按各自的规则安排微任务。</strong> 这三者不是同一个机制。</p> <p>现代 HTML 标准允许多个任务队列，不同来源的任务之间没有全局 FIFO 保证。当前 Living Standard 还明确包含 rendering task source：渲染更新根据机会安排，并不保证每一个普通任务结束后都绘制一帧。因此“一个宏任务 → 所有微任务 → 必然渲染”只是入门模型。</p> <table> <thead> <tr> <th>API &#x2F; 场景</th> <th>执行类型</th> </tr> </thead> <tbody><tr> <td>普通函数、Promise executor、Array.map 回调</td> <td>同步</td> </tr> <tr> <td>dispatchEvent</td> <td>通常同步调用事件监听器</td> </tr> <tr> <td>setTimeout、setInterval</td> <td>定时条件满足后安排 Task</td> </tr> <tr> <td>用户输入、MessageChannel、网络事件</td> <td>宿主 Task</td> </tr> <tr> <td>Promise.then&#x2F;catch&#x2F;finally</td> <td>Promise Reaction Job，浏览器中作为微任务</td> </tr> <tr> <td>await 后续代码</td> <td>异步恢复，通常通过 Promise Job</td> </tr> <tr> <td>queueMicrotask</td> <td>显式微任务</td> </tr> <tr> <td>MutationObserver</td> <td>微任务通知</td> </tr> <tr> <td>requestAnimationFrame</td> <td>更新渲染过程中的回调</td> </tr> <tr> <td>requestIdleCallback</td> <td>空闲调度</td> </tr> <tr> <td>fetch</td> <td>宿主网络操作，结果通过 Promise 暴露</td> </tr> <tr> <td>Vue nextTick</td> <td>当前更新批次完成通知</td> </tr> <tr> <td>Node process.nextTick</td> <td>独立 next tick 队列</td> </tr> </tbody></table> <p>宏任务（Macrotask）是教学术语，HTML 标准使用 Task。</p> <h3 id="一道题理解入队时机"><a href="#一道题理解入队时机" class="headerlink" title="一道题理解入队时机"></a>一道题理解入队时机</h3><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">1</span>)</span><br><span class="line"><span class="built_in">setTimeout</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">2</span>), <span class="number">0</span>)</span><br><span class="line"><span class="title class_">Promise</span>.<span class="title function_">resolve</span>().<span class="title function_">then</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">3</span>)</span><br><span class="line">  <span class="title function_">queueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">4</span>))</span><br><span class="line">&#125;)</span><br><span class="line"><span class="title function_">queueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">5</span>))</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">6</span>)</span><br><span class="line"><span class="comment">// 1 6 3 5 4 2</span></span><br></pre></td></tr></table></figure> <p><img src="/img/posts/js-async-boundary/microtasks.svg" alt="事件循环输出与微任务入队顺序" loading="lazy" decoding="async"></p> <p>执行 3 时才把 4 放入队尾，所以 5 在 4 前。判断异步题的核心不是代码写在什么位置，而是<strong>什么时候可运行、什么时候入队、进入哪个队列、何时被调度</strong>。</p> <p>setTimeout(fn, 0) 不代表立即执行，也不始终固定 4ms。HTML 定时器算法在嵌套层级大于 5 且延迟小于 4ms 时才将其提高至 4ms，后台节流、主线程繁忙等还会增加延迟。定时器只能提供等待条件，不能保证准确的回调执行时间。</p> <h3 id="Task-入队、选择与执行"><a href="#Task-入队、选择与执行" class="headerlink" title="Task 入队、选择与执行"></a>Task 入队、选择与执行</h3><p>HTML 中 Task 有任务来源、关联 Document 与执行步骤。宿主选择存在可运行任务的队列，从中取最早的可运行任务；关联 Document 不完全活跃可能导致任务不可运行。来源可共享队列，没有全局 FIFO。以下是确定性教学模型，补齐 selectRunnableTask、execute 与入队；timer 表示已就绪任务，不模拟时钟、渲染和休眠。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">taskModel</span>(<span class="params">log</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> queues = <span class="keyword">new</span> <span class="title class_">Map</span>()</span><br><span class="line">  <span class="keyword">const</span> microtasks = []</span><br><span class="line">  <span class="keyword">let</span> checking = <span class="literal">false</span></span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">queueTask</span>(<span class="params">source, run, runnable = () =&gt; <span class="literal">true</span></span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (!queues.<span class="title function_">has</span>(source)) queues.<span class="title function_">set</span>(source, [])</span><br><span class="line">    queues.<span class="title function_">get</span>(source).<span class="title function_">push</span>(&#123; run, runnable &#125;)</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">selectRunnableTask</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">const</span> queue <span class="keyword">of</span> queues.<span class="title function_">values</span>()) &#123;</span><br><span class="line">      <span class="keyword">const</span> i = queue.<span class="title function_">findIndex</span>(<span class="function"><span class="params">task</span> =&gt;</span> task.<span class="title function_">runnable</span>())</span><br><span class="line">      <span class="keyword">if</span> (i !== -<span class="number">1</span>) <span class="keyword">return</span> queue.<span class="title function_">splice</span>(i, <span class="number">1</span>)[<span class="number">0</span>]</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">null</span></span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">execute</span>(<span class="params">task</span>) &#123;</span><br><span class="line">    <span class="keyword">try</span> &#123; task.<span class="title function_">run</span>() &#125;</span><br><span class="line">    <span class="keyword">catch</span> (error) &#123; <span class="title function_">log</span>(error) &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">enqueueMicrotask</span>(<span class="params">fn</span>) &#123; microtasks.<span class="title function_">push</span>(fn) &#125;</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">performMicrotaskCheckpoint</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (checking) <span class="keyword">return</span></span><br><span class="line">    checking = <span class="literal">true</span></span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      <span class="keyword">while</span> (microtasks.<span class="property">length</span>) <span class="title function_">execute</span>(&#123; <span class="attr">run</span>: microtasks.<span class="title function_">shift</span>() &#125;)</span><br><span class="line">    &#125; <span class="keyword">finally</span> &#123; checking = <span class="literal">false</span> &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">runOneTurn</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">const</span> task = <span class="title function_">selectRunnableTask</span>()</span><br><span class="line">    <span class="keyword">if</span> (!task) <span class="keyword">return</span> <span class="literal">false</span></span><br><span class="line">    <span class="title function_">execute</span>(task)</span><br><span class="line">    <span class="title function_">performMicrotaskCheckpoint</span>()</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">true</span></span><br><span class="line">  &#125;</span><br><span class="line">  <span class="title function_">queueTask</span>(<span class="string">&#x27;script&#x27;</span>, <span class="function">() =&gt;</span> &#123;</span><br><span class="line">    <span class="title function_">log</span>(<span class="string">&#x27;script&#x27;</span>)</span><br><span class="line">    <span class="title function_">enqueueMicrotask</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">      <span class="title function_">log</span>(<span class="string">&#x27;micro A&#x27;</span>)</span><br><span class="line">      <span class="title function_">enqueueMicrotask</span>(<span class="function">() =&gt;</span> <span class="title function_">log</span>(<span class="string">&#x27;micro B&#x27;</span>))</span><br><span class="line">    &#125;)</span><br><span class="line">  &#125;)</span><br><span class="line">  <span class="title function_">queueTask</span>(<span class="string">&#x27;timer&#x27;</span>, <span class="function">() =&gt;</span> <span class="title function_">log</span>(<span class="string">&#x27;timer&#x27;</span>))</span><br><span class="line">  <span class="keyword">while</span> (<span class="title function_">runOneTurn</span>()) &#123;&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="title function_">taskModel</span>(<span class="variable language_">console</span>.<span class="property">log</span>)</span><br></pre></td></tr></table></figure> <p>输出：script → micro A → micro B → timer。规范在选中普通 Task、执行并清除 currently running task 后进入检查点；其他脚本清理位置也可触发检查点。空闲时真实宿主可以等待事件，不是忙等。queueMicrotask 直接安排宿主微任务，Promise 则通过 HostEnqueuePromiseJob 入队。两者共享微任务调度，但回调异常处理不同：前者报告运行时异常，后者拒绝派生 Promise。</p> <p>主动 dispatchEvent 同步执行监听器；真实用户输入由宿主调度。某些宿主回调结束且 JS 执行上下文栈为空时会进行检查点，不能把所有监听器间的顺序等同于一次同步 dispatchEvent。</p> <h2 id="Promise：状态机、订阅与-Job"><a href="#Promise：状态机、订阅与-Job" class="headerlink" title="Promise：状态机、订阅与 Job"></a>Promise：状态机、订阅与 Job</h2><p><img src="/img/posts/js-async-boundary/promise.svg" alt="Promise 的状态及反应任务" loading="lazy" decoding="async"></p> <p>Promise 不是线程，也不是异步操作本身。它表示最终结果，通过状态与订阅管理后续处理。</p> <table> <thead> <tr> <th>内部概念</th> <th>意义</th> </tr> </thead> <tbody><tr> <td>[[PromiseState]]</td> <td>pending、fulfilled 或 rejected</td> </tr> <tr> <td>[[PromiseResult]]</td> <td>成功结果或拒绝原因</td> </tr> <tr> <td>[[PromiseFulfillReactions]] &#x2F; [[PromiseRejectReactions]]</td> <td>成功或失败的反应记录</td> </tr> <tr> <td>[[PromiseIsHandled]]</td> <td>是否已标记为处理</td> </tr> </tbody></table> <p>fulfilled&#x2F;rejected 后不能再次改变状态。resolved 和 fulfilled 并非同义：Promise 可以已锁定为跟随另一个仍 pending 的 Promise。注册 pending Promise 的 then 时，回调一般先作为反应记录保存，并不立即进入微任务队列。</p> <p>ECMAScript 通过 NewPromiseReactionJob 创建反应任务，由 HostEnqueuePromiseJob 交给宿主调度。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;A&#x27;</span>)</span><br><span class="line"><span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function"><span class="params">resolve</span> =&gt;</span> &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;B&#x27;</span>) <span class="comment">// executor 同步</span></span><br><span class="line">  <span class="title function_">resolve</span>()</span><br><span class="line">&#125;).<span class="title function_">then</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;C&#x27;</span>))</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;D&#x27;</span>)</span><br><span class="line"><span class="comment">// A B D C</span></span><br></pre></td></tr></table></figure> <p>Promise 链不是一个微任务：</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Promise</span>.<span class="title function_">resolve</span>()</span><br><span class="line">  .<span class="title function_">then</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;A&#x27;</span>))</span><br><span class="line">  .<span class="title function_">then</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;B&#x27;</span>))</span><br><span class="line"><span class="title function_">queueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;C&#x27;</span>))</span><br><span class="line"><span class="comment">// A C B</span></span><br></pre></td></tr></table></figure> <p>第二个 then 要等第一个 then 返回的 Promise 完成，才安排后续反应。</p> <h3 id="展开-then、settle、Reaction-Job-与-thenable-同化"><a href="#展开-then、settle、Reaction-Job-与-thenable-同化" class="headerlink" title="展开 then、settle、Reaction Job 与 thenable 同化"></a>展开 then、settle、Reaction Job 与 thenable 同化</h3><p>then 创建派生 Promise，并按源状态保存反应或安排 Job。Job 调用处理函数，将返回值交给派生 Promise 的 resolve，异常交给 reject。resolve 不一定立即兑现：thenable 的 then 属性读取是同步的，then 函数调用安排为 Job。共享的一次性锁保证 resolve&#x2F;reject 只能生效一次，即使 Promise 仍 pending。</p> <p>以下是可运行的教学子模型，使用自己的 jobs 队列，覆盖订阅、兑现&#x2F;拒绝、链式处理、thenable 同化和自解析检查；并非完整 polyfill。对应规范 PerformPromiseThen、TriggerPromiseReactions、NewPromiseReactionJob、NewPromiseResolveThenableJob。省略 SpeciesConstructor、Realm、宿主拒绝跟踪等内部机制。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">promiseModel</span>(<span class="params">log</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> jobs = []</span><br><span class="line">  <span class="keyword">function</span> <span class="title function_">createPromise</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">let</span> state = <span class="string">&#x27;pending&#x27;</span>, result</span><br><span class="line">    <span class="keyword">const</span> reactions = []</span><br><span class="line">    <span class="keyword">const</span> promise = &#123;</span><br><span class="line">      <span class="title function_">then</span>(<span class="params">fulfilled, rejected</span>) &#123;</span><br><span class="line">        <span class="keyword">const</span> next = <span class="title function_">createPromise</span>()</span><br><span class="line">        <span class="keyword">const</span> reaction = &#123; fulfilled, rejected, next &#125;</span><br><span class="line">        <span class="keyword">if</span> (state === <span class="string">&#x27;pending&#x27;</span>) reactions.<span class="title function_">push</span>(reaction)</span><br><span class="line">        <span class="keyword">else</span> <span class="title function_">enqueueReactionJob</span>(reaction)</span><br><span class="line">        <span class="keyword">return</span> next.<span class="property">promise</span></span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">function</span> <span class="title function_">enqueueReactionJob</span>(<span class="params">r</span>) &#123;</span><br><span class="line">      jobs.<span class="title function_">push</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">const</span> handler = state === <span class="string">&#x27;fulfilled&#x27;</span> ? r.<span class="property">fulfilled</span> : r.<span class="property">rejected</span></span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">          <span class="keyword">if</span> (<span class="keyword">typeof</span> handler === <span class="string">&#x27;function&#x27;</span>) r.<span class="property">next</span>.<span class="title function_">resolve</span>(<span class="title function_">handler</span>(result))</span><br><span class="line">          <span class="keyword">else</span> <span class="keyword">if</span> (state === <span class="string">&#x27;fulfilled&#x27;</span>) r.<span class="property">next</span>.<span class="title function_">resolve</span>(result)</span><br><span class="line">          <span class="keyword">else</span> r.<span class="property">next</span>.<span class="title function_">reject</span>(result)</span><br><span class="line">        &#125; <span class="keyword">catch</span> (error) &#123; r.<span class="property">next</span>.<span class="title function_">reject</span>(error) &#125;</span><br><span class="line">      &#125;)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">function</span> <span class="title function_">settle</span>(<span class="params">status, value</span>) &#123;</span><br><span class="line">      <span class="keyword">if</span> (state !== <span class="string">&#x27;pending&#x27;</span>) <span class="keyword">return</span></span><br><span class="line">      state = status</span><br><span class="line">      result = value</span><br><span class="line">      <span class="keyword">for</span> (<span class="keyword">const</span> r <span class="keyword">of</span> reactions) <span class="title function_">enqueueReactionJob</span>(r)</span><br><span class="line">      reactions.<span class="property">length</span> = <span class="number">0</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">function</span> <span class="title function_">resolvingFunctions</span>(<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">let</span> locked = <span class="literal">false</span></span><br><span class="line">      <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="title function_">resolve</span>(<span class="params">value</span>) &#123;</span><br><span class="line">          <span class="keyword">if</span> (locked) <span class="keyword">return</span></span><br><span class="line">          locked = <span class="literal">true</span></span><br><span class="line">          <span class="keyword">if</span> (value === promise) &#123;</span><br><span class="line">            <span class="title function_">settle</span>(<span class="string">&#x27;rejected&#x27;</span>, <span class="keyword">new</span> <span class="title class_">TypeError</span>(<span class="string">&#x27;self resolution&#x27;</span>))</span><br><span class="line">            <span class="keyword">return</span></span><br><span class="line">          &#125;</span><br><span class="line">          <span class="keyword">let</span> then</span><br><span class="line">          <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (value !== <span class="literal">null</span> &amp;&amp;</span><br><span class="line">                (<span class="keyword">typeof</span> value === <span class="string">&#x27;object&#x27;</span> || <span class="keyword">typeof</span> value === <span class="string">&#x27;function&#x27;</span>)) &#123;</span><br><span class="line">              then = value.<span class="property">then</span></span><br><span class="line">            &#125;</span><br><span class="line">          &#125; <span class="keyword">catch</span> (error) &#123; <span class="title function_">settle</span>(<span class="string">&#x27;rejected&#x27;</span>, error); <span class="keyword">return</span> &#125;</span><br><span class="line">          <span class="keyword">if</span> (<span class="keyword">typeof</span> then !== <span class="string">&#x27;function&#x27;</span>) &#123;</span><br><span class="line">            <span class="title function_">settle</span>(<span class="string">&#x27;fulfilled&#x27;</span>, value)</span><br><span class="line">            <span class="keyword">return</span></span><br><span class="line">          &#125;</span><br><span class="line">          jobs.<span class="title function_">push</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">            <span class="keyword">const</span> pair = <span class="title function_">resolvingFunctions</span>()</span><br><span class="line">            <span class="keyword">try</span> &#123; then.<span class="title function_">call</span>(value, pair.<span class="property">resolve</span>, pair.<span class="property">reject</span>) &#125;</span><br><span class="line">            <span class="keyword">catch</span> (error) &#123; pair.<span class="title function_">reject</span>(error) &#125;</span><br><span class="line">          &#125;)</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="title function_">reject</span>(<span class="params">reason</span>) &#123;</span><br><span class="line">          <span class="keyword">if</span> (locked) <span class="keyword">return</span></span><br><span class="line">          locked = <span class="literal">true</span></span><br><span class="line">          <span class="title function_">settle</span>(<span class="string">&#x27;rejected&#x27;</span>, reason)</span><br><span class="line">        &#125;</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> &#123; promise, ...<span class="title function_">resolvingFunctions</span>() &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">const</span> source = <span class="title function_">createPromise</span>()</span><br><span class="line">  source.<span class="property">promise</span>.<span class="title function_">then</span>(<span class="function"><span class="params">value</span> =&gt;</span> &#123;</span><br><span class="line">    <span class="title function_">log</span>(<span class="string">&#x27;A &#x27;</span> + value)</span><br><span class="line">    <span class="keyword">return</span> &#123; <span class="title function_">then</span>(<span class="params">resolve</span>) &#123; <span class="title function_">log</span>(<span class="string">&#x27;thenable&#x27;</span>); <span class="title function_">resolve</span>(<span class="number">2</span>) &#125; &#125;</span><br><span class="line">  &#125;).<span class="title function_">then</span>(<span class="function"><span class="params">value</span> =&gt;</span> <span class="title function_">log</span>(<span class="string">&#x27;B &#x27;</span> + value))</span><br><span class="line">  source.<span class="title function_">resolve</span>(<span class="number">1</span>)</span><br><span class="line">  source.<span class="title function_">reject</span>(<span class="string">&#x27;ignored&#x27;</span>)</span><br><span class="line">  jobs.<span class="title function_">push</span>(<span class="function">() =&gt;</span> <span class="title function_">log</span>(<span class="string">&#x27;other job&#x27;</span>))</span><br><span class="line">  <span class="title function_">log</span>(<span class="string">&#x27;sync&#x27;</span>)</span><br><span class="line">  <span class="keyword">while</span> (jobs.<span class="property">length</span>) jobs.<span class="title function_">shift</span>()()</span><br><span class="line">&#125;</span><br><span class="line"><span class="title function_">promiseModel</span>(<span class="variable language_">console</span>.<span class="property">log</span>)</span><br></pre></td></tr></table></figure> <p>输出：sync → A 1 → other job → thenable → B 2。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> thenable = &#123;</span><br><span class="line">  <span class="keyword">get</span> <span class="title function_">then</span>() &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;get then&#x27;</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="function"><span class="params">resolve</span> =&gt;</span> &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;call then&#x27;</span>)</span><br><span class="line">      <span class="title function_">resolve</span>(<span class="string">&#x27;value&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="title class_">Promise</span>.<span class="title function_">resolve</span>(thenable).<span class="title function_">then</span>(<span class="variable language_">console</span>.<span class="property">log</span>)</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;sync&#x27;</span>)</span><br><span class="line"><span class="comment">// get then -&gt; sync -&gt; call then -&gt; value</span></span><br></pre></td></tr></table></figure> <h2 id="async-await：暂停与恢复控制流"><a href="#async-await：暂停与恢复控制流" class="headerlink" title="async&#x2F;await：暂停与恢复控制流"></a>async&#x2F;await：暂停与恢复控制流</h2><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">run</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;A&#x27;</span>)</span><br><span class="line">  <span class="keyword">await</span> <span class="number">123</span></span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;B&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line"><span class="title function_">run</span>()</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;C&#x27;</span>)</span><br><span class="line"><span class="comment">// A C B</span></span><br></pre></td></tr></table></figure> <p>即使 await 的是普通值，后续也异步恢复。可近似理解为 Promise.resolve(123).then(…)，但规范实际描述的是异步执行上下文暂停、恢复与 Promise 反应，而非机械文本替换。</p> <p><strong>await 暂停的是当前 async 函数，不是整个 JS 主线程；async 也不是多线程。</strong> 耗时的同步计算仍然会阻塞执行线程。</p> <table> <thead> <tr> <th>API</th> <th>本质与边界</th> </tr> </thead> <tbody><tr> <td>Promise.all</td> <td>聚合全部成功结果；任一拒绝则拒绝，不取消其他操作</td> </tr> <tr> <td>Promise.allSettled</td> <td>收集所有最终结果</td> </tr> <tr> <td>Promise.race</td> <td>跟随最先 settled 的输入</td> </tr> <tr> <td>Promise.any</td> <td>首个 fulfilled 的结果，否则 AggregateError</td> </tr> <tr> <td>AbortController</td> <td>协作式取消信号，依赖 API 响应</td> </tr> </tbody></table> <p>fetch 的网络操作由宿主进行；普通 HTTP 404&#x2F;500 不会仅因状态码自动拒绝，应检查 response.ok。网络异常、取消和业务失败应分别处理。</p> <h3 id="await-的恢复算法"><a href="#await-的恢复算法" class="headerlink" title="await 的恢复算法"></a>await 的恢复算法</h3><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 引擎抽象算法的伪代码，非公开 API</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">awaitValue</span>(<span class="params">context, value</span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> promise = <span class="title function_">intrinsicPromiseResolve</span>(value)</span><br><span class="line">  <span class="title function_">performPromiseThenInternal</span>(</span><br><span class="line">    promise,</span><br><span class="line">    <span class="function"><span class="params">value</span> =&gt;</span> <span class="title function_">resume</span>(context, &#123; <span class="attr">type</span>: <span class="string">&#x27;normal&#x27;</span>, value &#125;),</span><br><span class="line">    <span class="function"><span class="params">reason</span> =&gt;</span> <span class="title function_">resume</span>(context, &#123; <span class="attr">type</span>: <span class="string">&#x27;throw&#x27;</span>, <span class="attr">value</span>: reason &#125;)</span><br><span class="line">  )</span><br><span class="line">  <span class="title function_">suspend</span>(context)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <p>intrinsicPromiseResolve 表示内建 Promise 的解析语义；内部反应注册不是读取用户可改写的 .then。suspend 将 async 执行上下文暂停，反应 Job 恢复上下文；拒绝以 throw 完成恢复，所以 await 位置的 try&#x2F;catch 可以捕获。未捕获则拒绝 async 函数返回的 Promise。</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">load</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">await</span> <span class="title class_">Promise</span>.<span class="title function_">reject</span>(<span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&#x27;failed&#x27;</span>))</span><br><span class="line">  &#125; <span class="keyword">catch</span> (error) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;caught&#x27;</span>, error.<span class="property">message</span>)</span><br><span class="line">  &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;finally&#x27;</span>)</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="title function_">load</span>().<span class="title function_">then</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;done&#x27;</span>))</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;sync&#x27;</span>)</span><br><span class="line"><span class="comment">// sync -&gt; caught failed -&gt; finally -&gt; done</span></span><br></pre></td></tr></table></figure> <p>不能断言 await 永远只占一个微任务。顺序 await 在前一个操作完成后启动下一个；Promise.all([loadA(), loadB()]) 先发起两者再聚合结果，并不会创造线程。</p> <h2 id="异步不代表让出主线程"><a href="#异步不代表让出主线程" class="headerlink" title="异步不代表让出主线程"></a>异步不代表让出主线程</h2><p>递归 queueMicrotask 可能使检查点无法结束，从而阻碍普通任务和渲染。ErrorBoundary 无法捕获没有抛出异常的调度饥饿。</p> <table> <thead> <tr> <th>方法</th> <th>作用</th> </tr> </thead> <tbody><tr> <td>await Promise.resolve()、queueMicrotask</td> <td>改变微任务时序，不提供普通任务调度机会</td> </tr> <tr> <td>await nextTick()</td> <td>等待 Vue 当前刷新，不保证让出主线程</td> </tr> <tr> <td>setTimeout(fn, 0)</td> <td>提供任务间调度机会，时间不精确</td> </tr> <tr> <td>scheduler.yield()</td> <td>主动让出主线程，需检测支持</td> </tr> <tr> <td>requestAnimationFrame</td> <td>协调渲染时序，不适合塞入大量计算</td> </tr> <tr> <td>Web Worker</td> <td>将适合的计算移至独立执行环境</td> </tr> </tbody></table> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">yieldToMain</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> globalThis.<span class="property">scheduler</span>?.<span class="property">yield</span> === <span class="string">&#x27;function&#x27;</span>) &#123;</span><br><span class="line">    <span class="keyword">await</span> globalThis.<span class="property">scheduler</span>.<span class="title function_">yield</span>()</span><br><span class="line">  &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">await</span> <span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function"><span class="params">resolve</span> =&gt;</span> <span class="built_in">setTimeout</span>(resolve, <span class="number">0</span>))</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <p>分块需要实际控制每块耗时；让出主线程也不强制浏览器每个间隙都绘制。</p> <h2 id="Node-js-事件循环：相同语言，不同宿主"><a href="#Node-js-事件循环：相同语言，不同宿主" class="headerlink" title="Node.js 事件循环：相同语言，不同宿主"></a>Node.js 事件循环：相同语言，不同宿主</h2><p><img src="/img/posts/js-async-boundary/node.svg" alt="Node.js libuv 事件循环阶段" loading="lazy" decoding="async"></p> <p>Node.js 通过 libuv 实现事件循环，包含 timers、pending callbacks、idle&#x2F;prepare、poll、check、close callbacks 等阶段。setImmediate 主要在 check 阶段执行。Node 20 对应的 libuv 1.45 调整定时器处理时机，不能无条件断言 setImmediate 与 setTimeout(0) 的顺序。</p> <p>process.nextTick 与 Vue nextTick 完全不同。CommonJS 顶层典型顺序：</p> <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">process.<span class="title function_">nextTick</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;nextTick&#x27;</span>))</span><br><span class="line"><span class="title class_">Promise</span>.<span class="title function_">resolve</span>().<span class="title function_">then</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;Promise&#x27;</span>))</span><br><span class="line"><span class="title function_">queueMicrotask</span>(<span class="function">() =&gt;</span> <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;microtask&#x27;</span>))</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;sync&#x27;</span>)</span><br><span class="line"><span class="comment">// sync -&gt; nextTick -&gt; Promise -&gt; microtask</span></span><br></pre></td></tr></table></figure> <p>ESM 顶层模块执行本身在异步上下文中，官方示例的顺序可以为 sync、Promise、microtask、nextTick。不要背诵 process.nextTick 永远优先。当前 Node 文档将其标记为 Legacy，一般可移植场景优先考虑 queueMicrotask。递归 nextTick 同样可能导致 I&#x2F;O 饥饿。</p> <p>服务端遇到 uncaughtException 后，不应把继续提供服务当作安全恢复；宜记录必要信息、进行有限的同步清理，并由外部进程管理器重启。</p> <h3 id="Node-的回调队列与阶段"><a href="#Node-的回调队列与阶段" class="headerlink" title="Node 的回调队列与阶段"></a>Node 的回调队列与阶段</h3><p>普通回调边界概念模型：先清空 next tick 队列，再处理 V8 微任务；若微任务新增 next tick 或仍有拒绝处理工作，则继续处理。实际代码见 <a target="_blank" rel="noopener" href="https://github.com/nodejs/node/blob/main/lib/internal/process/task_queues.js">task_queues.js</a>。这不是 libuv 阶段，也不应套用到正在微任务中运行的 ESM 顶层。顶层 setTimeout(0) 和 setImmediate 的顺序不固定；I&#x2F;O 回调中通常 immediate 更早执行。</p> <h2 id="权威资料与源码"><a href="#权威资料与源码" class="headerlink" title="权威资料与源码"></a>权威资料与源码</h2><ul> <li><a target="_blank" rel="noopener" href="https://tc39.es/ecma262/2026/">ECMAScript 2026 正式规范</a> · <a target="_blank" rel="noopener" href="https://tc39.es/ecma262/">持续更新的编辑草案</a>（查阅时标题为 ECMAScript 2027，不代表 2027 正式版已发布）</li> <li><a target="_blank" rel="noopener" href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">WHATWG HTML：Event loops</a> · <a target="_blank" rel="noopener" href="https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers">Timers</a> · <a target="_blank" rel="noopener" href="https://dom.spec.whatwg.org/">DOM</a> · <a target="_blank" rel="noopener" href="https://fetch.spec.whatwg.org/">Fetch</a></li> <li><a target="_blank" rel="noopener" href="https://cn.vuejs.org/api/general.html#nexttick">Vue nextTick</a> · <a target="_blank" rel="noopener" href="https://github.com/vuejs/core/blob/main/packages/runtime-core/src/scheduler.ts">scheduler.ts</a> · <a target="_blank" rel="noopener" href="https://github.com/vuejs/core/blob/main/packages/runtime-core/src/errorHandling.ts">errorHandling.ts</a> · <a target="_blank" rel="noopener" href="https://cn.vuejs.org/api/composition-api-lifecycle.html#onerrorcaptured">onErrorCaptured</a></li> <li><a target="_blank" rel="noopener" href="https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary">React Component &#x2F; ErrorBoundary</a> · <a target="_blank" rel="noopener" href="https://react.dev/reference/react-dom/client/createRoot">createRoot</a> · <a target="_blank" rel="noopener" href="https://github.com/facebook/react/tree/v19.2.0/packages/react-reconciler/src">React reconciler v19.2.0 固定源码目录</a> · <a target="_blank" rel="noopener" href="https://github.com/bvaughn/react-error-boundary">react-error-boundary</a></li> <li><a target="_blank" rel="noopener" href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick">Node.js Event Loop</a> · <a target="_blank" rel="noopener" href="https://nodejs.org/api/process.html#processnexttickcallback-args">process.nextTick</a></li> <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/debug/structured-exception-handling">Microsoft Win32 SEH</a> · <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64">x64 异常处理</a></li> </ul> <h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul> <li><a href="/posts/ef5a9b13/">专题总览</a></li> <li><a href="/posts/2f52bad4/">Vue nextTick 与组件更新：从响应式依赖到调度器</a></li> <li><a href="/posts/681699f9/">前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错</a></li> <li><a href="/posts/83336613/">原有事件循环笔记</a></li> <li><a href="/posts/59a30241/">浏览器渲染原理</a></li> </ul> </article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://htlimite.github.io">Reiki</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://htlimite.github.io/posts/4aec57a2/">https://htlimite.github.io/posts/4aec57a2/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://htlimite.github.io" target="_blank">Reiki</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/JS/">JS</a><a class="post-meta__tags" href="/tags/Node-js/">Node.js</a><a class="post-meta__tags" href="/tags/%E6%B5%8F%E8%A7%88%E5%99%A8/">浏览器</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/posts/681699f9/" title="前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" onerror="onerror=null;src='/img/styles/ink-scroll/errorPost.webp'" alt="cover of previous post" loading="lazy" decoding="async"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错</div></div></a></div><div class="next-post pull-right"><a href="/posts/ef5a9b13/" title="从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护"><img class="cover" src="/img/styles/ink-scroll/covers/12.webp" onerror="onerror=null;src='/img/styles/ink-scroll/errorPost.webp'" alt="cover of next post" loading="lazy" decoding="async"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/posts/ef5a9b13/" title="从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护"><img class="cover" src="/img/styles/ink-scroll/covers/12.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="title">从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护</div></div></a></div><div><a href="/posts/83336613/" title="JS-事件循环【核心】"><img class="cover" src="/img/posts/83336613.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-10</div><div class="title">JS-事件循环【核心】</div></div></a></div><div><a href="/posts/3f9756f1/" title="Js进阶"><img class="cover" src="/img/posts/3f9756f1.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-08</div><div class="title">Js进阶</div></div></a></div><div><a href="/posts/681699f9/" title="前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="title">前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错</div></div></a></div><div><a href="/posts/2f52bad4/" title="Vue nextTick 与组件更新：从响应式依赖到调度器"><img class="cover" src="/img/styles/ink-scroll/covers/07.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="title">Vue nextTick 与组件更新：从响应式依赖到调度器</div></div></a></div><div><a href="/posts/59a30241/" title="浏览器渲染原理【核心】"><img class="cover" src="/img/styles/ink-scroll/covers/02.webp" alt="cover" loading="lazy" decoding="async"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-10-10</div><div class="title">浏览器渲染原理【核心】</div></div></a></div></div></div><hr class="custom-hr"><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/logo.jpg" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorFlink.webp'" alt="avatar"></div><div class="author-info__name">Reiki</div><div class="author-info__description">cloud</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">43</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">48</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" href="https://htlimite.github.io/atom.xml" target="_blank" rel="noopener noreferrer"><i class="fa fa-rss"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/HtLimite" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:quanqiuyouxiang@126.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content is-expand"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E5%9B%9B%E4%B8%AA%E5%B1%82%E6%AC%A1"><span class="toc-text">先分清四个层次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%EF%BC%9A%E6%9C%AC%E8%B4%A8%E6%98%AF%E4%BB%BB%E5%8A%A1%E8%B0%83%E5%BA%A6"><span class="toc-text">事件循环：本质是任务调度</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B1%95%E5%BC%80-performMicrotaskCheckpoint%EF%BC%9A%E5%BE%AE%E4%BB%BB%E5%8A%A1%E6%A3%80%E6%9F%A5%E7%82%B9%E7%9A%84%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="toc-text">展开 performMicrotaskCheckpoint：微任务检查点的具体实现</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5%E8%BF%90%E8%A1%8C%E7%9A%84%E5%8E%9F%E7%94%9F-JS-%E6%A8%A1%E6%8B%9F"><span class="toc-text">可以直接运行的原生 JS 模拟</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E9%81%93%E9%A2%98%E7%90%86%E8%A7%A3%E5%85%A5%E9%98%9F%E6%97%B6%E6%9C%BA"><span class="toc-text">一道题理解入队时机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Task-%E5%85%A5%E9%98%9F%E3%80%81%E9%80%89%E6%8B%A9%E4%B8%8E%E6%89%A7%E8%A1%8C"><span class="toc-text">Task 入队、选择与执行</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Promise%EF%BC%9A%E7%8A%B6%E6%80%81%E6%9C%BA%E3%80%81%E8%AE%A2%E9%98%85%E4%B8%8E-Job"><span class="toc-text">Promise：状态机、订阅与 Job</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B1%95%E5%BC%80-then%E3%80%81settle%E3%80%81Reaction-Job-%E4%B8%8E-thenable-%E5%90%8C%E5%8C%96"><span class="toc-text">展开 then、settle、Reaction Job 与 thenable 同化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#async-await%EF%BC%9A%E6%9A%82%E5%81%9C%E4%B8%8E%E6%81%A2%E5%A4%8D%E6%8E%A7%E5%88%B6%E6%B5%81"><span class="toc-text">async&#x2F;await：暂停与恢复控制流</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#await-%E7%9A%84%E6%81%A2%E5%A4%8D%E7%AE%97%E6%B3%95"><span class="toc-text">await 的恢复算法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%82%E6%AD%A5%E4%B8%8D%E4%BB%A3%E8%A1%A8%E8%AE%A9%E5%87%BA%E4%B8%BB%E7%BA%BF%E7%A8%8B"><span class="toc-text">异步不代表让出主线程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Node-js-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%EF%BC%9A%E7%9B%B8%E5%90%8C%E8%AF%AD%E8%A8%80%EF%BC%8C%E4%B8%8D%E5%90%8C%E5%AE%BF%E4%B8%BB"><span class="toc-text">Node.js 事件循环：相同语言，不同宿主</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Node-%E7%9A%84%E5%9B%9E%E8%B0%83%E9%98%9F%E5%88%97%E4%B8%8E%E9%98%B6%E6%AE%B5"><span class="toc-text">Node 的回调队列与阶段</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%83%E5%A8%81%E8%B5%84%E6%96%99%E4%B8%8E%E6%BA%90%E7%A0%81"><span class="toc-text">权威资料与源码</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E5%85%B3%E9%98%85%E8%AF%BB"><span class="toc-text">相关阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/681699f9/" title="前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错"><img src="/img/styles/ink-scroll/covers/02.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错"></a><div class="content"><a class="title" href="/posts/681699f9/" title="前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错">前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错</a><time datetime="2026-12-11T15:16:00.000Z" title="发表于 2026-12-11 15:16:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/4aec57a2/" title="JavaScript 异步与事件循环：从 Task、微任务到 Promise"><img src="/img/styles/ink-scroll/covers/16.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="JavaScript 异步与事件循环：从 Task、微任务到 Promise"></a><div class="content"><a class="title" href="/posts/4aec57a2/" title="JavaScript 异步与事件循环：从 Task、微任务到 Promise">JavaScript 异步与事件循环：从 Task、微任务到 Promise</a><time datetime="2026-12-11T15:16:00.000Z" title="发表于 2026-12-11 15:16:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/ef5a9b13/" title="从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护"><img src="/img/styles/ink-scroll/covers/12.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护"></a><div class="content"><a class="title" href="/posts/ef5a9b13/" title="从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护">从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护</a><time datetime="2026-12-11T15:16:00.000Z" title="发表于 2026-12-11 15:16:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/2f52bad4/" title="Vue nextTick 与组件更新：从响应式依赖到调度器"><img src="/img/styles/ink-scroll/covers/07.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="Vue nextTick 与组件更新：从响应式依赖到调度器"></a><div class="content"><a class="title" href="/posts/2f52bad4/" title="Vue nextTick 与组件更新：从响应式依赖到调度器">Vue nextTick 与组件更新：从响应式依赖到调度器</a><time datetime="2026-12-11T15:16:00.000Z" title="发表于 2026-12-11 15:16:00">2026-12-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/d0d07880/" title="Hexo 重建成功后，浏览器为什么还显示旧样式"><img src="/img/posts/d0d07880.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/styles/ink-scroll/errorPost.webp'" alt="Hexo 重建成功后，浏览器为什么还显示旧样式"></a><div class="content"><a class="title" href="/posts/d0d07880/" title="Hexo 重建成功后，浏览器为什么还显示旧样式">Hexo 重建成功后，浏览器为什么还显示旧样式</a><time datetime="2026-12-02T12:13:00.000Z" title="发表于 2026-12-02 12:13:00">2026-12-02</time></div></div></div></div></div></div></main><footer id="footer" style="background-image:url('/img/styles/ink-scroll/footer.webp')"><div id="footer-wrap"><div class="copyright">&copy;2022 - 2026 By Reiki</div><div class="footer_custom_text"><div class="rt-beian"><div class="rt-beian-row"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备2024030857号</a><img class="icp-icon" src="/img/GbeiAn.png" alt="公安备案" width="17" height="17" loading="lazy" referrerpolicy="no-referrer"><a href="https://beian.mps.gov.cn/#/query/webSearch?code=61102402611054" target="_blank" rel="noreferrer noopener">陕公网安备61102402611054</a></div><div class="rt-beian-time">在天堂：<span id="span_dt_dt"></span></div></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-circle-half-stroke"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="直达评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-water" aria-hidden="true"></span><span class="scroll-percent">0</span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.67eda61e.js"></script><script src="/js/main.27400427.js"></script><div class="js-pjax"><script>(()=>{
+  const getGiscusTheme = theme => {
+    return theme === 'dark' ? 'dark' : 'light'
+  }
+
+  const loadGiscus = () => {
+    const config = Object.assign({
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'HtLimite/blog-hexo',
+      'data-repo-id': 'R_kgDOP_z0ig',
+      'data-category-id': 'DIC_kwDOP_z0is4DBC8X',
+      'data-mapping': 'pathname',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true
+    },null)
+
+    const ele = document.createElement('script')
+    for (let key in config) {
+      ele.setAttribute(key, config[key])
+    }
+    document.getElementById('giscus-wrap').appendChild(ele)
+  }
+
+  const changeGiscusTheme = theme => {
+    const sendMessage = message => {
+      const iframe = document.querySelector('iframe.giscus-frame')
+      if (!iframe) return
+      iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app')
+    }
+
+    sendMessage({
+      setConfig: {
+        theme: getGiscusTheme(theme)
+      }
+    });
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment= loadGiscus
+  }
+})()</script></div><script src="/js/time.52c01144.js" defer="defer"></script><script src="/js/theme-palette.3ca3be70.js"></script><script src="/js/loading.ce0215a7.js"></script><script src="/js/progress-bar.a745b706.js" defer="defer"></script><script src="/js/darkmode-transition.2324a4e9.js" defer="defer"></script><script src="/js/motion-runtime.8fb87346.js" defer="defer"></script><script src="/lib/vendor/pjax.min.c9819844.js" defer="defer"></script><script>let pjaxSelectors = ["link[rel=\"canonical\"]","meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+var pjax = null
+function initRtPjax () {
+  if (window.pjax) return
+  pjax = typeof Pjax === 'function' ? new Pjax({
+    elements: 'a:not([target="_blank"]):not([download]):not([data-fancybox]):not([href*="/tools/"]):not([href$=".pdf"]):not([href$=".zip"]):not([href$=".xmind"]):not([href$=".xml"]):not([href*=".xml?"]):not([href$=".rss"]):not([href$=".atom"]):not([href$=".json"]):not([href$=".txt"]):not([href$=".png"]):not([href$=".jpg"]):not([href$=".jpeg"]):not([href$=".gif"]):not([href$=".webp"]):not([href$=".svg"]):not([href*="mailto:"]):not([href*="javascript:"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  }) : null
+  if (pjax) {
+    window.pjax = pjax
+    document.documentElement.setAttribute('data-rt-pjax', '1')
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRtPjax, { once: true })
+else initRtPjax()
+
+document.addEventListener('pjax:send', function () {
+  // 全局顶栏进度：#loading-bar 不在 #body-wrap 内，不会被替换、不会整页白闪
+  try { sessionStorage.removeItem('rt_nav_bar') } catch (e) {}
+  if (!window.__RT_TOPBAR__) {
+    document.documentElement.classList.add('rt-topbar-loading')
+    document.documentElement.classList.remove('rt-show-loader')
+    var bar = document.getElementById('loading-bar')
+    if (bar) bar.classList.add('is-active')
+  }
+
+  // removeEventListener
+  window.__rtPjaxEventsCleared = true
+  btf.removeGlobalFnEvent('pjax')
+  btf.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+
+  typeof disqusjs === 'object' && disqusjs.destroy()
+})
+
+document.addEventListener('pjax:complete', function () {
+  if (!window.__RT_TOPBAR__) {
+    var bar = document.getElementById('loading-bar')
+    var fill = bar && bar.querySelector('.loading-bar-progress')
+    if (fill) fill.style.transform = 'translateX(0%)'
+    setTimeout(function () {
+      document.documentElement.classList.remove('rt-topbar-loading')
+      if (bar) bar.classList.remove('is-active')
+      if (fill) {
+        fill.style.transition = 'none'
+        fill.style.transform = 'translateX(-100%)'
+        void fill.offsetWidth
+        fill.style.transition = ''
+      }
+    }, 220)
+  }
+
+  window.__rtPjaxEventsCleared = false
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request && e.request.status === 404) {
+    pjax.loadUrl('/404.html')
+    return
+  }
+  if (window.__rtPjaxEventsCleared && typeof window.restoreInteractiveFn === 'function') {
+    window.restoreInteractiveFn()
+  }
+})
+
+// 站内同源链接悬停预取（PJAX Prefetch）
+;(function () {
+  if (window.__rtPrefetchInit) return
+  window.__rtPrefetchInit = true
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+  if (conn && (conn.saveData || (conn.effectiveType && /2g/.test(conn.effectiveType)))) return
+  var prefetched = new Set()
+  var timer = 0
+  var activeHref = ''
+  var skipExtRe = /\.(?:pdf|zip|xmind|xml|rss|atom|json|txt|png|jpe?g|gif|webp|svg)$/i
+
+  function canPrefetch (a) {
+    if (!a || !a.getAttribute) return ''
+    var raw = a.getAttribute('href')
+    if (!raw || raw.charAt(0) === '#' || raw.indexOf('javascript:') === 0 || raw.indexOf('mailto:') === 0 || raw.indexOf('tel:') === 0) return ''
+    if (a.target && a.target !== '' && a.target !== '_self') return ''
+    if (a.hasAttribute('download')) return ''
+    try {
+      var url = new URL(a.href, location.href)
+      if (url.origin !== location.origin) return ''
+      if (url.pathname.indexOf('/tools/') !== -1) return ''
+      if (skipExtRe.test(url.pathname)) return ''
+      if (url.pathname === location.pathname && url.search === location.search) return ''
+      return url.href
+    } catch (e) {
+      return ''
+    }
+  }
+
+  document.addEventListener('pointerenter', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+    var href = canPrefetch(a)
+    if (!href || prefetched.has(href) || prefetched.size >= 20) return
+    clearTimeout(timer)
+    activeHref = href
+    timer = setTimeout(function () {
+      if (activeHref !== href || prefetched.has(href)) return
+      try {
+        var targetUrl = new URL(href, location.href)
+        if (targetUrl.pathname === location.pathname && targetUrl.search === location.search) return
+      } catch (err) { return }
+      prefetched.add(href)
+      var link = document.createElement('link')
+      link.rel = 'prefetch'
+      link.as = 'document'
+      link.href = href
+      document.head.appendChild(link)
+    }, 65)
+  }, true)
+
+  document.addEventListener('pointerleave', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+    if (a && timer) {
+      clearTimeout(timer)
+      activeHref = ''
+    }
+  }, true)
+
+  document.addEventListener('pjax:send', function () {
+    if (timer) {
+      clearTimeout(timer)
+      timer = 0
+    }
+    activeHref = ''
+  })
+})()
+
+// Speculation Rules API：仅对 PJAX 排除的整页导航路径（/tools/*）启用后台预渲染，避免与 PJAX 重复请求
+;(function () {
+  if (typeof HTMLScriptElement !== 'function' || typeof HTMLScriptElement.supports !== 'function' || !HTMLScriptElement.supports('speculationrules')) return
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+  if (conn && (conn.saveData || (conn.effectiveType && /2g/.test(conn.effectiveType)))) return
+  var ruleScript = document.createElement('script')
+  ruleScript.type = 'speculationrules'
+  ruleScript.textContent = JSON.stringify({
+    prerender: [{
+      where: {
+        and: [
+          { href_matches: '/tools/*' },
+          { not: { href_matches: '/tools/README.md' } },
+          { not: { selector_matches: '[target="_blank"],[download]' } }
+        ]
+      },
+      eagerness: 'moderate'
+    }]
+  })
+  document.head.appendChild(ruleScript)
+})()</script><script>;(function () {
+  var bszUrl = '//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  var loaded = false;
+  function loadBsz () {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-pjax', '');
+    s.src = bszUrl;
+    document.body.appendChild(s);
+  }
+  function scheduleBsz () {
+    if ('requestIdleCallback' in window) requestIdleCallback(loadBsz, { timeout: 1500 });
+    else setTimeout(loadBsz, 200);
+  }
+  window.addEventListener('rt:first-paint-ready', scheduleBsz, { once: true });
+  if (document.readyState === 'complete') scheduleBsz();
+  else window.addEventListener('load', scheduleBsz, { once: true });
+})(); </script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="is-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span> 数据库加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"></div></div><hr><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.90749754.js" defer="defer"></script></div></div></body></html>

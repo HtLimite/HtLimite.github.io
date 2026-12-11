@@ -1408,8 +1408,8 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
     
     (function() {
       const init = () => {
-        const container = document.getElementById('xmind-yas1t1l');
-        const msgBox = document.getElementById('xmind-yas1t1l-msg');
+        const container = document.getElementById('xmind-7mr1eac');
+        const msgBox = document.getElementById('xmind-7mr1eac-msg');
         
         // 检查库是否加载
         if (typeof XMindEmbedViewer === 'undefined') {
@@ -1426,7 +1426,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
         function runViewer() {
           // 2. 初始化 Viewer
           const viewer = new XMindEmbedViewer({
-            el: '#xmind-yas1t1l',
+            el: '#xmind-7mr1eac',
             region: 'cn', //  {
               if (!res.ok) {
                 throw new Error('HTTP ' + res.status + ' ' + res.statusText);
@@ -1445,7 +1445,7 @@ Canal 接收并解析这些 binlog 变更事件，分发给下游消费端。
       };
 
       const safeInit = () => {
-        const container = document.getElementById('xmind-yas1t1l');
+        const container = document.getElementById('xmind-7mr1eac');
         if (!container || container.dataset.xmindLoaded === '1') return;
         container.dataset.xmindLoaded = '1';
         init();
@@ -1879,6 +1879,236 @@ function selectionExport(ids) &#123;  if (!Array.isArray(ids) || ids.length === 
         <tag>接口设计</tag>
         <tag>数据导出</tag>
         <tag>前端</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错</title>
+    <url>/posts/681699f9/</url>
+    <content><![CDATA[白屏并非单一异常。理解原生 JS、React Fiber、Vue 组件父链与 Windows SEH 的故障传播和恢复机制。
+
+
+原生 JS &#x2F; HTML：异常的本质是控制流转移同步 throw 沿函数调用栈传播，直到找到有效 catch。栈已经退出之后，原来的 try 不能接住未来独立回调中的异常。Promise 拒绝沿 Promise 链传播，而不是穿越时间回到早先的调用栈。
+try &#123;  setTimeout(() =&gt; &#123;    throw new Error(&#x27;timer failed&#x27;)  &#125;, 0)&#125; catch (error) &#123;  // 捕获不到：定时器回调在之后的任务执行&#125;
+
+应在回调内部捕获，或返回 Promise 并在调用端 await&#x2F;catch。原生 addEventListener 不会自动等待事件回调返回的 Promise。
+DOM 父子关系不等于 JS 调用关系。子元素事件中的 throw 不会自动沿 DOM 树查找 catch。原生可以自行封装执行与恢复：
+function renderBoundary(container, render, fallback) &#123;  try &#123;    container.replaceChildren(render())  &#125; catch (error) &#123;    console.error(error)    container.replaceChildren(fallback(error))  &#125;&#125;
+
+render 和 fallback 应返回 DOM 节点。这仅覆盖当前同步调用。若要实现 DOM 父链异常传播，可在捕获后主动派发 bubbles: true 的 CustomEvent，由父级监听、stopPropagation 并展示备用 UI；跨 Shadow DOM 时还要考虑 composed。这不是浏览器自动传播 JS 异常的能力。
+浏览器原生监控 APIwindow.addEventListener(&#x27;error&#x27;, event =&gt; &#123;  if (event instanceof ErrorEvent) &#123;    console.error(&#x27;runtime&#x27;, event.error ?? event.message)  &#125; else &#123;    console.error(&#x27;resource&#x27;, event.target)  &#125;&#125;, true)window.addEventListener(&#x27;unhandledrejection&#x27;, event =&gt; &#123;  console.error(&#x27;rejection&#x27;, event.reason)&#125;)
+
+
+
+
+API
+能观察的错误
+
+
+
+try&#x2F;catch
+同步范围的异常，或 await 的拒绝
+
+
+window.onerror &#x2F; error
+未捕获的脚本运行时错误
+
+
+捕获阶段 error
+还可观察许多不冒泡的资源错误
+
+
+unhandledrejection
+未处理的 Promise 拒绝
+
+
+img&#x2F;script 的 error
+对应资源加载失败
+
+
+全局监控用于观测和上报，不能自动恢复中断的函数，也无法自动确定应替换哪个 DOM 区域。跨源错误细节可能受限制；实际系统应脱敏、限流和去重。
+DOM 自定义事件构造错误边界&lt;header&gt;导航正常&lt;/header&gt;&lt;section id=&quot;boundary&quot;&gt;&lt;button id=&quot;action&quot;&gt;触发错误&lt;/button&gt;&lt;/section&gt;&lt;footer&gt;页脚正常&lt;/footer&gt;&lt;script&gt;  const boundary = document.querySelector(&#x27;#boundary&#x27;)  const action = document.querySelector(&#x27;#action&#x27;)  boundary.addEventListener(&#x27;component-error&#x27;, event =&gt; &#123;    event.stopPropagation()    console.error(event.detail)    const fallback = document.createElement(&#x27;p&#x27;)    fallback.textContent = &#x27;局部加载失败，请刷新重试&#x27;    boundary.replaceChildren(fallback)  &#125;)  function guarded(element, fn) &#123;    return async (...args) =&gt; &#123;      try &#123; await fn(...args) &#125;      catch (error) &#123;        element.dispatchEvent(new CustomEvent(&#x27;component-error&#x27;, &#123;          detail: error, bubbles: true, composed: true        &#125;))      &#125;    &#125;  &#125;  action.addEventListener(&#x27;click&#x27;, guarded(action, async () =&gt; &#123;    throw new Error(&#x27;component failed&#x27;)  &#125;))&lt;/script&gt;
+
+guarded 捕获同步 throw 和返回的 Promise 拒绝，无法捕获未返回的独立异步工作。元素脱离原 DOM 树后事件也无法冒泡到原边界。使用 textContent 避免将异常消息当作 HTML 解释。
+React ErrorBoundary：Fiber 树上的异常边界
+React 没有可直接从 react 导入的通用 ErrorBoundary。实现原生边界需使用类组件，内部子组件可以是函数组件。
+import &#123; Component &#125; from &#x27;react&#x27;class ErrorBoundary extends Component &#123;  state = &#123; failed: false &#125;  static getDerivedStateFromError() &#123;    return &#123; failed: true &#125;  &#125;  componentDidCatch(error, info) &#123;    console.error(error, info.componentStack)  &#125;  render() &#123;    if (this.state.failed) &#123;      return &lt;button onClick=&#123;() =&gt; this.setState(&#123; failed: false &#125;)&#125;&gt;        加载失败，重试      &lt;/button&gt;    &#125;    return this.props.children  &#125;&#125;// &lt;ErrorBoundary&gt;&lt;Dashboard /&gt;&lt;/ErrorBoundary&gt;
+
+
+
+
+核心 API
+职责
+
+
+
+getDerivedStateFromError
+render 阶段纯状态计算，决定 fallback
+
+
+componentDidCatch
+commit 阶段记录错误和组件栈
+
+
+createRoot 的 onCaughtError &#x2F; onUncaughtError &#x2F; onRecoverableError
+React 19+ 错误观测
+
+
+两个生命周期并非每个组件默认实现的能力。React 通过类组件实现的指定方法识别边界。仅使用 componentDidCatch 来修改 fallback 状态属于旧式做法，不推荐。
+以 React 19.2 固定源码为阅读基线：渲染工作循环捕获异常，throwException 沿 Fiber.return 寻找祖先类组件，识别可处理错误的边界；设置 ShouldCapture 等标记、创建 CaptureUpdate，回退失败的渲染工作并重新调度边界。commit 阶段同步异常走 captureCommitPhaseError 等路径。若未找到可处理的边界，未捕获的渲染异常可能导致根内容卸载。
+Fiber 是逻辑组件工作树，而不是 DOM 树。
+为什么普通 try&#x2F;catch 不够？
+function Parent() &#123;  try &#123;    return &lt;Child /&gt;  &#125; catch (error) &#123;    return &lt;div&gt;Fallback&lt;/div&gt;  &#125;&#125;
+
+JSX 在这里创建 React Element，不立即执行 Child 函数。真正的子组件调用由渲染器之后执行，此时 Parent 的 try 已经退出。框架必须掌握执行权才能按照组件关系进行隔离。
+react-error-boundary 的本质
+第三方库仍然使用类组件边界，Context 提供边界状态与重置操作，Hook 把已捕获的异步错误转换为渲染阶段异常。最小核心：
+import &#123; useState &#125; from &#x27;react&#x27;function useThrowError() &#123;  const [state, setState] = useState(&#123; failed: false, error: null &#125;)  if (state.failed) throw state.error  return error =&gt; setState(&#123; failed: true, error &#125;)&#125;function LoadButton() &#123;  const reportError = useThrowError()  async function load() &#123;    try &#123;      const response = await fetch(&#x27;/api/data&#x27;)      if (!response.ok) throw new Error(&#x27;HTTP &#x27; + response.status)      await response.json()    &#125; catch (error) &#123;      reportError(error)    &#125;  &#125;  return &lt;button onClick=&#123;load&#125;&gt;加载&lt;/button&gt;&#125;
+
+仍须在 LoadButton 外部设置 ErrorBoundary。setState 触发重新渲染，再 throw state.error，最后由 React 原生边界接住。改变的是错误执行上下文，并非增加了 JS 捕获能力。 使用第三方库时，可以直接使用其 ErrorBoundary 和 useErrorBoundary，不必自己写类组件。
+普通事件处理器、独立定时器、未受框架管理的 Promise 拒绝、服务端渲染、边界自身异常都不属于该边界的常规捕获范围。transition 等 API 有专门的错误传播规则，应按相应官方文档判断，不宜概括成所有异步均无法捕获。
+展开 Fiber 捕获、状态更新和回退下面是普通渲染错误的架构伪代码，省略 Suspense、并发调度、lane 与重试细节。React 19.2 固定源码中的工作循环、throwException、捕获更新与 unwind 对应这些职责。
+function findBoundary(fiber) &#123;  while (fiber) &#123;    if (fiber.tag === ClassComponent &amp;&amp;        !(fiber.flags &amp; DidCapture)) &#123;      const derived = typeof fiber.type.getDerivedStateFromError === &#x27;function&#x27;      const caught = typeof fiber.stateNode?.componentDidCatch === &#x27;function&#x27;      if (derived || (caught &amp;&amp; !legacyBoundaryAlreadyFailed(fiber))) &#123;        return fiber      &#125;    &#125;    fiber = fiber.return  &#125;  return null&#125;function captureRenderError(source, rootFiber, error) &#123;  source.flags |= Incomplete  const boundary = findBoundary(source.return)  const target = boundary || rootFiber  target.flags |= ShouldCapture  const derive = boundary?.type.getDerivedStateFromError  enqueueCapturedUpdate(target, &#123;    tag: CaptureUpdate,    payload: boundary      ? (typeof derive === &#x27;function&#x27; ? () =&gt; derive(error) : null)      : &#123; element: null &#125;,    callback: boundary      ? () =&gt; boundary.stateNode?.componentDidCatch?.(          error, &#123; componentStack: getComponentStack(error) &#125;)      : null  &#125;)  return unwindToCapture(source)&#125;function unwindToCapture(source) &#123;  for (let fiber = source; fiber; fiber = fiber.return) &#123;    // 真实 unwind 还需恢复上下文并清理失败工作    if (fiber.flags &amp; ShouldCapture) &#123;      fiber.flags = (fiber.flags &amp; ~ShouldCapture) | DidCapture      return fiber    &#125;  &#125;  return null&#125;
+
+enqueueCapturedUpdate 表示将捕获更新加入工作队列，getComponentStack 和 legacyBoundaryAlreadyFailed 为内部职责占位；payload 在 render 阶段计算状态，callback 在 commit 阶段调用。回退后重新处理边界，render 选择备用 UI。提交阶段错误有 captureCommitPhaseError 路径，从适当已挂载祖先搜索处理者。参阅 ReactFiberWorkLoop.js、ReactFiberThrow.js、ReactFiberUnwindWork.js、ReactFiberClassUpdateQueue.js。本次未能重新完整读取固定版本原始文件，以上不是逐行源码转录；公开行为以 React 官方 API 文档为准。
+Context 传递边界状态与重置方法，不捕获错误。第三方 Hook 的关键是 useState 保存异常后在 render 中 throw；重置边界会重新挂载被替换的子树，但不能自动修复接口故障。
+Vue 错误边界：组件父链与响应式降级Vue 3 用 onErrorCaptured（Options API 中是 errorCaptured）捕获后代组件错误，结合响应式状态实现 fallback，无需类组件。
+&lt;script setup&gt;import &#123; ref, onErrorCaptured &#125; from &#x27;vue&#x27;const failed = ref(false)onErrorCaptured((error, instance, info) =&gt; &#123;  console.error(error, info)  failed.value = true  return false&#125;)&lt;/script&gt;&lt;template&gt;  &lt;div v-if=&quot;failed&quot;&gt;    &lt;p&gt;组件加载失败&lt;/p&gt;    &lt;button @click=&quot;failed = false&quot;&gt;重试&lt;/button&gt;  &lt;/div&gt;  &lt;slot v-else /&gt;&lt;/template&gt;
+
+底层 runtime-core&#x2F;errorHandling.ts：
+
+callWithErrorHandling：用 try&#x2F;catch 包装框架控制的函数执行。
+callWithAsyncErrorHandling：进一步处理该函数返回的 Promise 拒绝。
+handleError：沿 instance.parent 遍历祖先组件的捕获钩子（内部 ec），根据规则继续交给全局处理器。
+
+返回 false 会停止该异常向上传播，包括不再通知 app.config.errorHandler。如需全局上报，应在边界记录或保留传播。Vue 能处理框架管理的渲染、事件处理器、生命周期、watch 等场景，但不会自动接管所有独立原生定时器或未返回的 Promise。
+app.config.errorHandler = (error, instance, info) =&gt; &#123;  console.error(&#x27;Vue error&#x27;, error, info)&#125;
+
+全局 handler 不是全局 fallback。不要在错误状态下继续渲染已经失败的子树；重试应修复失败原因。Vue 错误后的具体表现依赖错误位置、运行模式及配置，不可一概等同于 React 根卸载。
+
+
+
+对比
+React
+Vue 3
+
+
+
+捕获
+渲染&#x2F;提交循环
+函数执行包装
+
+
+传播路径
+Fiber.return
+instance.parent
+
+
+局部 API
+getDerivedStateFromError &#x2F; componentDidCatch
+onErrorCaptured
+
+
+更新
+CaptureUpdate、重新渲染
+响应式状态、条件渲染
+
+
+传播控制
+找最近有效边界
+返回 false 停止传播
+
+
+全局监控
+createRoot 错误回调
+app.config.errorHandler
+
+
+Vue 错误捕获函数的具体实现function callWithErrorHandling(fn, instance, type, args = []) &#123;  try &#123; return fn(...args) &#125;  catch (error) &#123; handleError(error, instance, type) &#125;&#125;function callWithAsyncErrorHandling(fn, instance, type, args = []) &#123;  const result = callWithErrorHandling(fn, instance, type, args)  if (result &amp;&amp; typeof result.then === &#x27;function&#x27; &amp;&amp;      typeof result.catch === &#x27;function&#x27;) &#123;    result.catch(error =&gt; handleError(error, instance, type))  &#125;  return result&#125;function handleError(error, instance, type) &#123;  if (instance) &#123;    const exposed = instance.proxy    let parent = instance.parent    while (parent) &#123;      for (const hook of parent.ec || []) &#123;        if (hook(error, exposed, type) === false) return      &#125;      parent = parent.parent    &#125;    const handler = instance.appContext.config.errorHandler    if (handler) &#123;      callWithErrorHandling(handler, null, &#x27;app errorHandler&#x27;,        [error, exposed, type])      return    &#125;  &#125;  console.error(error)&#125;
+
+这是单回调教学路径。实际 Vue 支持回调数组、生命周期包装、错误信息转换、依赖追踪控制、开发模式抛错和生产配置等；console.error 不是所有环境的默认行为。onErrorCaptured 注册到当前实例的 ec 集合，处理后代而不是自身错误；同步 return false 才停止传播，async hook 返回 Promise.resolve(false) 不等价。停止传播不表示原函数从失败位置继续执行。
+Windows 原生异常：更底层的故障边界Win32&#x2F;C++ 的 SEH（Structured Exception Handling）可处理硬件和软件异常。CPU&#x2F;MMU 发现访问故障后，操作系统先尝试处理（例如正常缺页）；无法合法解决时，可能向应用分发异常。软件还可以通过 RaiseException 主动产生异常。
+#include &lt;windows.h&gt;#include &lt;cstdio&gt;int main() &#123;    __try &#123;        RaiseException(0xE0000001, 0, 0, nullptr);    &#125; __except (GetExceptionCode() == 0xE0000001                ? EXCEPTION_EXECUTE_HANDLER                : EXCEPTION_CONTINUE_SEARCH) &#123;        std::puts(&quot;caught&quot;);    &#125;&#125;
+
+这是 MSVC 扩展而非标准 C++ try&#x2F;catch。示例仅捕获自定义软件异常，不建议捕获所有访问冲突后强行继续运行。
+Windows x64 使用 .pdata、.xdata、RUNTIME_FUNCTION、UNWIND_INFO 等元数据查找异常处理器与展开调用栈。EXCEPTION_RECORD 和 CONTEXT 保存异常及执行上下文。异常码如 0xC0000005（访问冲突）、0xC0000094（整数除零）、0xC00000FD（栈溢出）分别代表不同系统异常。
+内存破坏或进程崩溃时，更可靠的故障隔离通常是独立进程的虚拟地址空间与故障后的重建。JS throw 并不意味着每次都触发 CPU 硬件异常；两者的共同思想是控制流转移、寻找处理者、决定恢复或终止。
+异常搜索与栈展开搜索阶段查找可处理异常的帧；选定处理器后，展开阶段恢复栈与寄存器并执行必要清理。SEH 过滤器可返回 EXCEPTION_CONTINUE_SEARCH、EXCEPTION_EXECUTE_HANDLER 或 EXCEPTION_CONTINUE_EXECUTION。最后一种仅适用于可继续的异常且实际状态已修复的情况。调试器、VEH、帧式处理存在更复杂的分支，不能将组件隔离与进程级内存隔离等同。
+白屏治理：错误、资源、渲染与性能
+白屏是用户可见的现象，不是一种异常类型。
+
+
+
+故障
+现象
+合适处理层
+
+
+
+入口 JS &#x2F; 动态 chunk 加载失败
+应用未启动、路由加载失败
+HTML 兜底、资源版本策略
+
+
+组件渲染异常
+局部内容消失、应用卸载
+框架错误边界
+
+
+接口 &#x2F; Promise 拒绝
+业务区域加载失败
+请求层、业务错误状态
+
+
+CSS、遮罩、启动状态错误
+DOM 存在但不可见
+样式与状态排查
+
+
+长任务、无限循环、微任务饥饿
+页面无响应
+性能治理、任务切分、Worker
+
+
+渲染进程崩溃、OOM
+整页失效
+进程级恢复
+
+
+HTML 层：框架启动之前的兜底入口脚本未加载时，组件错误边界尚不存在。初始 HTML 应提供独立可见的加载状态，并在实际首屏准备完成后移除。示例中 bootstrap 是项目自行实现的首屏就绪契约：
+&lt;p id=&quot;startup&quot; role=&quot;status&quot;&gt;正在加载应用…&lt;/p&gt;&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot;&gt;  const status = document.getElementById(&#x27;startup&#x27;)  try &#123;    const &#123; bootstrap &#125; = await import(&#x27;/assets/bootstrap.js&#x27;)    await bootstrap()    status.remove()  &#125; catch (error) &#123;    console.error(error)    status.textContent = &#x27;应用加载失败，请刷新重试。&#x27;  &#125;&lt;/script&gt;&lt;noscript&gt;请启用 JavaScript 后访问。&lt;/noscript&gt;
+
+生产环境需要配合构建工具和 CSP；React root.render 返回不等于首屏已经提交，Vue mount&#x2F;nextTick 也不代表外部资源全部就绪。超时监控可以帮助启动失败检测，但主线程真正卡死时，同线程定时器也不能运行。
+长任务与微任务饥饿详见 JavaScript 异步与事件循环。错误边界不能处理没有抛出异常的调度饥饿。
+工程治理要点
+HTML 层负责初始 UI 和启动失败提示；应用根负责最后的 fallback，路由、独立表格、图表、编辑器等负责局部隔离。无需给所有组件添加边界。
+资源使用内容哈希，合理设置 HTML 缓存，保留必要的旧版本 chunk，避免旧 HTML 引用已经删除的静态文件。重载重试必须有上限。
+日志记录应用版本、路由、异常堆栈、资源 URL 与首屏状态，避免记录敏感凭据。
+验收分别模拟入口阻断、子组件抛错、接口拒绝、动态导入失败、CSS 隐藏和长任务，检查用户是否得到实际反馈，不以 console 有日志代替 UI 验证。
+
+权威资料与源码
+ECMAScript 2026 正式规范 · 持续更新的编辑草案（查阅时标题为 ECMAScript 2027，不代表 2027 正式版已发布）
+WHATWG HTML：Event loops · Timers · DOM · Fetch
+Vue nextTick · scheduler.ts · errorHandling.ts · onErrorCaptured
+React Component &#x2F; ErrorBoundary · createRoot · React reconciler v19.2.0 固定源码目录 · react-error-boundary
+Node.js Event Loop · process.nextTick
+Microsoft Win32 SEH · x64 异常处理
+
+相关阅读
+专题总览
+JavaScript 异步与事件循环：从 Task、微任务到 Promise
+Vue nextTick 与组件更新：从响应式依赖到调度器
+原有事件循环笔记
+浏览器渲染原理
+
+]]></content>
+      <categories>
+        <category>前端与多端</category>
+      </categories>
+      <tags>
+        <tag>JS</tag>
+        <tag>Vue</tag>
+        <tag>React</tag>
+        <tag>前端工程化</tag>
       </tags>
   </entry>
   <entry>
@@ -2422,6 +2652,463 @@ example 是示意值，实际检查时替换成已经生成的文件名和短链
       </tags>
   </entry>
   <entry>
+    <title>JavaScript 异步与事件循环：从 Task、微任务到 Promise</title>
+    <url>/posts/4aec57a2/</url>
+    <content><![CDATA[从执行上下文、任务队列、微任务检查点到 Promise 与 await，理解异步的底层调度。
+
+
+先分清四个层次
+
+
+
+层次
+核心职责
+代表机制
+
+
+
+操作系统
+调度线程、处理 I&#x2F;O、隔离进程
+虚拟内存、系统调用、SEH
+
+
+JavaScript 引擎
+实现语言执行语义
+执行上下文、Promise Jobs、throw
+
+
+宿主环境
+协调外部工作与任务
+浏览器事件循环、Node.js&#x2F;libuv
+
+
+UI 框架
+管理组件、更新和异常
+React Fiber、Vue Scheduler
+
+
+ECMAScript 定义 Promise、async&#x2F;await、执行上下文与异常语义；WHATWG HTML 定义浏览器的事件循环、Task、Microtask 和渲染机会。DOM、Fetch 分别由相关 Web 标准定义。Node.js 则使用自己的宿主调度规则。
+同一 JS Agent 内的普通同步代码通常运行至完成；其他排队的回调不能任意插入当前执行流程。但浏览器是多进程、多线程的系统，网络、合成等工作可以并发进行，Web Worker 还可以拥有独立执行代理。不要把 JS 主线程串行执行误解为浏览器只有一个线程，也不要把每个标签页必然独占一个进程当成标准保证。
+事件循环：本质是任务调度
+函数执行时建立执行上下文，调用栈按后进先出管理它们。宿主无需让主线程原地等待网络或计时条件；条件满足后，再调度相关工作。
+简化教学模型：
+while (true) &#123;  const task = selectRunnableTask()  if (task) &#123;    execute(task)    performMicrotaskCheckpoint()  &#125;  // 宿主根据规范安排其他工作&#125;
+
+微任务检查点持续处理队列中的微任务，包括执行期间新增的微任务，直到队列清空。检查点也可能发生在规范指定的其他脚本或回调结束位置，而非只有普通 Task 结束时。
+展开 performMicrotaskCheckpoint：微任务检查点的具体实现performMicrotaskCheckpoint 并不是 JS 对外暴露的函数，而是 WHATWG HTML 规范定义的宿主内部算法。
+最小核心只有一个循环：
+function performMicrotaskCheckpoint() &#123;  while (microtaskQueue.length &gt; 0) &#123;    const microtask = microtaskQueue.shift()    microtask()  &#125;&#125;
+
+但这个模型没有考虑检查点重入、错误报告及收尾工作。按当前 HTML 规范的步骤转写成更完整的伪代码：
+function performMicrotaskCheckpoint(loop) &#123;  if (loop.performingCheckpoint) return  loop.performingCheckpoint = true  while (loop.microtaskQueue.length &gt; 0) &#123;    const task = loop.microtaskQueue.shift()    loop.currentlyRunningTask = task    runTaskSteps(task) // 按该任务自身的规范语义执行    loop.currentlyRunningTask = null  &#125;  for (const settings of loop.responsibleSettings) &#123;    notifyRejectedPromises(settings.globalObject)  &#125;  cleanupIndexedDBTransactions()  clearKeptObjects() // 对应 ECMAScript ClearKeptObjects  loop.performingCheckpoint = false  recordCheckpointTiming()&#125;
+
+以上是规范算法的教学转写，不是浏览器引擎的可调用 API。runTaskSteps、notifyRejectedPromises 等名称代表内部抽象操作，不是原生 JS 函数。
+
+
+
+步骤
+本质
+
+
+
+performingCheckpoint
+防止回调执行期间再次进入检查点
+
+
+shift
+按队列顺序取出最早的微任务
+
+
+runTaskSteps
+执行任务规定的步骤，包括各自的错误处理语义
+
+
+while
+执行中新增的微任务也继续被清空
+
+
+notifyRejectedPromises
+处理仍未被处理的 Promise 拒绝通知
+
+
+cleanupIndexedDBTransactions
+按 IndexedDB 规范完成相关事务清理
+
+
+clearKeptObjects
+解除 WeakRef 相关的临时保活，不代表立即 GC
+
+
+recordCheckpointTiming
+记录检查点时序信息
+
+
+未处理 Promise 拒绝通知涉及宿主后续安排的任务，并不等同于在此处同步执行所有 unhandledrejection 监听器。
+可以直接运行的原生 JS 模拟以下模拟队列、重入保护及错误报告；故意不模拟 Promise 内部状态、IndexedDB、WeakRef 和宿主实际调度。
+const microtaskQueue = []let performing = falsefunction enqueueMicrotask(fn) &#123;  microtaskQueue.push(fn)&#125;function performMicrotaskCheckpoint() &#123;  if (performing) return  performing = true  try &#123;    while (microtaskQueue.length) &#123;      const fn = microtaskQueue.shift()      try &#123;        fn()      &#125; catch (error) &#123;        console.error(&#x27;microtask error:&#x27;, error)      &#125;    &#125;  &#125; finally &#123;    performing = false  &#125;&#125;enqueueMicrotask(() =&gt; &#123;  console.log(&#x27;A&#x27;)  enqueueMicrotask(() =&gt; console.log(&#x27;C&#x27;))  performMicrotaskCheckpoint() // 重入保护：直接返回  console.log(&#x27;A end&#x27;)&#125;)enqueueMicrotask(() =&gt; console.log(&#x27;B&#x27;))console.log(&#x27;sync&#x27;)performMicrotaskCheckpoint()console.log(&#x27;end&#x27;)// sync -&gt; A -&gt; A end -&gt; B -&gt; C -&gt; end
+
+这段代码使用自己的数组队列，手动调用检查点，不能接管浏览器真正的微任务队列。这里的 try&#x2F;catch 仅模拟直接回调异常报告，原生 Promise reaction 的异常则会使对应 Promise 拒绝。
+防重入标记的意义是：执行 A 时，即使回调间接触发另一次检查点，也不应提前执行 B 和 C；必须先结束 A，再由外层循环继续清空队列。
+事件循环负责决定何时进入检查点；微任务检查点负责持续清空队列；Promise &#x2F; queueMicrotask 等负责按各自的规则安排微任务。 这三者不是同一个机制。
+现代 HTML 标准允许多个任务队列，不同来源的任务之间没有全局 FIFO 保证。当前 Living Standard 还明确包含 rendering task source：渲染更新根据机会安排，并不保证每一个普通任务结束后都绘制一帧。因此“一个宏任务 → 所有微任务 → 必然渲染”只是入门模型。
+
+
+
+API &#x2F; 场景
+执行类型
+
+
+
+普通函数、Promise executor、Array.map 回调
+同步
+
+
+dispatchEvent
+通常同步调用事件监听器
+
+
+setTimeout、setInterval
+定时条件满足后安排 Task
+
+
+用户输入、MessageChannel、网络事件
+宿主 Task
+
+
+Promise.then&#x2F;catch&#x2F;finally
+Promise Reaction Job，浏览器中作为微任务
+
+
+await 后续代码
+异步恢复，通常通过 Promise Job
+
+
+queueMicrotask
+显式微任务
+
+
+MutationObserver
+微任务通知
+
+
+requestAnimationFrame
+更新渲染过程中的回调
+
+
+requestIdleCallback
+空闲调度
+
+
+fetch
+宿主网络操作，结果通过 Promise 暴露
+
+
+Vue nextTick
+当前更新批次完成通知
+
+
+Node process.nextTick
+独立 next tick 队列
+
+
+宏任务（Macrotask）是教学术语，HTML 标准使用 Task。
+一道题理解入队时机console.log(1)setTimeout(() =&gt; console.log(2), 0)Promise.resolve().then(() =&gt; &#123;  console.log(3)  queueMicrotask(() =&gt; console.log(4))&#125;)queueMicrotask(() =&gt; console.log(5))console.log(6)// 1 6 3 5 4 2
+
+
+执行 3 时才把 4 放入队尾，所以 5 在 4 前。判断异步题的核心不是代码写在什么位置，而是什么时候可运行、什么时候入队、进入哪个队列、何时被调度。
+setTimeout(fn, 0) 不代表立即执行，也不始终固定 4ms。HTML 定时器算法在嵌套层级大于 5 且延迟小于 4ms 时才将其提高至 4ms，后台节流、主线程繁忙等还会增加延迟。定时器只能提供等待条件，不能保证准确的回调执行时间。
+Task 入队、选择与执行HTML 中 Task 有任务来源、关联 Document 与执行步骤。宿主选择存在可运行任务的队列，从中取最早的可运行任务；关联 Document 不完全活跃可能导致任务不可运行。来源可共享队列，没有全局 FIFO。以下是确定性教学模型，补齐 selectRunnableTask、execute 与入队；timer 表示已就绪任务，不模拟时钟、渲染和休眠。
+function taskModel(log) &#123;  const queues = new Map()  const microtasks = []  let checking = false  function queueTask(source, run, runnable = () =&gt; true) &#123;    if (!queues.has(source)) queues.set(source, [])    queues.get(source).push(&#123; run, runnable &#125;)  &#125;  function selectRunnableTask() &#123;    for (const queue of queues.values()) &#123;      const i = queue.findIndex(task =&gt; task.runnable())      if (i !== -1) return queue.splice(i, 1)[0]    &#125;    return null  &#125;  function execute(task) &#123;    try &#123; task.run() &#125;    catch (error) &#123; log(error) &#125;  &#125;  function enqueueMicrotask(fn) &#123; microtasks.push(fn) &#125;  function performMicrotaskCheckpoint() &#123;    if (checking) return    checking = true    try &#123;      while (microtasks.length) execute(&#123; run: microtasks.shift() &#125;)    &#125; finally &#123; checking = false &#125;  &#125;  function runOneTurn() &#123;    const task = selectRunnableTask()    if (!task) return false    execute(task)    performMicrotaskCheckpoint()    return true  &#125;  queueTask(&#x27;script&#x27;, () =&gt; &#123;    log(&#x27;script&#x27;)    enqueueMicrotask(() =&gt; &#123;      log(&#x27;micro A&#x27;)      enqueueMicrotask(() =&gt; log(&#x27;micro B&#x27;))    &#125;)  &#125;)  queueTask(&#x27;timer&#x27;, () =&gt; log(&#x27;timer&#x27;))  while (runOneTurn()) &#123;&#125;&#125;taskModel(console.log)
+
+输出：script → micro A → micro B → timer。规范在选中普通 Task、执行并清除 currently running task 后进入检查点；其他脚本清理位置也可触发检查点。空闲时真实宿主可以等待事件，不是忙等。queueMicrotask 直接安排宿主微任务，Promise 则通过 HostEnqueuePromiseJob 入队。两者共享微任务调度，但回调异常处理不同：前者报告运行时异常，后者拒绝派生 Promise。
+主动 dispatchEvent 同步执行监听器；真实用户输入由宿主调度。某些宿主回调结束且 JS 执行上下文栈为空时会进行检查点，不能把所有监听器间的顺序等同于一次同步 dispatchEvent。
+Promise：状态机、订阅与 Job
+Promise 不是线程，也不是异步操作本身。它表示最终结果，通过状态与订阅管理后续处理。
+
+
+
+内部概念
+意义
+
+
+
+[[PromiseState]]
+pending、fulfilled 或 rejected
+
+
+[[PromiseResult]]
+成功结果或拒绝原因
+
+
+[[PromiseFulfillReactions]] &#x2F; [[PromiseRejectReactions]]
+成功或失败的反应记录
+
+
+[[PromiseIsHandled]]
+是否已标记为处理
+
+
+fulfilled&#x2F;rejected 后不能再次改变状态。resolved 和 fulfilled 并非同义：Promise 可以已锁定为跟随另一个仍 pending 的 Promise。注册 pending Promise 的 then 时，回调一般先作为反应记录保存，并不立即进入微任务队列。
+ECMAScript 通过 NewPromiseReactionJob 创建反应任务，由 HostEnqueuePromiseJob 交给宿主调度。
+console.log(&#x27;A&#x27;)new Promise(resolve =&gt; &#123;  console.log(&#x27;B&#x27;) // executor 同步  resolve()&#125;).then(() =&gt; console.log(&#x27;C&#x27;))console.log(&#x27;D&#x27;)// A B D C
+
+Promise 链不是一个微任务：
+Promise.resolve()  .then(() =&gt; console.log(&#x27;A&#x27;))  .then(() =&gt; console.log(&#x27;B&#x27;))queueMicrotask(() =&gt; console.log(&#x27;C&#x27;))// A C B
+
+第二个 then 要等第一个 then 返回的 Promise 完成，才安排后续反应。
+展开 then、settle、Reaction Job 与 thenable 同化then 创建派生 Promise，并按源状态保存反应或安排 Job。Job 调用处理函数，将返回值交给派生 Promise 的 resolve，异常交给 reject。resolve 不一定立即兑现：thenable 的 then 属性读取是同步的，then 函数调用安排为 Job。共享的一次性锁保证 resolve&#x2F;reject 只能生效一次，即使 Promise 仍 pending。
+以下是可运行的教学子模型，使用自己的 jobs 队列，覆盖订阅、兑现&#x2F;拒绝、链式处理、thenable 同化和自解析检查；并非完整 polyfill。对应规范 PerformPromiseThen、TriggerPromiseReactions、NewPromiseReactionJob、NewPromiseResolveThenableJob。省略 SpeciesConstructor、Realm、宿主拒绝跟踪等内部机制。
+function promiseModel(log) &#123;  const jobs = []  function createPromise() &#123;    let state = &#x27;pending&#x27;, result    const reactions = []    const promise = &#123;      then(fulfilled, rejected) &#123;        const next = createPromise()        const reaction = &#123; fulfilled, rejected, next &#125;        if (state === &#x27;pending&#x27;) reactions.push(reaction)        else enqueueReactionJob(reaction)        return next.promise      &#125;    &#125;    function enqueueReactionJob(r) &#123;      jobs.push(() =&gt; &#123;        const handler = state === &#x27;fulfilled&#x27; ? r.fulfilled : r.rejected        try &#123;          if (typeof handler === &#x27;function&#x27;) r.next.resolve(handler(result))          else if (state === &#x27;fulfilled&#x27;) r.next.resolve(result)          else r.next.reject(result)        &#125; catch (error) &#123; r.next.reject(error) &#125;      &#125;)    &#125;    function settle(status, value) &#123;      if (state !== &#x27;pending&#x27;) return      state = status      result = value      for (const r of reactions) enqueueReactionJob(r)      reactions.length = 0    &#125;    function resolvingFunctions() &#123;      let locked = false      return &#123;        resolve(value) &#123;          if (locked) return          locked = true          if (value === promise) &#123;            settle(&#x27;rejected&#x27;, new TypeError(&#x27;self resolution&#x27;))            return          &#125;          let then          try &#123;            if (value !== null &amp;&amp;                (typeof value === &#x27;object&#x27; || typeof value === &#x27;function&#x27;)) &#123;              then = value.then            &#125;          &#125; catch (error) &#123; settle(&#x27;rejected&#x27;, error); return &#125;          if (typeof then !== &#x27;function&#x27;) &#123;            settle(&#x27;fulfilled&#x27;, value)            return          &#125;          jobs.push(() =&gt; &#123;            const pair = resolvingFunctions()            try &#123; then.call(value, pair.resolve, pair.reject) &#125;            catch (error) &#123; pair.reject(error) &#125;          &#125;)        &#125;,        reject(reason) &#123;          if (locked) return          locked = true          settle(&#x27;rejected&#x27;, reason)        &#125;      &#125;    &#125;    return &#123; promise, ...resolvingFunctions() &#125;  &#125;  const source = createPromise()  source.promise.then(value =&gt; &#123;    log(&#x27;A &#x27; + value)    return &#123; then(resolve) &#123; log(&#x27;thenable&#x27;); resolve(2) &#125; &#125;  &#125;).then(value =&gt; log(&#x27;B &#x27; + value))  source.resolve(1)  source.reject(&#x27;ignored&#x27;)  jobs.push(() =&gt; log(&#x27;other job&#x27;))  log(&#x27;sync&#x27;)  while (jobs.length) jobs.shift()()&#125;promiseModel(console.log)
+
+输出：sync → A 1 → other job → thenable → B 2。
+const thenable = &#123;  get then() &#123;    console.log(&#x27;get then&#x27;)    return resolve =&gt; &#123;      console.log(&#x27;call then&#x27;)      resolve(&#x27;value&#x27;)    &#125;  &#125;&#125;Promise.resolve(thenable).then(console.log)console.log(&#x27;sync&#x27;)// get then -&gt; sync -&gt; call then -&gt; value
+
+async&#x2F;await：暂停与恢复控制流async function run() &#123;  console.log(&#x27;A&#x27;)  await 123  console.log(&#x27;B&#x27;)&#125;run()console.log(&#x27;C&#x27;)// A C B
+
+即使 await 的是普通值，后续也异步恢复。可近似理解为 Promise.resolve(123).then(…)，但规范实际描述的是异步执行上下文暂停、恢复与 Promise 反应，而非机械文本替换。
+await 暂停的是当前 async 函数，不是整个 JS 主线程；async 也不是多线程。 耗时的同步计算仍然会阻塞执行线程。
+
+
+
+API
+本质与边界
+
+
+
+Promise.all
+聚合全部成功结果；任一拒绝则拒绝，不取消其他操作
+
+
+Promise.allSettled
+收集所有最终结果
+
+
+Promise.race
+跟随最先 settled 的输入
+
+
+Promise.any
+首个 fulfilled 的结果，否则 AggregateError
+
+
+AbortController
+协作式取消信号，依赖 API 响应
+
+
+fetch 的网络操作由宿主进行；普通 HTTP 404&#x2F;500 不会仅因状态码自动拒绝，应检查 response.ok。网络异常、取消和业务失败应分别处理。
+await 的恢复算法// 引擎抽象算法的伪代码，非公开 APIfunction awaitValue(context, value) &#123;  const promise = intrinsicPromiseResolve(value)  performPromiseThenInternal(    promise,    value =&gt; resume(context, &#123; type: &#x27;normal&#x27;, value &#125;),    reason =&gt; resume(context, &#123; type: &#x27;throw&#x27;, value: reason &#125;)  )  suspend(context)&#125;
+
+intrinsicPromiseResolve 表示内建 Promise 的解析语义；内部反应注册不是读取用户可改写的 .then。suspend 将 async 执行上下文暂停，反应 Job 恢复上下文；拒绝以 throw 完成恢复，所以 await 位置的 try&#x2F;catch 可以捕获。未捕获则拒绝 async 函数返回的 Promise。
+async function load() &#123;  try &#123;    await Promise.reject(new Error(&#x27;failed&#x27;))  &#125; catch (error) &#123;    console.log(&#x27;caught&#x27;, error.message)  &#125; finally &#123;    console.log(&#x27;finally&#x27;)  &#125;&#125;load().then(() =&gt; console.log(&#x27;done&#x27;))console.log(&#x27;sync&#x27;)// sync -&gt; caught failed -&gt; finally -&gt; done
+
+不能断言 await 永远只占一个微任务。顺序 await 在前一个操作完成后启动下一个；Promise.all([loadA(), loadB()]) 先发起两者再聚合结果，并不会创造线程。
+异步不代表让出主线程递归 queueMicrotask 可能使检查点无法结束，从而阻碍普通任务和渲染。ErrorBoundary 无法捕获没有抛出异常的调度饥饿。
+
+
+
+方法
+作用
+
+
+
+await Promise.resolve()、queueMicrotask
+改变微任务时序，不提供普通任务调度机会
+
+
+await nextTick()
+等待 Vue 当前刷新，不保证让出主线程
+
+
+setTimeout(fn, 0)
+提供任务间调度机会，时间不精确
+
+
+scheduler.yield()
+主动让出主线程，需检测支持
+
+
+requestAnimationFrame
+协调渲染时序，不适合塞入大量计算
+
+
+Web Worker
+将适合的计算移至独立执行环境
+
+
+async function yieldToMain() &#123;  if (typeof globalThis.scheduler?.yield === &#x27;function&#x27;) &#123;    await globalThis.scheduler.yield()  &#125; else &#123;    await new Promise(resolve =&gt; setTimeout(resolve, 0))  &#125;&#125;
+
+分块需要实际控制每块耗时；让出主线程也不强制浏览器每个间隙都绘制。
+Node.js 事件循环：相同语言，不同宿主
+Node.js 通过 libuv 实现事件循环，包含 timers、pending callbacks、idle&#x2F;prepare、poll、check、close callbacks 等阶段。setImmediate 主要在 check 阶段执行。Node 20 对应的 libuv 1.45 调整定时器处理时机，不能无条件断言 setImmediate 与 setTimeout(0) 的顺序。
+process.nextTick 与 Vue nextTick 完全不同。CommonJS 顶层典型顺序：
+process.nextTick(() =&gt; console.log(&#x27;nextTick&#x27;))Promise.resolve().then(() =&gt; console.log(&#x27;Promise&#x27;))queueMicrotask(() =&gt; console.log(&#x27;microtask&#x27;))console.log(&#x27;sync&#x27;)// sync -&gt; nextTick -&gt; Promise -&gt; microtask
+
+ESM 顶层模块执行本身在异步上下文中，官方示例的顺序可以为 sync、Promise、microtask、nextTick。不要背诵 process.nextTick 永远优先。当前 Node 文档将其标记为 Legacy，一般可移植场景优先考虑 queueMicrotask。递归 nextTick 同样可能导致 I&#x2F;O 饥饿。
+服务端遇到 uncaughtException 后，不应把继续提供服务当作安全恢复；宜记录必要信息、进行有限的同步清理，并由外部进程管理器重启。
+Node 的回调队列与阶段普通回调边界概念模型：先清空 next tick 队列，再处理 V8 微任务；若微任务新增 next tick 或仍有拒绝处理工作，则继续处理。实际代码见 task_queues.js。这不是 libuv 阶段，也不应套用到正在微任务中运行的 ESM 顶层。顶层 setTimeout(0) 和 setImmediate 的顺序不固定；I&#x2F;O 回调中通常 immediate 更早执行。
+权威资料与源码
+ECMAScript 2026 正式规范 · 持续更新的编辑草案（查阅时标题为 ECMAScript 2027，不代表 2027 正式版已发布）
+WHATWG HTML：Event loops · Timers · DOM · Fetch
+Vue nextTick · scheduler.ts · errorHandling.ts · onErrorCaptured
+React Component &#x2F; ErrorBoundary · createRoot · React reconciler v19.2.0 固定源码目录 · react-error-boundary
+Node.js Event Loop · process.nextTick
+Microsoft Win32 SEH · x64 异常处理
+
+相关阅读
+专题总览
+Vue nextTick 与组件更新：从响应式依赖到调度器
+前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错
+原有事件循环笔记
+浏览器渲染原理
+
+]]></content>
+      <categories>
+        <category>前端与多端</category>
+      </categories>
+      <tags>
+        <tag>JS</tag>
+        <tag>Node.js</tag>
+        <tag>浏览器</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护</title>
+    <url>/posts/ef5a9b13/</url>
+    <content><![CDATA[异步、任务调度、组件更新和错误边界都涉及执行权与控制流。为了完整解释核心算法，原文整理为相互关联的专题，保留本页作为阅读入口。
+
+
+专题阅读路线
+
+
+专题
+核心机制
+
+
+
+JavaScript 异步与事件循环：从 Task、微任务到 Promise
+Task、微任务检查点、Promise、await、Node.js
+
+
+Vue nextTick 与组件更新：从响应式依赖到调度器
+响应式依赖、组件 effect、queueJob、flushJobs、nextTick
+
+
+前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错
+React&#x2F;Vue 错误传播、原生 HTML、Windows SEH、白屏治理
+
+
+先分清四个层次
+
+
+
+层次
+核心职责
+代表机制
+
+
+
+操作系统
+调度线程、处理 I&#x2F;O、隔离进程
+虚拟内存、系统调用、SEH
+
+
+JavaScript 引擎
+实现语言执行语义
+执行上下文、Promise Jobs、throw
+
+
+宿主环境
+协调外部工作与任务
+浏览器事件循环、Node.js&#x2F;libuv
+
+
+UI 框架
+管理组件、更新和异常
+React Fiber、Vue Scheduler
+
+
+ECMAScript 定义 Promise、async&#x2F;await、执行上下文与异常语义；WHATWG HTML 定义浏览器的事件循环、Task、Microtask 和渲染机会。DOM、Fetch 分别由相关 Web 标准定义。Node.js 则使用自己的宿主调度规则。
+同一 JS Agent 内的普通同步代码通常运行至完成；其他排队的回调不能任意插入当前执行流程。但浏览器是多进程、多线程的系统，网络、合成等工作可以并发进行，Web Worker 还可以拥有独立执行代理。不要把 JS 主线程串行执行误解为浏览器只有一个线程，也不要把每个标签页必然独占一个进程当成标准保证。
+调度与渲染
+事件循环决定任务调度时机，Promise 管理最终结果及后续处理，await 暂停并恢复当前异步函数。Vue 的 nextTick 等待当前更新批次完成，而非等待物理屏幕绘制。
+
+故障隔离与恢复
+框架接管组件执行，在逻辑组件树上寻找处理者，再更新状态以提供备用 UI。白屏还可能由资源加载、CSS、长任务及进程失效导致，需要分层治理。
+
+最终记住的核心本质
+
+
+概念
+一句话理解
+
+
+
+同步 &#x2F; 异步
+当前流程完成 &#x2F; 后续处理安排到未来
+
+
+并发 &#x2F; 并行
+时间交叠推进 &#x2F; 同时执行
+
+
+调用栈
+当前执行上下文管理
+
+
+事件循环
+宿主协调任务执行
+
+
+Promise
+状态机 + 订阅 + Job 调度
+
+
+await
+异步执行上下文暂停与恢复
+
+
+nextTick
+等待 Vue 当前批次 DOM 更新
+
+
+React ErrorBoundary
+Fiber 父链查找 + 状态更新 + fallback
+
+
+Vue onErrorCaptured
+组件实例父链通知 + 响应式降级
+
+
+原生 JS &#x2F; HTML
+自行包装执行、确定异常归属、恢复 DOM
+
+
+Windows SEH
+异常分发、处理器查找与栈展开
+
+
+异步的本质是控制执行时机，事件循环的本质是任务调度，异常的本质是控制流转移，错误边界的本质是故障隔离与恢复。
+框架并没有创造新的 JavaScript 异常能力。它们通过掌握组件执行权，将语言与宿主提供的机制组织成一个可调度、可观测、可恢复的 UI 系统。控制反转、责任链式查找、状态驱动、优雅降级，都是这套系统中的具体设计思想。
+相关阅读
+JavaScript 异步与事件循环：从 Task、微任务到 Promise
+Vue nextTick 与组件更新：从响应式依赖到调度器
+前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错
+原有事件循环笔记
+浏览器渲染原理
+
+]]></content>
+      <categories>
+        <category>前端与多端</category>
+      </categories>
+      <tags>
+        <tag>JS</tag>
+        <tag>Vue</tag>
+        <tag>React</tag>
+        <tag>前端工程化</tag>
+        <tag>浏览器</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>会话文件有多少，能读的历史又有多少</title>
     <url>/posts/7d2c7dd5/</url>
     <content><![CDATA[我想从本机的 Agent 对话中整理技术文章。第一次盘点得到的是一份会话目录，里面有标题、时间和归档状态。开始找正文时才发现，同一条会话可能同时出现在当前目录、迁移备份和 SQLite 里。还有一些索引记录仍在，正文文件已经找不到了。
@@ -2817,6 +3504,98 @@ function createConfirmation(&#123; upload, attach, refresh, close, notify &#125;
         <tag>前端</tag>
         <tag>故障排查</tag>
         <tag>附件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Vue nextTick 与组件更新：从响应式依赖到调度器</title>
+    <url>/posts/2f52bad4/</url>
+    <content><![CDATA[状态已经修改，DOM 为什么尚未更新？从响应式依赖、组件更新队列、批量刷新到 nextTick，展开核心算法。
+
+
+Vue nextTick：等待框架当前批次更新
+Vue 响应式数据修改是同步的，组件更新通常批量调度。连续三次写入同一个状态，通常只安排一次该组件的更新任务，渲染时读取最终值。
+&lt;script setup&gt;import &#123; ref, nextTick &#125; from &#x27;vue&#x27;const count = ref(0)async function update() &#123;  count.value++  console.log(document.querySelector(&#x27;#count&#x27;).textContent)  await nextTick()  console.log(document.querySelector(&#x27;#count&#x27;).textContent)&#125;&lt;/script&gt;&lt;template&gt;  &lt;div id=&quot;count&quot;&gt;&#123;&#123; count &#125;&#125;&lt;/div&gt;  &lt;button @click=&quot;update&quot;&gt;更新&lt;/button&gt;&lt;/template&gt;
+
+正常挂载、首次点击、无其他干预时输出 0、1。
+Vue 3 的 scheduler.ts 以 currentFlushPromise 记录当前刷新批次。下面是教学简化的调度器，可直接理解去重和时序：
+const jobs = new Set()const resolved = Promise.resolve()let pending = nullfunction queueJob(job) &#123;  jobs.add(job)  if (!pending) pending = resolved.then(flushJobs)&#125;function flushJobs() &#123;  try &#123;    for (const job of jobs) job()  &#125; finally &#123;    jobs.clear()    pending = null  &#125;&#125;function nextTick(fn) &#123;  const p = pending || resolved  return fn ? p.then(fn) : p&#125;let count = 0function render() &#123;  console.log(&#x27;render&#x27;, count)&#125;for (const n of [1, 2, 3]) &#123;  count = n  queueJob(render)&#125;nextTick(() =&gt; console.log(&#x27;updated&#x27;))console.log(&#x27;sync&#x27;)// sync -&gt; render 3 -&gt; updated
+
+真实调度器还包括任务排序、去重标记、前置和后置任务、错误处理和递归调度。nextTick 不会无条件开启下一轮 Task；先调用再改数据与先改数据再调用，语义也不总相同。
+与普通微任务的顺序假设响应式赋值确实安排组件刷新，且没有其他干扰：
+count.value++nextTick(() =&gt; console.log(&#x27;nextTick&#x27;))Promise.resolve().then(() =&gt; console.log(&#x27;Promise&#x27;))queueMicrotask(() =&gt; console.log(&#x27;microtask&#x27;))setTimeout(() =&gt; console.log(&#x27;timer&#x27;), 0)console.log(&#x27;sync&#x27;)// sync -&gt; Promise -&gt; microtask -&gt; nextTick -&gt; timer
+
+初始微任务队列为 flushJobs、Promise 回调、microtask 回调。nextTick 等待 flushJobs 对应的 Promise 完成，随后才入队，所以它没有固定的特殊优先级。
+
+
+
+API
+等待条件
+
+
+
+Promise.then
+对应 Promise 完成后的异步处理
+
+
+queueMicrotask
+微任务检查点
+
+
+nextTick
+Vue 当前批次更新完成
+
+
+watch 的 flush: ‘post’
+所属组件 DOM 更新后
+
+
+watch 的 flush: ‘sync’
+同步触发，不进行通常的批处理
+
+
+requestAnimationFrame
+后续渲染机会
+
+
+Vue 2 的历史实现还包含 MutationObserver、setImmediate、setTimeout 等兼容降级路径，不能直接当作 Vue 3 的实现。
+DOM 更新不等于屏幕呈现DOM 修改后，浏览器仍可能需要处理样式、布局、绘制和合成。读取布局属性还可能触发同步布局。nextTick 不会等待网络、图片、字体、异步组件或所有动画完成，更不保证物理屏幕已经显示最新一帧。
+await nextTick()requestAnimationFrame(() =&gt; &#123;  // 在浏览器安排的渲染更新过程中执行&#125;)
+
+双 rAF 是跨越渲染机会的常用技巧，但也不是屏幕呈现的严格保证。
+从响应式依赖到组件 effectnextTick 不负责发现状态变化。Vue 通过 track 追踪读取、trigger 通知依赖，组件 render effect 的 scheduler 负责安排更新。下面是普通对象、单层 effect 的最小依赖模型；Vue 当前内部实现还包括 Dep、Link、版本追踪、依赖清理等，不是此 Map&#x2F;Set 模型。
+const targetMap = new WeakMap()let activeEffect = nullfunction track(target, key) &#123;  if (!activeEffect) return  let deps = targetMap.get(target)  if (!deps) targetMap.set(target, deps = new Map())  let effects = deps.get(key)  if (!effects) deps.set(key, effects = new Set())  effects.add(activeEffect)&#125;function trigger(target, key) &#123;  for (const effect of targetMap.get(target)?.get(key) || []) &#123;    if (effect !== activeEffect) effect.scheduler()  &#125;&#125;function reactive(target) &#123;  return new Proxy(target, &#123;    get(obj, key, receiver) &#123;      const value = Reflect.get(obj, key, receiver)      track(obj, key)      return value    &#125;,    set(obj, key, value, receiver) &#123;      const old = Reflect.get(obj, key, receiver)      const ok = Reflect.set(obj, key, value, receiver)      if (ok &amp;&amp; !Object.is(old, value)) trigger(obj, key)      return ok    &#125;  &#125;)&#125;function renderEffect(render, queueJob) &#123;  const effect = &#123;    run() &#123;      activeEffect = effect      try &#123; render() &#125; finally &#123; activeEffect = null &#125;    &#125;,    scheduler() &#123; queueJob(effect.run) &#125;  &#125;  effect.run()  return effect&#125;
+
+ref 的 .value 访问执行类似追踪与触发。真实组件渲染器将 effect 与组件更新任务相连接。
+queueJob、flushJobs、post callbacks 的完整教学模型父组件通常先于子组件更新，便于跳过父级已卸载的子组件。真实 Vue 使用 ID、PRE 等标记、二分插入和后置队列控制顺序。以下模型实现排序、去重、后置回调、刷新期间新增任务及递归限制；遇到错误清理并中止批次。它不覆盖真实 Vue 的 PRE、ALLOW_RECURSE、DISPOSED、Suspense 与错误处理规则。
+function schedulerModel(log) &#123;  const queue = [], queued = new Set(), post = new Set()  let cursor = -1, pending = null  function queueFlush() &#123;    if (!pending) pending = Promise.resolve().then(flushJobs)  &#125;  function queueJob(job) &#123;    if (queued.has(job)) return    queued.add(job)    let i = cursor + 1    while (i &lt; queue.length &amp;&amp; queue[i].id &lt;= job.id) i++    queue.splice(i, 0, job)    queueFlush()  &#125;  function queuePostFlushCb(fn) &#123;    post.add(fn)    queueFlush()  &#125;  function flushJobs() &#123;    const seen = new Map()    function run(fn, key) &#123;      const n = (seen.get(key) || 0) + 1      seen.set(key, n)      if (n &gt; 100) throw new Error(&#x27;recursive update&#x27;)      fn()    &#125;    try &#123;      do &#123;        for (cursor = 0; cursor &lt; queue.length; cursor++) &#123;          const job = queue[cursor]          run(job.run, job)          queued.delete(job)        &#125;        cursor = -1        queue.length = 0        const callbacks = [...post]        post.clear()        for (const fn of callbacks) run(fn, fn)      &#125; while (queue.length || post.size)    &#125; finally &#123;      cursor = -1      queue.length = 0      queued.clear()      post.clear()      pending = null    &#125;  &#125;  function nextTick(fn) &#123;    const p = pending || Promise.resolve()    return fn ? p.then(fn) : p  &#125;  const child = &#123; id: 2, run: () =&gt; log(&#x27;child&#x27;) &#125;  queueJob(child)  queueJob(&#123; id: 1, run: () =&gt; log(&#x27;parent&#x27;) &#125;)  queueJob(child)  queuePostFlushCb(() =&gt; &#123;    log(&#x27;post&#x27;)    queueJob(&#123; id: 3, run: () =&gt; log(&#x27;new job&#x27;) &#125;)  &#125;)  return nextTick(() =&gt; log(&#x27;tick&#x27;))&#125;schedulerModel(console.log)
+
+输出：parent → child → post → new job → tick。nextTick 等待当前刷新 Promise，并非简单加入队尾。
+watch 与 DOM 更新时机&lt;script setup&gt;import &#123; ref, watch, nextTick &#125; from &#x27;vue&#x27;const count = ref(0)const el = ref(null)watch(count, () =&gt; console.log(&#x27;pre&#x27;, el.value?.textContent))watch(count, () =&gt; console.log(&#x27;post&#x27;, el.value?.textContent), &#123; flush: &#x27;post&#x27; &#125;)async function update() &#123;  count.value++  console.log(&#x27;sync&#x27;, el.value.textContent)  await nextTick()  console.log(&#x27;tick&#x27;, el.value.textContent)&#125;&lt;/script&gt;&lt;template&gt;  &lt;span ref=&quot;el&quot;&gt;&#123;&#123; count &#125;&#125;&lt;/span&gt;  &lt;button @click=&quot;update&quot;&gt;更新&lt;/button&gt;&lt;/template&gt;
+
+首次点击预期 sync 0 → pre 0 → post 1 → tick 1。默认 watcher 在所属组件 DOM 更新前执行；post 在其更新后；sync 不进行通常批处理。没有待刷新任务时，先注册 nextTick 回调再改数据，该回调可能早于新刷新。通常先修改状态，再 await nextTick。
+权威资料与源码
+ECMAScript 2026 正式规范 · 持续更新的编辑草案（查阅时标题为 ECMAScript 2027，不代表 2027 正式版已发布）
+WHATWG HTML：Event loops · Timers · DOM · Fetch
+Vue nextTick · scheduler.ts · errorHandling.ts · onErrorCaptured
+React Component &#x2F; ErrorBoundary · createRoot · React reconciler v19.2.0 固定源码目录 · react-error-boundary
+Node.js Event Loop · process.nextTick
+Microsoft Win32 SEH · x64 异常处理
+
+相关阅读
+专题总览
+JavaScript 异步与事件循环：从 Task、微任务到 Promise
+前端异常处理与白屏防护：从 ErrorBoundary 到系统级容错
+原有事件循环笔记
+浏览器渲染原理
+
+]]></content>
+      <categories>
+        <category>前端与多端</category>
+      </categories>
+      <tags>
+        <tag>JS</tag>
+        <tag>Vue</tag>
+        <tag>前端</tag>
       </tags>
   </entry>
   <entry>
@@ -3676,593 +4455,5 @@ CREATE TABLE word_books (  id BIGINT PRIMARY KEY AUTO_INCREMENT,  book_code VARC
       <categories>
         <category>随笔</category>
       </categories>
-  </entry>
-  <entry>
-    <title>从事件循环到错误边界：JavaScript 异步、Vue nextTick 与前端白屏防护</title>
-    <url>/posts/ef5a9b13/</url>
-    <content><![CDATA[为什么 Vue 修改数据后需要 nextTick？为什么 React 子组件抛错会导致根内容卸载？为什么 async 函数仍能卡死页面？这些问题都指向同一个底层模型：谁控制代码的执行时机、错误沿什么路径传播、失败后如何恢复。
-本文从语言规范、浏览器宿主、框架源码和操作系统四层串联 JavaScript 异步、事件循环、Vue nextTick、React&#x2F;Vue 错误边界、HTML 原生兜底及白屏治理。图示和伪代码用于理解机制，而非具体浏览器实现。资料核对日期：2026-12-11。
-
-
-01 · 先分清四个层次
-
-
-
-层次
-核心职责
-代表机制
-
-
-
-操作系统
-调度线程、处理 I&#x2F;O、隔离进程
-虚拟内存、系统调用、SEH
-
-
-JavaScript 引擎
-实现语言执行语义
-执行上下文、Promise Jobs、throw
-
-
-宿主环境
-协调外部工作与任务
-浏览器事件循环、Node.js&#x2F;libuv
-
-
-UI 框架
-管理组件、更新和异常
-React Fiber、Vue Scheduler
-
-
-ECMAScript 定义 Promise、async&#x2F;await、执行上下文与异常语义；WHATWG HTML 定义浏览器的事件循环、Task、Microtask 和渲染机会。DOM、Fetch 分别由相关 Web 标准定义。Node.js 则使用自己的宿主调度规则。
-同一 JS Agent 内的普通同步代码通常运行至完成；其他排队的回调不能任意插入当前执行流程。但浏览器是多进程、多线程的系统，网络、合成等工作可以并发进行，Web Worker 还可以拥有独立执行代理。不要把 JS 主线程串行执行误解为浏览器只有一个线程，也不要把每个标签页必然独占一个进程当成标准保证。
-02 · 事件循环：本质是任务调度
-函数执行时建立执行上下文，调用栈按后进先出管理它们。宿主无需让主线程原地等待网络或计时条件；条件满足后，再调度相关工作。
-简化教学模型：
-while (true) &#123;  const task = selectRunnableTask()  if (task) &#123;    execute(task)    performMicrotaskCheckpoint()  &#125;  // 宿主根据规范安排其他工作&#125;
-
-微任务检查点持续处理队列中的微任务，包括执行期间新增的微任务，直到队列清空。检查点也可能发生在规范指定的其他脚本或回调结束位置，而非只有普通 Task 结束时。
-展开 performMicrotaskCheckpoint：微任务检查点的具体实现performMicrotaskCheckpoint 并不是 JS 对外暴露的函数，而是 WHATWG HTML 规范定义的宿主内部算法。
-最小核心只有一个循环：
-function performMicrotaskCheckpoint() &#123;  while (microtaskQueue.length &gt; 0) &#123;    const microtask = microtaskQueue.shift()    microtask()  &#125;&#125;
-
-但这个模型没有考虑检查点重入、错误报告及收尾工作。按当前 HTML 规范的步骤转写成更完整的伪代码：
-function performMicrotaskCheckpoint(loop) &#123;  if (loop.performingCheckpoint) return  loop.performingCheckpoint = true  while (loop.microtaskQueue.length &gt; 0) &#123;    const task = loop.microtaskQueue.shift()    loop.currentlyRunningTask = task    runTaskSteps(task) // 按该任务自身的规范语义执行    loop.currentlyRunningTask = null  &#125;  for (const settings of loop.responsibleSettings) &#123;    notifyRejectedPromises(settings.globalObject)  &#125;  cleanupIndexedDBTransactions()  clearKeptObjects() // 对应 ECMAScript ClearKeptObjects  loop.performingCheckpoint = false  recordCheckpointTiming()&#125;
-
-以上是规范算法的教学转写，不是浏览器引擎的可调用 API。runTaskSteps、notifyRejectedPromises 等名称代表内部抽象操作，不是原生 JS 函数。
-
-
-
-步骤
-本质
-
-
-
-performingCheckpoint
-防止回调执行期间再次进入检查点
-
-
-shift
-按队列顺序取出最早的微任务
-
-
-runTaskSteps
-执行任务规定的步骤，包括各自的错误处理语义
-
-
-while
-执行中新增的微任务也继续被清空
-
-
-notifyRejectedPromises
-处理仍未被处理的 Promise 拒绝通知
-
-
-cleanupIndexedDBTransactions
-按 IndexedDB 规范完成相关事务清理
-
-
-clearKeptObjects
-解除 WeakRef 相关的临时保活，不代表立即 GC
-
-
-recordCheckpointTiming
-记录检查点时序信息
-
-
-未处理 Promise 拒绝通知涉及宿主后续安排的任务，并不等同于在此处同步执行所有 unhandledrejection 监听器。
-可以直接运行的原生 JS 模拟以下模拟队列、重入保护及错误报告；故意不模拟 Promise 内部状态、IndexedDB、WeakRef 和宿主实际调度。
-const microtaskQueue = []let performing = falsefunction enqueueMicrotask(fn) &#123;  microtaskQueue.push(fn)&#125;function performMicrotaskCheckpoint() &#123;  if (performing) return  performing = true  try &#123;    while (microtaskQueue.length) &#123;      const fn = microtaskQueue.shift()      try &#123;        fn()      &#125; catch (error) &#123;        console.error(&#x27;microtask error:&#x27;, error)      &#125;    &#125;  &#125; finally &#123;    performing = false  &#125;&#125;enqueueMicrotask(() =&gt; &#123;  console.log(&#x27;A&#x27;)  enqueueMicrotask(() =&gt; console.log(&#x27;C&#x27;))  performMicrotaskCheckpoint() // 重入保护：直接返回  console.log(&#x27;A end&#x27;)&#125;)enqueueMicrotask(() =&gt; console.log(&#x27;B&#x27;))console.log(&#x27;sync&#x27;)performMicrotaskCheckpoint()console.log(&#x27;end&#x27;)// sync -&gt; A -&gt; A end -&gt; B -&gt; C -&gt; end
-
-这段代码使用自己的数组队列，手动调用检查点，不能接管浏览器真正的微任务队列。这里的 try&#x2F;catch 仅模拟直接回调异常报告，原生 Promise reaction 的异常则会使对应 Promise 拒绝。
-防重入标记的意义是：执行 A 时，即使回调间接触发另一次检查点，也不应提前执行 B 和 C；必须先结束 A，再由外层循环继续清空队列。
-事件循环负责决定何时进入检查点；微任务检查点负责持续清空队列；Promise &#x2F; queueMicrotask 等负责按各自的规则安排微任务。 这三者不是同一个机制。
-现代 HTML 标准允许多个任务队列，不同来源的任务之间没有全局 FIFO 保证。当前 Living Standard 还明确包含 rendering task source：渲染更新根据机会安排，并不保证每一个普通任务结束后都绘制一帧。因此“一个宏任务 → 所有微任务 → 必然渲染”只是入门模型。
-
-
-
-API &#x2F; 场景
-执行类型
-
-
-
-普通函数、Promise executor、Array.map 回调
-同步
-
-
-dispatchEvent
-通常同步调用事件监听器
-
-
-setTimeout、setInterval
-定时条件满足后安排 Task
-
-
-用户输入、MessageChannel、网络事件
-宿主 Task
-
-
-Promise.then&#x2F;catch&#x2F;finally
-Promise Reaction Job，浏览器中作为微任务
-
-
-await 后续代码
-异步恢复，通常通过 Promise Job
-
-
-queueMicrotask
-显式微任务
-
-
-MutationObserver
-微任务通知
-
-
-requestAnimationFrame
-更新渲染过程中的回调
-
-
-requestIdleCallback
-空闲调度
-
-
-fetch
-宿主网络操作，结果通过 Promise 暴露
-
-
-Vue nextTick
-当前更新批次完成通知
-
-
-Node process.nextTick
-独立 next tick 队列
-
-
-宏任务（Macrotask）是教学术语，HTML 标准使用 Task。
-一道题理解入队时机console.log(1)setTimeout(() =&gt; console.log(2), 0)Promise.resolve().then(() =&gt; &#123;  console.log(3)  queueMicrotask(() =&gt; console.log(4))&#125;)queueMicrotask(() =&gt; console.log(5))console.log(6)// 1 6 3 5 4 2
-
-
-执行 3 时才把 4 放入队尾，所以 5 在 4 前。判断异步题的核心不是代码写在什么位置，而是什么时候可运行、什么时候入队、进入哪个队列、何时被调度。
-setTimeout(fn, 0) 不代表立即执行，也不始终固定 4ms。HTML 定时器算法在嵌套层级大于 5 且延迟小于 4ms 时才将其提高至 4ms，后台节流、主线程繁忙等还会增加延迟。定时器只能提供等待条件，不能保证准确的回调执行时间。
-03 · Promise：状态机、订阅与 Job
-Promise 不是线程，也不是异步操作本身。它表示最终结果，通过状态与订阅管理后续处理。
-
-
-
-内部概念
-意义
-
-
-
-[[PromiseState]]
-pending、fulfilled 或 rejected
-
-
-[[PromiseResult]]
-成功结果或拒绝原因
-
-
-[[PromiseFulfillReactions]] &#x2F; [[PromiseRejectReactions]]
-成功或失败的反应记录
-
-
-[[PromiseIsHandled]]
-是否已标记为处理
-
-
-fulfilled&#x2F;rejected 后不能再次改变状态。resolved 和 fulfilled 并非同义：Promise 可以已锁定为跟随另一个仍 pending 的 Promise。注册 pending Promise 的 then 时，回调一般先作为反应记录保存，并不立即进入微任务队列。
-ECMAScript 通过 NewPromiseReactionJob 创建反应任务，由 HostEnqueuePromiseJob 交给宿主调度。
-console.log(&#x27;A&#x27;)new Promise(resolve =&gt; &#123;  console.log(&#x27;B&#x27;) // executor 同步  resolve()&#125;).then(() =&gt; console.log(&#x27;C&#x27;))console.log(&#x27;D&#x27;)// A B D C
-
-Promise 链不是一个微任务：
-Promise.resolve()  .then(() =&gt; console.log(&#x27;A&#x27;))  .then(() =&gt; console.log(&#x27;B&#x27;))queueMicrotask(() =&gt; console.log(&#x27;C&#x27;))// A C B
-
-第二个 then 要等第一个 then 返回的 Promise 完成，才安排后续反应。
-04 · async&#x2F;await：暂停与恢复控制流async function run() &#123;  console.log(&#x27;A&#x27;)  await 123  console.log(&#x27;B&#x27;)&#125;run()console.log(&#x27;C&#x27;)// A C B
-
-即使 await 的是普通值，后续也异步恢复。可近似理解为 Promise.resolve(123).then(…)，但规范实际描述的是异步执行上下文暂停、恢复与 Promise 反应，而非机械文本替换。
-await 暂停的是当前 async 函数，不是整个 JS 主线程；async 也不是多线程。 耗时的同步计算仍然会阻塞执行线程。
-
-
-
-API
-本质与边界
-
-
-
-Promise.all
-聚合全部成功结果；任一拒绝则拒绝，不取消其他操作
-
-
-Promise.allSettled
-收集所有最终结果
-
-
-Promise.race
-跟随最先 settled 的输入
-
-
-Promise.any
-首个 fulfilled 的结果，否则 AggregateError
-
-
-AbortController
-协作式取消信号，依赖 API 响应
-
-
-fetch 的网络操作由宿主进行；普通 HTTP 404&#x2F;500 不会仅因状态码自动拒绝，应检查 response.ok。网络异常、取消和业务失败应分别处理。
-05 · Vue nextTick：等待框架当前批次更新
-Vue 响应式数据修改是同步的，组件更新通常批量调度。连续三次写入同一个状态，通常只安排一次该组件的更新任务，渲染时读取最终值。
-&lt;script setup&gt;import &#123; ref, nextTick &#125; from &#x27;vue&#x27;const count = ref(0)async function update() &#123;  count.value++  console.log(document.querySelector(&#x27;#count&#x27;).textContent)  await nextTick()  console.log(document.querySelector(&#x27;#count&#x27;).textContent)&#125;&lt;/script&gt;&lt;template&gt;  &lt;div id=&quot;count&quot;&gt;&#123;&#123; count &#125;&#125;&lt;/div&gt;  &lt;button @click=&quot;update&quot;&gt;更新&lt;/button&gt;&lt;/template&gt;
-
-正常挂载、首次点击、无其他干预时输出 0、1。
-Vue 3 的 scheduler.ts 以 currentFlushPromise 记录当前刷新批次。下面是教学简化的调度器，可直接理解去重和时序：
-const jobs = new Set()const resolved = Promise.resolve()let pending = nullfunction queueJob(job) &#123;  jobs.add(job)  if (!pending) pending = resolved.then(flushJobs)&#125;function flushJobs() &#123;  try &#123;    for (const job of jobs) job()  &#125; finally &#123;    jobs.clear()    pending = null  &#125;&#125;function nextTick(fn) &#123;  const p = pending || resolved  return fn ? p.then(fn) : p&#125;let count = 0function render() &#123;  console.log(&#x27;render&#x27;, count)&#125;for (const n of [1, 2, 3]) &#123;  count = n  queueJob(render)&#125;nextTick(() =&gt; console.log(&#x27;updated&#x27;))console.log(&#x27;sync&#x27;)// sync -&gt; render 3 -&gt; updated
-
-真实调度器还包括任务排序、去重标记、前置和后置任务、错误处理和递归调度。nextTick 不会无条件开启下一轮 Task；先调用再改数据与先改数据再调用，语义也不总相同。
-与普通微任务的顺序假设响应式赋值确实安排组件刷新，且没有其他干扰：
-count.value++nextTick(() =&gt; console.log(&#x27;nextTick&#x27;))Promise.resolve().then(() =&gt; console.log(&#x27;Promise&#x27;))queueMicrotask(() =&gt; console.log(&#x27;microtask&#x27;))setTimeout(() =&gt; console.log(&#x27;timer&#x27;), 0)console.log(&#x27;sync&#x27;)// sync -&gt; Promise -&gt; microtask -&gt; nextTick -&gt; timer
-
-初始微任务队列为 flushJobs、Promise 回调、microtask 回调。nextTick 等待 flushJobs 对应的 Promise 完成，随后才入队，所以它没有固定的特殊优先级。
-
-
-
-API
-等待条件
-
-
-
-Promise.then
-对应 Promise 完成后的异步处理
-
-
-queueMicrotask
-微任务检查点
-
-
-nextTick
-Vue 当前批次更新完成
-
-
-watch 的 flush: ‘post’
-所属组件 DOM 更新后
-
-
-watch 的 flush: ‘sync’
-同步触发，不进行通常的批处理
-
-
-requestAnimationFrame
-后续渲染机会
-
-
-Vue 2 的历史实现还包含 MutationObserver、setImmediate、setTimeout 等兼容降级路径，不能直接当作 Vue 3 的实现。
-DOM 更新不等于屏幕呈现DOM 修改后，浏览器仍可能需要处理样式、布局、绘制和合成。读取布局属性还可能触发同步布局。nextTick 不会等待网络、图片、字体、异步组件或所有动画完成，更不保证物理屏幕已经显示最新一帧。
-await nextTick()requestAnimationFrame(() =&gt; &#123;  // 在浏览器安排的渲染更新过程中执行&#125;)
-
-双 rAF 是跨越渲染机会的常用技巧，但也不是屏幕呈现的严格保证。
-06 · 原生 JS &#x2F; HTML：异常的本质是控制流转移同步 throw 沿函数调用栈传播，直到找到有效 catch。栈已经退出之后，原来的 try 不能接住未来独立回调中的异常。Promise 拒绝沿 Promise 链传播，而不是穿越时间回到早先的调用栈。
-try &#123;  setTimeout(() =&gt; &#123;    throw new Error(&#x27;timer failed&#x27;)  &#125;, 0)&#125; catch (error) &#123;  // 捕获不到：定时器回调在之后的任务执行&#125;
-
-应在回调内部捕获，或返回 Promise 并在调用端 await&#x2F;catch。原生 addEventListener 不会自动等待事件回调返回的 Promise。
-DOM 父子关系不等于 JS 调用关系。子元素事件中的 throw 不会自动沿 DOM 树查找 catch。原生可以自行封装执行与恢复：
-function renderBoundary(container, render, fallback) &#123;  try &#123;    container.replaceChildren(render())  &#125; catch (error) &#123;    console.error(error)    container.replaceChildren(fallback(error))  &#125;&#125;
-
-render 和 fallback 应返回 DOM 节点。这仅覆盖当前同步调用。若要实现 DOM 父链异常传播，可在捕获后主动派发 bubbles: true 的 CustomEvent，由父级监听、stopPropagation 并展示备用 UI；跨 Shadow DOM 时还要考虑 composed。这不是浏览器自动传播 JS 异常的能力。
-浏览器原生监控 APIwindow.addEventListener(&#x27;error&#x27;, event =&gt; &#123;  if (event instanceof ErrorEvent) &#123;    console.error(&#x27;runtime&#x27;, event.error ?? event.message)  &#125; else &#123;    console.error(&#x27;resource&#x27;, event.target)  &#125;&#125;, true)window.addEventListener(&#x27;unhandledrejection&#x27;, event =&gt; &#123;  console.error(&#x27;rejection&#x27;, event.reason)&#125;)
-
-
-
-
-API
-能观察的错误
-
-
-
-try&#x2F;catch
-同步范围的异常，或 await 的拒绝
-
-
-window.onerror &#x2F; error
-未捕获的脚本运行时错误
-
-
-捕获阶段 error
-还可观察许多不冒泡的资源错误
-
-
-unhandledrejection
-未处理的 Promise 拒绝
-
-
-img&#x2F;script 的 error
-对应资源加载失败
-
-
-全局监控用于观测和上报，不能自动恢复中断的函数，也无法自动确定应替换哪个 DOM 区域。跨源错误细节可能受限制；实际系统应脱敏、限流和去重。
-07 · React ErrorBoundary：Fiber 树上的异常边界
-React 没有可直接从 react 导入的通用 ErrorBoundary。实现原生边界需使用类组件，内部子组件可以是函数组件。
-import &#123; Component &#125; from &#x27;react&#x27;class ErrorBoundary extends Component &#123;  state = &#123; failed: false &#125;  static getDerivedStateFromError() &#123;    return &#123; failed: true &#125;  &#125;  componentDidCatch(error, info) &#123;    console.error(error, info.componentStack)  &#125;  render() &#123;    if (this.state.failed) &#123;      return &lt;button onClick=&#123;() =&gt; this.setState(&#123; failed: false &#125;)&#125;&gt;        加载失败，重试      &lt;/button&gt;    &#125;    return this.props.children  &#125;&#125;// &lt;ErrorBoundary&gt;&lt;Dashboard /&gt;&lt;/ErrorBoundary&gt;
-
-
-
-
-核心 API
-职责
-
-
-
-getDerivedStateFromError
-render 阶段纯状态计算，决定 fallback
-
-
-componentDidCatch
-commit 阶段记录错误和组件栈
-
-
-createRoot 的 onCaughtError &#x2F; onUncaughtError &#x2F; onRecoverableError
-React 19+ 错误观测
-
-
-两个生命周期并非每个组件默认实现的能力。React 通过类组件实现的指定方法识别边界。仅使用 componentDidCatch 来修改 fallback 状态属于旧式做法，不推荐。
-以 React 19.2 固定源码为阅读基线：渲染工作循环捕获异常，throwException 沿 Fiber.return 寻找祖先类组件，识别可处理错误的边界；设置 ShouldCapture 等标记、创建 CaptureUpdate，回退失败的渲染工作并重新调度边界。commit 阶段同步异常走 captureCommitPhaseError 等路径。若未找到可处理的边界，未捕获的渲染异常可能导致根内容卸载。
-Fiber 是逻辑组件工作树，而不是 DOM 树。
-为什么普通 try&#x2F;catch 不够？
-function Parent() &#123;  try &#123;    return &lt;Child /&gt;  &#125; catch (error) &#123;    return &lt;div&gt;Fallback&lt;/div&gt;  &#125;&#125;
-
-JSX 在这里创建 React Element，不立即执行 Child 函数。真正的子组件调用由渲染器之后执行，此时 Parent 的 try 已经退出。框架必须掌握执行权才能按照组件关系进行隔离。
-react-error-boundary 的本质
-第三方库仍然使用类组件边界，Context 提供边界状态与重置操作，Hook 把已捕获的异步错误转换为渲染阶段异常。最小核心：
-import &#123; useState &#125; from &#x27;react&#x27;function useThrowError() &#123;  const [state, setState] = useState(&#123; failed: false, error: null &#125;)  if (state.failed) throw state.error  return error =&gt; setState(&#123; failed: true, error &#125;)&#125;function LoadButton() &#123;  const reportError = useThrowError()  async function load() &#123;    try &#123;      const response = await fetch(&#x27;/api/data&#x27;)      if (!response.ok) throw new Error(&#x27;HTTP &#x27; + response.status)      await response.json()    &#125; catch (error) &#123;      reportError(error)    &#125;  &#125;  return &lt;button onClick=&#123;load&#125;&gt;加载&lt;/button&gt;&#125;
-
-仍须在 LoadButton 外部设置 ErrorBoundary。setState 触发重新渲染，再 throw state.error，最后由 React 原生边界接住。改变的是错误执行上下文，并非增加了 JS 捕获能力。 使用第三方库时，可以直接使用其 ErrorBoundary 和 useErrorBoundary，不必自己写类组件。
-普通事件处理器、独立定时器、未受框架管理的 Promise 拒绝、服务端渲染、边界自身异常都不属于该边界的常规捕获范围。transition 等 API 有专门的错误传播规则，应按相应官方文档判断，不宜概括成所有异步均无法捕获。
-08 · Vue 错误边界：组件父链与响应式降级Vue 3 用 onErrorCaptured（Options API 中是 errorCaptured）捕获后代组件错误，结合响应式状态实现 fallback，无需类组件。
-&lt;script setup&gt;import &#123; ref, onErrorCaptured &#125; from &#x27;vue&#x27;const failed = ref(false)onErrorCaptured((error, instance, info) =&gt; &#123;  console.error(error, info)  failed.value = true  return false&#125;)&lt;/script&gt;&lt;template&gt;  &lt;div v-if=&quot;failed&quot;&gt;    &lt;p&gt;组件加载失败&lt;/p&gt;    &lt;button @click=&quot;failed = false&quot;&gt;重试&lt;/button&gt;  &lt;/div&gt;  &lt;slot v-else /&gt;&lt;/template&gt;
-
-底层 runtime-core&#x2F;errorHandling.ts：
-
-callWithErrorHandling：用 try&#x2F;catch 包装框架控制的函数执行。
-callWithAsyncErrorHandling：进一步处理该函数返回的 Promise 拒绝。
-handleError：沿 instance.parent 遍历祖先组件的捕获钩子（内部 ec），根据规则继续交给全局处理器。
-
-返回 false 会停止该异常向上传播，包括不再通知 app.config.errorHandler。如需全局上报，应在边界记录或保留传播。Vue 能处理框架管理的渲染、事件处理器、生命周期、watch 等场景，但不会自动接管所有独立原生定时器或未返回的 Promise。
-app.config.errorHandler = (error, instance, info) =&gt; &#123;  console.error(&#x27;Vue error&#x27;, error, info)&#125;
-
-全局 handler 不是全局 fallback。不要在错误状态下继续渲染已经失败的子树；重试应修复失败原因。Vue 错误后的具体表现依赖错误位置、运行模式及配置，不可一概等同于 React 根卸载。
-
-
-
-对比
-React
-Vue 3
-
-
-
-捕获
-渲染&#x2F;提交循环
-函数执行包装
-
-
-传播路径
-Fiber.return
-instance.parent
-
-
-局部 API
-getDerivedStateFromError &#x2F; componentDidCatch
-onErrorCaptured
-
-
-更新
-CaptureUpdate、重新渲染
-响应式状态、条件渲染
-
-
-传播控制
-找最近有效边界
-返回 false 停止传播
-
-
-全局监控
-createRoot 错误回调
-app.config.errorHandler
-
-
-09 · Windows 原生异常：更底层的故障边界Win32&#x2F;C++ 的 SEH（Structured Exception Handling）可处理硬件和软件异常。CPU&#x2F;MMU 发现访问故障后，操作系统先尝试处理（例如正常缺页）；无法合法解决时，可能向应用分发异常。软件还可以通过 RaiseException 主动产生异常。
-#include &lt;windows.h&gt;#include &lt;cstdio&gt;int main() &#123;    __try &#123;        RaiseException(0xE0000001, 0, 0, nullptr);    &#125; __except (GetExceptionCode() == 0xE0000001                ? EXCEPTION_EXECUTE_HANDLER                : EXCEPTION_CONTINUE_SEARCH) &#123;        std::puts(&quot;caught&quot;);    &#125;&#125;
-
-这是 MSVC 扩展而非标准 C++ try&#x2F;catch。示例仅捕获自定义软件异常，不建议捕获所有访问冲突后强行继续运行。
-Windows x64 使用 .pdata、.xdata、RUNTIME_FUNCTION、UNWIND_INFO 等元数据查找异常处理器与展开调用栈。EXCEPTION_RECORD 和 CONTEXT 保存异常及执行上下文。异常码如 0xC0000005（访问冲突）、0xC0000094（整数除零）、0xC00000FD（栈溢出）分别代表不同系统异常。
-内存破坏或进程崩溃时，更可靠的故障隔离通常是独立进程的虚拟地址空间与故障后的重建。JS throw 并不意味着每次都触发 CPU 硬件异常；两者的共同思想是控制流转移、寻找处理者、决定恢复或终止。
-10 · 白屏治理：错误、资源、渲染与性能
-白屏是用户可见的现象，不是一种异常类型。
-
-
-
-故障
-现象
-合适处理层
-
-
-
-入口 JS &#x2F; 动态 chunk 加载失败
-应用未启动、路由加载失败
-HTML 兜底、资源版本策略
-
-
-组件渲染异常
-局部内容消失、应用卸载
-框架错误边界
-
-
-接口 &#x2F; Promise 拒绝
-业务区域加载失败
-请求层、业务错误状态
-
-
-CSS、遮罩、启动状态错误
-DOM 存在但不可见
-样式与状态排查
-
-
-长任务、无限循环、微任务饥饿
-页面无响应
-性能治理、任务切分、Worker
-
-
-渲染进程崩溃、OOM
-整页失效
-进程级恢复
-
-
-HTML 层：框架启动之前的兜底入口脚本未加载时，组件错误边界尚不存在。初始 HTML 应提供独立可见的加载状态，并在实际首屏准备完成后移除。示例中 bootstrap 是项目自行实现的首屏就绪契约：
-&lt;p id=&quot;startup&quot; role=&quot;status&quot;&gt;正在加载应用…&lt;/p&gt;&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;&lt;script type=&quot;module&quot;&gt;  const status = document.getElementById(&#x27;startup&#x27;)  try &#123;    const &#123; bootstrap &#125; = await import(&#x27;/assets/bootstrap.js&#x27;)    await bootstrap()    status.remove()  &#125; catch (error) &#123;    console.error(error)    status.textContent = &#x27;应用加载失败，请刷新重试。&#x27;  &#125;&lt;/script&gt;&lt;noscript&gt;请启用 JavaScript 后访问。&lt;/noscript&gt;
-
-生产环境需要配合构建工具和 CSP；React root.render 返回不等于首屏已经提交，Vue mount&#x2F;nextTick 也不代表外部资源全部就绪。超时监控可以帮助启动失败检测，但主线程真正卡死时，同线程定时器也不能运行。
-异步不代表让出主线程递归 queueMicrotask 可能使检查点无法结束，从而阻碍普通任务和渲染。ErrorBoundary 无法捕获没有抛出异常的调度饥饿。
-
-
-
-方法
-作用
-
-
-
-await Promise.resolve()、queueMicrotask
-改变微任务时序，不提供普通任务调度机会
-
-
-await nextTick()
-等待 Vue 当前刷新，不保证让出主线程
-
-
-setTimeout(fn, 0)
-提供任务间调度机会，时间不精确
-
-
-scheduler.yield()
-主动让出主线程，需检测支持
-
-
-requestAnimationFrame
-协调渲染时序，不适合塞入大量计算
-
-
-Web Worker
-将适合的计算移至独立执行环境
-
-
-async function yieldToMain() &#123;  if (typeof globalThis.scheduler?.yield === &#x27;function&#x27;) &#123;    await globalThis.scheduler.yield()  &#125; else &#123;    await new Promise(resolve =&gt; setTimeout(resolve, 0))  &#125;&#125;
-
-分块需要实际控制每块耗时；让出主线程也不强制浏览器每个间隙都绘制。
-工程治理要点
-HTML 层负责初始 UI 和启动失败提示；应用根负责最后的 fallback，路由、独立表格、图表、编辑器等负责局部隔离。无需给所有组件添加边界。
-资源使用内容哈希，合理设置 HTML 缓存，保留必要的旧版本 chunk，避免旧 HTML 引用已经删除的静态文件。重载重试必须有上限。
-日志记录应用版本、路由、异常堆栈、资源 URL 与首屏状态，避免记录敏感凭据。
-验收分别模拟入口阻断、子组件抛错、接口拒绝、动态导入失败、CSS 隐藏和长任务，检查用户是否得到实际反馈，不以 console 有日志代替 UI 验证。
-
-11 · Node.js 事件循环：相同语言，不同宿主
-Node.js 通过 libuv 实现事件循环，包含 timers、pending callbacks、idle&#x2F;prepare、poll、check、close callbacks 等阶段。setImmediate 主要在 check 阶段执行。Node 20 对应的 libuv 1.45 调整定时器处理时机，不能无条件断言 setImmediate 与 setTimeout(0) 的顺序。
-process.nextTick 与 Vue nextTick 完全不同。CommonJS 顶层典型顺序：
-process.nextTick(() =&gt; console.log(&#x27;nextTick&#x27;))Promise.resolve().then(() =&gt; console.log(&#x27;Promise&#x27;))queueMicrotask(() =&gt; console.log(&#x27;microtask&#x27;))console.log(&#x27;sync&#x27;)// sync -&gt; nextTick -&gt; Promise -&gt; microtask
-
-ESM 顶层模块执行本身在异步上下文中，官方示例的顺序可以为 sync、Promise、microtask、nextTick。不要背诵 process.nextTick 永远优先。当前 Node 文档将其标记为 Legacy，一般可移植场景优先考虑 queueMicrotask。递归 nextTick 同样可能导致 I&#x2F;O 饥饿。
-服务端遇到 uncaughtException 后，不应把继续提供服务当作安全恢复；宜记录必要信息、进行有限的同步清理，并由外部进程管理器重启。
-12 · 最终记住的核心本质
-
-
-概念
-一句话理解
-
-
-
-同步 &#x2F; 异步
-当前流程完成 &#x2F; 后续处理安排到未来
-
-
-并发 &#x2F; 并行
-时间交叠推进 &#x2F; 同时执行
-
-
-调用栈
-当前执行上下文管理
-
-
-事件循环
-宿主协调任务执行
-
-
-Promise
-状态机 + 订阅 + Job 调度
-
-
-await
-异步执行上下文暂停与恢复
-
-
-nextTick
-等待 Vue 当前批次 DOM 更新
-
-
-React ErrorBoundary
-Fiber 父链查找 + 状态更新 + fallback
-
-
-Vue onErrorCaptured
-组件实例父链通知 + 响应式降级
-
-
-原生 JS &#x2F; HTML
-自行包装执行、确定异常归属、恢复 DOM
-
-
-Windows SEH
-异常分发、处理器查找与栈展开
-
-
-异步的本质是控制执行时机，事件循环的本质是任务调度，异常的本质是控制流转移，错误边界的本质是故障隔离与恢复。
-框架并没有创造新的 JavaScript 异常能力。它们通过掌握组件执行权，将语言与宿主提供的机制组织成一个可调度、可观测、可恢复的 UI 系统。控制反转、责任链式查找、状态驱动、优雅降级，都是这套系统中的具体设计思想。
-权威资料与源码
-ECMAScript 2026 正式规范 · 持续更新的编辑草案（查阅时标题为 ECMAScript 2027，不代表 2027 正式版已发布）
-WHATWG HTML：Event loops · Timers · DOM · Fetch
-Vue nextTick · scheduler.ts · errorHandling.ts · onErrorCaptured
-React Component &#x2F; ErrorBoundary · createRoot · React reconciler v19.2.0 固定源码目录 · react-error-boundary
-Node.js Event Loop · process.nextTick
-Microsoft Win32 SEH · x64 异常处理
-
-相关阅读：JS-事件循环【核心】 · 浏览器渲染原理【核心】。
-说明：图示为原创教学示意，代码为最小示例或源码逻辑简化，不代表完整生产实现；React 内部细节以固定版本源码为阅读基线，未来版本可能调整。
-]]></content>
-      <categories>
-        <category>前端与多端</category>
-      </categories>
-      <tags>
-        <tag>JS</tag>
-        <tag>Vue</tag>
-        <tag>浏览器</tag>
-        <tag>React</tag>
-        <tag>前端工程化</tag>
-      </tags>
   </entry>
 </search>
